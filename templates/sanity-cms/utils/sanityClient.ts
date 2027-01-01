@@ -1,6 +1,9 @@
 import { createClient } from '@sanity/client'
 
-const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'your-project-id'
+const projectId = process.env.SANITY_STUDIO_PROJECT_ID
+if (!projectId) {
+  throw new Error('SANITY_STUDIO_PROJECT_ID is required — set it in your .env (see .env.example)')
+}
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
 const apiVersion = process.env.SANITY_API_VERSION || '2024-01-01'
 
@@ -8,7 +11,8 @@ export const sanityClient = createClient({
   projectId,
   dataset,
   apiVersion,
-  useCdn: process.env.NODE_ENV === 'production',
+  useCdn: false,
+  perspective: 'published',
 })
 
 export async function fetchSanityData<T>(

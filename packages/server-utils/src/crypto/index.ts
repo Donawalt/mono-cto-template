@@ -1,10 +1,12 @@
 import {
   createHash,
   randomBytes,
+  randomUUID,
   createCipheriv,
   createDecipheriv,
   scrypt,
   timingSafeEqual,
+  hkdfSync,
 } from 'crypto';
 const SCRYPT_PARAMS = { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
 const SCRYPT_KEYLEN = 64;
@@ -60,10 +62,16 @@ export interface EncryptedData {
   encrypted: string;
   iv: string;
   tag: string;
+  salt: string;
+}
+
+function deriveKey(secretKey: string, salt: Buffer): Buffer {
+  return Buffer.from(hkdfSync('sha256', secretKey, salt, 'myapp-encryption', 32));
 }
 
 export function encrypt(text: string, secretKey: string): EncryptedData {
-  const key = createHash('sha256').update(secretKey).digest();
+  const salt = randomBytes(16);
+  const key = deriveKey(secretKey, salt);
   const iv = randomBytes(16);
 
   const cipher = createCipheriv('aes-256-gcm', key, iv);
@@ -77,12 +85,14 @@ export function encrypt(text: string, secretKey: string): EncryptedData {
     encrypted,
     iv: iv.toString('hex'),
     tag: tag.toString('hex'),
+    salt: salt.toString('hex'),
   };
 }
 
 export function decrypt(encryptedData: EncryptedData, secretKey: string): string | null {
   try {
-    const key = createHash('sha256').update(secretKey).digest();
+    const salt = Buffer.from(encryptedData.salt, 'hex');
+    const key = deriveKey(secretKey, salt);
     const iv = Buffer.from(encryptedData.iv, 'hex');
     const tag = Buffer.from(encryptedData.tag, 'hex');
 
@@ -105,5 +115,5 @@ export function generateRandomString(length: number = 32): string {
 }
 
 export function generateUUID(): string {
-  return randomBytes(16).toString('hex').replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/, '$1-$2-$3-$4-$5');
+  return randomUUID();
 }

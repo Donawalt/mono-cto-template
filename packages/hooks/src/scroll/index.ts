@@ -3,6 +3,11 @@ import type Lenis from '@studio-freight/lenis';
 
 export function useLenis(callback?: (lenis: Lenis) => void, deps: React.DependencyList = []): Lenis | null {
   const [lenis, setLenis] = useState<Lenis | null>(null);
+  const savedCallback = useRef(callback);
+
+  useEffect(() => {
+    savedCallback.current = callback;
+  }, [callback]);
 
   useEffect(() => {
     const lenisInstance = (window as unknown as { lenis?: Lenis }).lenis;
@@ -12,10 +17,10 @@ export function useLenis(callback?: (lenis: Lenis) => void, deps: React.Dependen
   }, []);
 
   useEffect(() => {
-    if (lenis && callback) {
-      callback(lenis);
+    if (lenis && savedCallback.current) {
+      savedCallback.current(lenis);
     }
-  }, [lenis, callback, ...deps]);
+  }, [lenis, ...deps]);
 
   return lenis;
 }
