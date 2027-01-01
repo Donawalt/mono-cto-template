@@ -1,5 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
+
+beforeAll(() => {
+  process.env.AUTH_SECRET = 'test-secret-that-is-long-enough-32chars!';
+});
 import { createMemoryProductStore, type StoredProduct } from '../src/store/commerce.js';
 import type { StripeLike } from '../src/routes/checkout.js';
 
@@ -7,7 +11,7 @@ const fakeStripe = (sessionId = 'cs_test_123'): StripeLike =>
   ({
     checkout: {
       sessions: {
-        create: async () => ({ id: sessionId, url: 'https://checkout.stripe.com/pay/cs_test_123' }),
+        create: () => Promise.resolve({ id: sessionId, url: 'https://checkout.stripe.com/pay/cs_test_123' }),
       },
     },
     webhooks: {

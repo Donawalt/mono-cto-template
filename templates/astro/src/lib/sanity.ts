@@ -29,6 +29,6 @@ const postsQuery = `*[_type == "post"] | order(publishedAt desc) {
 
 export async function fetchSanityPosts(): Promise<SanityPost[]> {
   if (!sanityClient) return [];
-  const rows = await sanityClient.fetch(postsQuery);
+  const rows: unknown = await sanityClient.fetch(postsQuery);
   return z.array(sanityPostSchema).parse(rows);
 }

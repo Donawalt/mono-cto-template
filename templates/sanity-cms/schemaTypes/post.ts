@@ -109,9 +109,9 @@ export default defineType({
       author: 'author.name',
       media: 'mainImage',
     },
-    prepare(selection) {
+    prepare(selection: Record<string, unknown>) {
       const { author } = selection
-      return { ...selection, subtitle: author && `by ${author}` }
+      return { ...selection, subtitle: typeof author === 'string' && author ? `by ${author}` : undefined }
     },
   },
   orderings: [

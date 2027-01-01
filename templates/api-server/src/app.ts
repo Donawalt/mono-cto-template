@@ -101,8 +101,10 @@ export function createApp(options: AppOptions = {}) {
     },
   });
 
-  app.openAPIRegistry.registerComponent('securitySchemes', {
-    bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
+  app.openAPIRegistry.registerComponent('securitySchemes', 'bearerAuth', {
+    type: 'http',
+    scheme: 'bearer',
+    bearerFormat: 'JWT',
   });
 
   app.use('/api/*', rateLimit());
@@ -367,7 +369,7 @@ export function createApp(options: AppOptions = {}) {
       throw new AppError('BAD_REQUEST', 'Invalid webhook signature', 400);
     }
     if (event.type === 'checkout.session.completed') {
-      const session = event.data.object as Stripe.Checkout.Session;
+      const session = event.data.object;
       const userId = session.metadata?.userId;
       const items = JSON.parse(session.metadata?.items ?? '[]') as { productId: string; quantity: number }[];
       if (userId && items.length > 0) {
