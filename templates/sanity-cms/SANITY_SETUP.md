@@ -38,9 +38,9 @@ sanity project create
 ### Or Use Template
 
 ```bash
-# Copy the template
-cp -r templates/sanity-cms my-studio
-cd my-studio
+# Scaffold standalone (vendors @myapp/* automatically)
+pnpm create-from-template sanity-cms ../my-studio
+cd ../my-studio
 
 # Install dependencies
 pnpm install
@@ -65,27 +65,24 @@ SANITY_STUDIO_DATASET=production
 ### sanity.config.ts
 
 ```typescript
-import { defineConfig } from 'sanity'
-import { structureTool } from 'sanity/structure'
-import { visionTool } from '@sanity/vision'
-import { schemaTypes } from './schemaTypes'
+import { defineConfig } from 'sanity';
+import { structureTool } from 'sanity/structure';
+import { visionTool } from '@sanity/vision';
+import { schemaTypes } from './schemaTypes';
 
 export default defineConfig({
   name: 'default',
   title: 'MyApp CMS',
-  
+
   projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'your-project-id',
   dataset: process.env.SANITY_STUDIO_DATASET || 'production',
-  
-  plugins: [
-    structureTool(),
-    visionTool(),
-  ],
-  
+
+  plugins: [structureTool(), visionTool()],
+
   schema: {
     types: schemaTypes,
   },
-})
+});
 ```
 
 ### Environment Variables
@@ -108,7 +105,7 @@ SANITY_CORS_ORIGINS=http://localhost:5173,http://localhost:3000
 
 ```typescript
 // schemaTypes/product.ts
-import { defineField, defineType } from 'sanity'
+import { defineField, defineType } from 'sanity';
 
 export default defineType({
   name: 'product',
@@ -140,14 +137,14 @@ export default defineType({
       of: [{ type: 'block' }],
     }),
   ],
-})
+});
 ```
 
 2. Export from index:
 
 ```typescript
 // schemaTypes/index.ts
-export { default as product } from './product'
+export { default as product } from './product';
 ```
 
 3. The schema is now available in your desk!
@@ -165,11 +162,11 @@ defineField({
       .custom((email, context) => {
         // Custom validation
         if (email && email.includes('test@example.com')) {
-          return 'Test emails not allowed'
+          return 'Test emails not allowed';
         }
-        return true
+        return true;
       }),
-})
+});
 ```
 
 ---
@@ -182,19 +179,17 @@ The default structure shows all document types:
 
 ```typescript
 // structure/index.ts
-import type { StructureResolver } from 'sanity/structure'
+import type { StructureResolver } from 'sanity/structure';
 
 export const structure: StructureResolver = (S) =>
-  S.list()
-    .title('Content')
-    .items(S.documentTypeListItems())
+  S.list().title('Content').items(S.documentTypeListItems());
 ```
 
 ### Custom Structure with Groups
 
 ```typescript
-import type { StructureResolver } from 'sanity/structure'
-import { singletons } from './singletons'
+import type { StructureResolver } from 'sanity/structure';
+import { singletons } from './singletons';
 
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -205,26 +200,28 @@ export const structure: StructureResolver = (S) =>
         .child(
           S.list()
             .title('Blog Content')
-            .items(S.documentTypeListItems().filter(item => 
-              ['post', 'author', 'category'].includes(item.getId() || '')
-            ))
+            .items(
+              S.documentTypeListItems().filter((item) =>
+                ['post', 'author', 'category'].includes(item.getId() || '')
+              )
+            )
         ),
       S.listItem()
         .title('Portfolio')
         .child(
           S.list()
             .title('Portfolio Content')
-            .items(S.documentTypeListItems().filter(item =>
-              ['project'].includes(item.getId() || '')
-            ))
+            .items(
+              S.documentTypeListItems().filter((item) => ['project'].includes(item.getId() || ''))
+            )
         ),
       S.divider(),
-      ...singletons.map(typeName =>
+      ...singletons.map((typeName) =>
         S.listItem()
           .title(typeName.charAt(0).toUpperCase() + typeName.slice(1))
           .child(S.documentList().filter(' _type == "' + typeName + '"'))
       ),
-    ])
+    ]);
 ```
 
 ### Hiding Document Types
@@ -234,12 +231,10 @@ export const structure: StructureResolver = (S) =>
 export const hiddenDocTypes = [
   'settings',
   // Add more to hide from main list
-]
+];
 
 // In structure resolver, filter out hidden types
-S.documentTypeListItems().filter(
-  (item) => !hiddenDocTypes.includes(item.getId() || '')
-)
+S.documentTypeListItems().filter((item) => !hiddenDocTypes.includes(item.getId() || ''));
 ```
 
 ---
@@ -250,7 +245,7 @@ S.documentTypeListItems().filter(
 
 ```typescript
 // sanity.config.ts
-import { media } from 'sanity-plugin-media'
+import { media } from 'sanity-plugin-media';
 
 export default defineConfig({
   // ... other config
@@ -258,7 +253,7 @@ export default defineConfig({
     media(), // Add media plugin
     // ... other plugins
   ],
-})
+});
 ```
 
 ### Custom Image Fields
@@ -285,7 +280,7 @@ defineField({
       title: 'Caption',
     },
   ],
-})
+});
 ```
 
 ---
@@ -294,12 +289,12 @@ defineField({
 
 ### Built-in Roles
 
-| Role | Permissions |
-|------|-------------|
-| Admin | Full access |
-| Editor | Edit/publish all content |
-| Author | Edit own content, publish |
-| Contributor | Create drafts only |
+| Role        | Permissions               |
+| ----------- | ------------------------- |
+| Admin       | Full access               |
+| Editor      | Edit/publish all content  |
+| Author      | Edit own content, publish |
+| Contributor | Create drafts only        |
 
 ### Custom Roles
 
@@ -318,10 +313,10 @@ defineField({
   title: 'Internal Notes',
   type: 'text',
   hidden: ({ document, currentUser }) => {
-    if (!currentUser) return true
-    return currentUser.role !== 'admin'
+    if (!currentUser) return true;
+    return currentUser.role !== 'admin';
   },
-})
+});
 ```
 
 ---
@@ -394,7 +389,7 @@ Configure webhooks in dashboard:
 2. Create webhook:
    - URL: Your deploy hook or CMS update trigger
    - Trigger: On create/update/delete
-   - Filter: _type in ["post", "project", "author"]
+   - Filter: \_type in ["post", "project", "author"]
 
 ---
 

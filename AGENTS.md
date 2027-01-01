@@ -15,7 +15,7 @@ Docs index: [DOCUMENTATION_MAP.md](./DOCUMENTATION_MAP.md).
    contracts are defined there and only there. Everything else imports from it; nothing imports up.
 2. **Auth, crypto, password hashing, error pipeline, logging, and SQL query builders live only in
    `packages/server-utils`.** Never re-implement them in templates or apps. Auth = jose HS256 JWTs
-   + scrypt + `timingSafeEqual`. Never add `jsonwebtoken`/`bcryptjs`.
+   - scrypt + `timingSafeEqual`. Never add `jsonwebtoken`/`bcryptjs`.
 3. **Sanitization = DOMPurify** (`packages/utils`), input validation = Zod. Never regex-sanitize HTML.
 4. **`templates/` are consumers** of the packages, never owners of shared logic. Templates must be
    scaffoldable standalone (`pnpm create-from-template <name> <dest>`); the scaffolder vendors
@@ -74,3 +74,12 @@ CI must be green: `build`, `deps`, and the per-template matrix jobs (scaffold �
   store into `rateLimit({ store })`.
 - Schema DSL (`packages/schema`) generates API contracts; DB-derived validators come from
   `drizzle-zod` in `packages/db`. Use the DSL for contracts, drizzle-zod for table-level validation.
+- CI's `templates` matrix scaffolds each active template standalone → install → test → build
+  → boot smoke (expo-app and library have no boot smoke). Root `pnpm build` excludes
+  `sanity-cms` (needs `SANITY_STUDIO_PROJECT_ID`); if you scaffold it under another name,
+  build it explicitly with the env set.
+- `apps/<app>` resolves `@myapp/*` via `node_modules` → package `exports` (`types` → `src`,
+  `import` → `dist/*.mjs`) — see ARCHITECTURE.md "How `@myapp/*` resolves". `create-app.sh`
+  strips the vendor tsconfig `paths`; don't re-add paths that escape the app dir (breaks tsx).
+- `pnpm sanity:generate` writes to `templates/sanity-cms/schemaTypes/generated` by default
+  (gitignored); use `-- --output apps/<studio>/schemaTypes/generated` for a scaffolded studio.

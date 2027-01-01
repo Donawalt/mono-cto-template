@@ -82,7 +82,7 @@ Rule of thumb: if a fact is stored in both places, it doesn't exist — store it
 ## Decision 4 — Query-time composition (hexagonal)
 
 ```
-Browser/SSR → app (apps/site, apps/web)
+Browser/SSR → app (scaffolded into `apps/`, e.g. `pnpm app:new astro site`)
                  │  calls application service
                  ▼
         ┌─────────────────────┐
@@ -143,8 +143,8 @@ Generated files stay gitignored/regenerated (existing ownership rule #5).
 
 - **Schema tests:** snapshot tests for codegen output (zod→sanity and sanity→zod); a change in a
   contract must fail a test, not slip through.
-- **Boundary tests:** every GROQ query result parsed by its Zod schema (existing pattern in
-  `apps/site`); fixture-based tests with malformed payloads must throw.
+- **Boundary tests:** every GROQ query result parsed by its Zod schema (pattern used by
+  scaffolded site apps in `apps/`); fixture-based tests with malformed payloads must throw.
 - **Contract tests:** API contracts vs zod (already covered by `packages/types` tests).
 - **Studio component tests:** custom inputs tested with mocked fetch (vitest), asserting only
   ids are stored.

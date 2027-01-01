@@ -30,3 +30,17 @@ pnpm deploy   # deploy the studio to *.sanity.studio
   `perspective: 'published'`); used by the astro template for content
 
 See SANITY_SETUP.md for project/dataset setup and SECURITY.md for token hygiene.
+
+## Zod-first content types (schema bridge)
+
+Content schemas tagged as "content" in `packages/types/src/sanity/content.ts` can be
+generated into Sanity `schemaTypes` with `pnpm sanity:generate` from the monorepo root.
+Default output is `templates/sanity-cms/schemaTypes/generated/` (gitignored); to target a
+scaffolded studio app instead:
+
+```bash
+pnpm app:new sanity-cms studio
+pnpm sanity:generate -- --output apps/studio/schemaTypes/generated
+```
+
+See [SCHEMA_BRIDGE.md](../../SCHEMA_BRIDGE.md) for the full design.
