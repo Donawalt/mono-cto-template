@@ -19,6 +19,7 @@ The single index for every document in this repo — for humans and AI agents.
 | [GETTING_STARTED.md](./GETTING_STARTED.md) | New developers | First 30 minutes | Installation, workflow, migrations, testing, troubleshooting |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Developers, agents | Before changing structure | Package responsibilities, dependency graph, build pipeline, ownership rules |
 | [COMMUNICATION.md](./COMMUNICATION.md) | Full-stack developers | Designing APIs | API contract structure, client/server patterns, authentication |
+| [SCHEMA_BRIDGE.md](./SCHEMA_BRIDGE.md) | Full-stack developers, agents | Mixing Sanity content with DB data | Schema ownership, codegen, cross-source refs, hexagonal composition |
 | [DEPLOYMENT.md](./DEPLOYMENT.md) | Developers, DevOps | Shipping to production | Platform guides (Vercel, Netlify, Cloudflare, Railway, Render, AWS, Infomaniak, Scaleway), checklists |
 | [SECURITY.md](./SECURITY.md) | Everyone | Before auth/data/deploy work | Auth, API security, data protection, incident response |
 | [TRANSPARENCY.md](./TRANSPARENCY.md) | Everyone | Compliance questions | Code/data transparency, GDPR/CCPA notes |
