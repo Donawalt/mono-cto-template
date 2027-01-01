@@ -36,8 +36,8 @@ Do not duplicate a contract in both places; pick per layer.
 
 ### Client-Side Packages
 
-#### vite-react template (templates/vite-react)
-The main React application that serves as the entry point for end users.
+#### apps/web (scaffolded from templates/vite-react)
+The main React application that serves as the entry point for end users. Working apps live in `apps/`; `templates/` stays pristine.
 
 **Responsibilities:**
 - Route definitions and page components
@@ -48,7 +48,7 @@ The main React application that serves as the entry point for end users.
 
 **Dependencies:** All other packages except server-side ones
 
-**Documentation:** [vite-react template README](./templates/vite-react/README.md)
+**Documentation:** [apps/ README](./apps/README.md), [vite-react template README](./templates/vite-react/README.md)
 
 #### @myapp/ui
 A component library with Tailwind styling and Lenis-aware patterns.
@@ -262,7 +262,7 @@ return { success: true, data: user } satisfies API.Responses.UserResponse;
 ## Dependency Graph
 
 ```
-templates/vite-react (vite-react-template)
+apps/web (web, from vite-react template)
 ├── @myapp/ui
 │   ├── @myapp/types
 │   ├── @myapp/tokens
@@ -318,7 +318,7 @@ templates/vite-react (vite-react-template)
 7. **@myapp/db** - Third (depends on types)
 8. **@myapp/schema** - Third (depends on types)
 9. **@myapp/server-utils** - Third (depends on types)
-10. **vite-react-template** - the single React app (templates/vite-react); depends on ui, hooks, utils, lib, types, tokens
+10. **web** - the single React app (apps/web, from templates/vite-react); depends on ui, hooks, utils, lib, types, tokens
 
 ## Type Safety Guarantees
 
@@ -352,7 +352,7 @@ templates/vite-react (vite-react-template)
    - Unused code eliminated at build time
 
 2. **Code Splitting**
-   - Route-based splitting in templates/vite-react (vite-react-template)
+   - Route-based splitting in apps/web (web, from vite-react template)
    - Component lazy loading
    - Dynamic imports where appropriate
 

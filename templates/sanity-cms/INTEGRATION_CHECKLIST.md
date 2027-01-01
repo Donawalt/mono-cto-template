@@ -1,6 +1,6 @@
 # Integration Checklist - sanity-cms Template
 
-One supported flow: scaffold standalone with `pnpm create-from-template sanity-cms ../my-studio`, or copy the template directory into `packages/` to use it inside this monorepo.
+One supported flow: scaffold standalone with `pnpm create-from-template sanity-cms ../my-studio`, or scaffold it into `apps/` with `pnpm app:new <template> [name]` to use it inside this monorepo.
 
 ## Option A: Standalone Studio
 

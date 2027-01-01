@@ -32,6 +32,6 @@ pnpm preview # serve the production build
 
 ## Monorepo usage
 
-Copy this directory into `packages/` unchanged — `@myapp/*` imports resolve via
-workspace deps and root tsconfig paths. In standalone mode the scaffolder
+Scaffold it into `apps/` with `pnpm app:new vite-react [name]` — `@myapp/*` imports resolve
+via workspace deps and root tsconfig paths. In standalone mode the scaffolder
 vendors the `@myapp/*` sources into `vendor/` instead.

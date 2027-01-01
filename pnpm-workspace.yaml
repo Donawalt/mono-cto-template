@@ -1,11 +1,8 @@
 packages:
   - 'packages/*'
-  # only templates that depend on @myapp/* are workspace members;
-  # sanity-cms and library are scaffolded standalone (their dep trees
-  # are audited by the CI templates matrix, not the root audit)
-  - 'templates/vite-react'
-  - 'templates/api-server'
-  - 'templates/astro'
+  # working apps live in apps/ (scaffolded from templates/ via `pnpm app:new`);
+  # templates/ stay pristine and are verified standalone by the CI templates matrix
+  - 'apps/*'
 catalog:
   '@types/node': ^20.11.5
   typescript: ^5.3.3

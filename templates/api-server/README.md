@@ -69,5 +69,5 @@ inject a shared store — `rateLimit({ store: myKvStore })` where the store impl
 
 ## Monorepo usage
 
-Copy this directory into `packages/` unchanged — workspace deps resolve via
+Scaffold it into `apps/` with `pnpm app:new api-server [name]` — workspace deps resolve via
 `workspace:*` and the root tsconfig paths.

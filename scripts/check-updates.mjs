@@ -221,7 +221,8 @@ function templateHealth() {
 
 function workspaceSanity() {
   const errors = [];
-  const dirs = [...readdirSync(join(root, 'packages')).map((d) => join(root, 'packages', d)), ...readdirSync(join(root, 'templates')).filter((d) => !d.startsWith('_')).map((d) => join(root, 'templates', d))];
+  const appsDir = join(root, 'apps');
+  const dirs = [...readdirSync(join(root, 'packages')).map((d) => join(root, 'packages', d)), ...readdirSync(join(root, 'templates')).filter((d) => !d.startsWith('_')).map((d) => join(root, 'templates', d)), ...(existsSync(appsDir) ? readdirSync(appsDir).map((d) => join(appsDir, d)) : [])];
   const known = new Set();
   for (const d of readdirSync(join(root, 'packages'))) {
     const p = join(root, 'packages', d, 'package.json');

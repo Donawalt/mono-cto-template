@@ -19,8 +19,8 @@
 # The copied project is fully standalone: it installs and runs without the
 # monorepo. Any `@myapp/*` workspace dependencies are vendored into `vendor/`
 # and their runtime dependencies are merged into the project package.json.
-# To use a template inside this monorepo instead, copy the template directory
-# into `packages/` unchanged.
+# To use a template inside this monorepo instead, scaffold it into `apps/`:
+#   pnpm app:new <template-name> [app-name]
 
 set -e
 

@@ -1,0 +1,42 @@
+{
+  "name": "site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Astro 7 static site with React islands, Tailwind 4, typed env, and Sanity content",
+  "engines": {
+    "node": ">=20.11.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "type-check": "astro sync && tsc --noEmit",
+    "lint": "astro sync && eslint ."
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.13",
+    "@myapp/types": "workspace:*",
+    "@sanity/client": "^7.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.3.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript": "^5.3.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^4.1.12"
+  }
+}
