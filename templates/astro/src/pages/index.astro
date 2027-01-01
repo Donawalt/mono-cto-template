@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { fetchSanityPosts } from '../lib/sanity';
+import '../styles.css';
 
 const localPosts = await getCollection('posts');
 const sanityPosts = await fetchSanityPosts();

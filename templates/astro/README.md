@@ -1,6 +1,6 @@
 # astro template
 
-Astro 5 static site with React islands, Tailwind CSS, and `astro:env` typed
+Astro 7 static site with React islands, Tailwind 4, and `astro:env` typed
 environment variables. Content comes from a local content collection plus
 optional Sanity posts validated with `@myapp/types/sanity` zod schemas —
 fully readable without JavaScript.

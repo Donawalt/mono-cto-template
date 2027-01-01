@@ -79,7 +79,7 @@ package and template imports from it. Server auth/crypto/errors live only in `@m
 |---|---|---|
 | **api-server** | Hono REST + OpenAPI (spec generated from `@myapp/types` zod schemas), Swagger UI at `/docs`, jose+scrypt auth, rate limiting, Dockerfile, tests. Server-agnostic: Node/Bun/Deno/Cloudflare Workers/Vercel/Netlify/AWS Lambda | `pnpm create-from-template api-server ../my-api` |
 | **vite-react** | React 18 + Vite + TanStack Router/Query + Tailwind + Lenis, progressive-enhancement friendly, tests | `pnpm create-from-template vite-react ../my-app` |
-| **astro** | Astro 5 static site, content collections, `astro:env`, Sanity content demo | `pnpm create-from-template astro ../my-site` |
+| **astro** | Astro 7 static site, content layer, `astro:env`, Sanity content demo | `pnpm create-from-template astro ../my-site` |
 | **sanity-cms** | Sanity Studio v4 with blog/portfolio/settings schemas, typed client (`useCdn: false`, `perspective: 'published'`) | `pnpm create-from-template sanity-cms ../my-studio` |
 | **library** | Publishable TS package: tsup dual ESM/CJS, attw/publint checks, changesets | `pnpm create-from-template library ../my-lib` |
 | **bedrock-sage** | WordPress Bedrock + Sage — **paused**, kept for later | — |

@@ -1,11 +1,14 @@
 packages:
   - 'packages/*'
-  - 'templates/*'
-  - '!templates/_base'
-  - '!templates/bedrock-sage'  # paused
+  # only templates that depend on @myapp/* are workspace members;
+  # sanity-cms and library are scaffolded standalone (their dep trees
+  # are audited by the CI templates matrix, not the root audit)
+  - 'templates/vite-react'
+  - 'templates/api-server'
+  - 'templates/astro'
 catalog:
   '@types/node': ^20.11.5
   typescript: ^5.3.3
-  vite: ^5.0.11
-  vitest: ~4.0.18
+  vite: ^6.4.6
+  vitest: ^4.1.0
   zod: ^3.22.4
