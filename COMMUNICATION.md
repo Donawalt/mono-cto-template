@@ -582,4 +582,4 @@ For more advanced patterns including file uploads, WebSockets, GraphQL integrati
 ### Template Documentation
 - [api-server](./templates/api-server/README.md) - Backend API implementation examples
 - [vite-react](./templates/vite-react/README.md) - Client-side API integration
-- [bedrock-sage](./templates/bedrock-sage/README.md) - Full-stack communication patterns
+- [bedrock-sage](./templates/bedrock-sage/README.md) - Full-stack communication patterns (paused)

@@ -1,6 +1,6 @@
 # Integration Checklist - vite-react Template
 
-Two ways to use this template: as a standalone project or integrated into the test-cto monorepo.
+One supported flow: scaffold standalone with `pnpm create-from-template`, or copy the template directory into `packages/` to use it inside this monorepo.
 
 ## Option A: Standalone Project
 
@@ -85,7 +85,7 @@ The template includes workspace dependencies by default. No changes needed:
 
 ```bash
 # From root
-cd /path/to/test-cto
+cd /path/to/mono-cto-template
 pnpm install
 pnpm build
 ```

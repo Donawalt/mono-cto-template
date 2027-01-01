@@ -183,9 +183,7 @@ No hidden fees. No surprise charges.
 
 All terms are written in plain language:
 
-- [Terms of Service](./TERMS.md)
-- [Privacy Policy](./PRIVACY.md)
-- [Acceptable Use Policy](./AUP.md)
+- Terms of Service, Privacy Policy, Acceptable Use Policy — add these legal documents per product; see [SECURITY.md](./SECURITY.md) for the data-handling requirements they must reflect.
 
 ### Contact Information
 
@@ -265,7 +263,7 @@ Published every quarter:
 Annual third-party security audit:
 
 - [Latest Audit Report](./assets/audit-2024.pdf)
-- [Audit History](./AUDITS.md)
+- Audit history — record security audits and `pnpm deps:audit` results per release in your product repo.
 
 ---
 

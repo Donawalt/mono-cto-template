@@ -1,6 +1,6 @@
-# Integration with test-cto
+# Integration with mono-cto-template
 
-Connect your Sanity CMS to test-cto frontend applications.
+Connect your Sanity CMS to mono-cto-template frontend applications.
 
 ## Table of Contents
 
@@ -15,7 +15,7 @@ Connect your Sanity CMS to test-cto frontend applications.
 
 ## Overview
 
-This guide explains how to integrate Sanity CMS with test-cto monorepo templates:
+This guide explains how to integrate Sanity CMS with mono-cto-template monorepo templates:
 
 - **vite-react**: React SPA with TanStack Query
 - **astro**: Static site with build-time data fetching

@@ -1,6 +1,6 @@
 # Integration Checklist - sanity-cms Template
 
-Two ways to use this template: as a standalone Studio or integrated into the test-cto monorepo.
+One supported flow: scaffold standalone with `pnpm create-from-template sanity-cms ../my-studio`, or copy the template directory into `packages/` to use it inside this monorepo.
 
 ## Option A: Standalone Studio
 
@@ -208,7 +208,7 @@ After integration, review:
 
 1. **QUICK_START.md** - Quick start guide
 2. **SANITY_SETUP.md** - Detailed setup
-3. **INTEGRATION_WITH_TESTCTO.md** - Frontend integration
+3. **INTEGRATION.md** - Frontend integration
 4. **SECURITY.md** - Security guidelines
 
 ---
@@ -216,6 +216,6 @@ After integration, review:
 **See Also:**
 - [QUICK_START.md](./QUICK_START.md) - Quick start guide
 - [SANITY_SETUP.md](./SANITY_SETUP.md) - Detailed configuration
-- [INTEGRATION_WITH_TESTCTO.md](./INTEGRATION_WITH_TESTCTO.md) - Frontend integration
+- [INTEGRATION.md](./INTEGRATION.md) - Frontend integration
 - [SECURITY.md](./SECURITY.md) - Security guidelines
 - [Root README.md](../../README.md) - Monorepo overview

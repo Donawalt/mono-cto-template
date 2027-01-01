@@ -400,7 +400,7 @@ Configure webhooks in dashboard:
 
 ## Next Steps
 
-- [INTEGRATION_WITH_TESTCTO.md](./INTEGRATION_WITH_TESTCTO.md) - Connect to frontend
+- [INTEGRATION.md](./INTEGRATION.md) - Connect to frontend
 - [SECURITY.md](./SECURITY.md) - Security best practices
 - [Sanity Documentation](https://www.sanity.io/docs)
 

@@ -1,6 +1,6 @@
 # Integration Checklist - library Template
 
-Two ways to use this template: as a standalone package or integrated into the test-cto monorepo.
+One supported flow: scaffold standalone with `pnpm create-from-template library ../my-lib`, or copy the template directory into `packages/` to use it inside this monorepo.
 
 ## Option A: Standalone Package
 

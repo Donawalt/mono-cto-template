@@ -17,7 +17,7 @@ Get your WordPress site with Bedrock + Sage running in under 5 minutes.
 
 ```bash
 # Using the helper script (recommended)
-cd /path/to/test-cto
+cd /path/to/mono-cto-template
 pnpm create-from-template bedrock-sage ../my-wordpress
 
 # Or manually copy

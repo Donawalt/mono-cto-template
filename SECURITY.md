@@ -1,6 +1,6 @@
 # Security
 
-Comprehensive security guidelines for the test-cto monorepo, covering all aspects of secure development, deployment, and operations.
+Comprehensive security guidelines for the mono-cto-template monorepo, covering all aspects of secure development, deployment, and operations.
 
 > **See Also**: [TRANSPARENCY.md](./TRANSPARENCY.md) for transparency practices, [DEPLOYMENT.md](./DEPLOYMENT.md) for deployment security, [GETTING_STARTED.md](./GETTING_STARTED.md) for development setup.
 

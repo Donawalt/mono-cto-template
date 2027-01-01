@@ -212,12 +212,13 @@ export function verifySanityWebhook(
   )
 }
 
-// Usage in Express route
-app.post('/webhooks/sanity', (req, res) => {
-  const signature = req.headers['x-sanity-signature'] as string
-  
-  if (!verifySanityWebhook(JSON.stringify(req.body), signature, process.env.SANITY_WEBHOOK_SECRET!)) {
-    return res.status(401).json({ error: 'Invalid signature' })
+// Usage in a Hono route (api-server template)
+app.post('/webhooks/sanity', async (c) => {
+  const signature = c.req.header('x-sanity-signature')
+  const body = await c.req.text()
+
+  if (!verifySanityWebhook(body, signature ?? '', process.env.SANITY_WEBHOOK_SECRET!)) {
+    return c.json({ error: 'Invalid signature' }, 401)
   }
   
   // Process webhook...

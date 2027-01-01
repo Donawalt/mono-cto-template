@@ -1,6 +1,6 @@
 # Bedrock + Sage Setup Guide
 
-Complete guide to setting up Bedrock (modern WordPress) and Sage (modern theme) in your test-cto project.
+Complete guide to setting up Bedrock (modern WordPress) and Sage (modern theme) in your mono-cto-template project.
 
 > **Important**: This guide follows the official [Bedrock documentation](https://roots.io/bedrock/docs/) and [Sage documentation](https://roots.io/sage/docs/) exactly. Do not modify Bedrock core files - always follow official documentation for updates and modifications.
 
@@ -11,7 +11,7 @@ Complete guide to setting up Bedrock (modern WordPress) and Sage (modern theme) 
 3. [Prerequisites](#prerequisites)
 4. [Official Bedrock Installation](#official-bedrock-installation)
 5. [Installing Sage Theme](#installing-sage-theme)
-6. [Integrating with test-cto Monorepo](#integrating-with-test-cto-monorepo)
+6. [Integrating with mono-cto-template Monorepo](#integrating-with-mono-cto-template-monorepo)
 7. [Development Workflow](#development-workflow)
 8. [Deployment](#deployment)
 9. [Directory Structure](#directory-structure)
@@ -146,7 +146,7 @@ composer create-project roots/bedrock my-wordpress-app
 cd my-wordpress-app
 ```
 
-### Method 2: Using test-cto Template
+### Method 2: Using mono-cto-template Template
 
 ```bash
 # Copy the template
@@ -245,13 +245,13 @@ cd web/app/themes
 # Create Sage project
 composer create-project roots/sage my-theme
 
-# Or use the test-cto template
+# Or use the mono-cto-template template
 cp -r ../../../templates/bedrock-sage/web/app/themes/sage my-theme
 ```
 
-### Method 2: From test-cto Template
+### Method 2: From mono-cto-template Template
 
-The test-cto template includes a pre-configured Sage theme:
+The mono-cto-template template includes a pre-configured Sage theme:
 
 ```bash
 # After copying the template
@@ -298,7 +298,7 @@ Edit `composer.json` in the theme directory:
 
 ---
 
-## Integrating with test-cto Monorepo
+## Integrating with mono-cto-template Monorepo
 
 ### Project Structure
 
@@ -612,7 +612,7 @@ sage/
 | Roots Discord | https://discord.gg/roots |
 | WordPress Support | https://wordpress.org/support/ |
 
-### Related test-cto Documentation
+### Related mono-cto-template Documentation
 
 - [INTEGRATION_CHECKLIST.md](./INTEGRATION_CHECKLIST.md) - Integration options
 - [SECURITY.md](./SECURITY.md) - Security best practices
@@ -816,7 +816,7 @@ This guide has walked you through:
 - ✅ Installing Sage theme
 - ✅ Configuring environment variables
 - ✅ Setting up the development workflow
-- ✅ Integrating with test-cto monorepo
+- ✅ Integrating with mono-cto-template monorepo
 - ✅ Deploying to production
 
 For any issues not covered here, refer to the official documentation or ask in the Roots community.

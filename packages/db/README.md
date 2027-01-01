@@ -240,8 +240,7 @@ await db.transaction(async (tx) => {
 ### Generate Migration
 
 ```bash
-cd packages/db
-pnpm drizzle-kit generate:pg
+pnpm migrate:create   # from the repo root; scaffolds a SQL migration file
 ```
 
 ### Configuration
@@ -256,7 +255,8 @@ export default {
   out: './drizzle',
   driver: 'pg',
   dbCredentials: {
-    connectionString: process.env.DATABASE_URL || 'postgresql://localhost:5432/myapp',
+    // throws if DATABASE_URL is unset — never falls back to a default
+    connectionString: process.env.DATABASE_URL as string,
   },
 } satisfies Config;
 ```
@@ -264,9 +264,7 @@ export default {
 ### Run Migrations
 
 ```bash
-pnpm drizzle-kit push:pg    # PostgreSQL
-pnpm drizzle-kit push:mysql  # MySQL
-pnpm drizzle-kit push:sqlite # SQLite
+pnpm migrate:run      # apply migrations (uses DATABASE_URL)
 ```
 
 ## Type Safety
