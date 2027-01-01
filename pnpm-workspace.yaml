@@ -4,5 +4,5 @@ catalog:
   '@types/node': ^20.11.5
   typescript: ^5.3.3
   vite: ^5.0.11
-  vitest: ~4.1.12
+  vitest: ~4.0.18
   zod: ^3.22.4
