@@ -25,27 +25,30 @@ describe('hashPassword / verifyPassword', () => {
 });
 
 describe('encrypt / decrypt', () => {
-  it('round-trips text with AES-256-GCM', () => {
+  it('round-trips text with AES-256-GCM and a per-call HKDF salt', () => {
     const key = 'super-secret-key';
     const encrypted = encrypt('hello world', key);
 
     expect(encrypted.encrypted).not.toContain('hello world');
+    expect(encrypted.salt).toMatch(/^[0-9a-f]{32}$/);
+    expect(encrypt('hello world', key).salt).not.toBe(encrypted.salt);
     expect(decrypt(encrypted, key)).toBe('hello world');
   });
 
-  it('returns null for a tampered tag or wrong key', () => {
+  it('returns null for a tampered tag, salt, or wrong key', () => {
     const encrypted = encrypt('hello world', 'key-one');
 
     expect(decrypt({ ...encrypted, tag: `0${encrypted.tag.slice(1)}` }, 'key-one')).toBeNull();
+    expect(decrypt({ ...encrypted, salt: `0${encrypted.salt.slice(1)}` }, 'key-one')).toBeNull();
     expect(decrypt(encrypted, 'key-two')).toBeNull();
   });
 });
 
 describe('generateUUID', () => {
-  it('produces valid UUID-shaped values', () => {
+  it('produces valid v4 UUIDs', () => {
     const uuid = generateUUID();
 
-    expect(uuid).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+    expect(uuid).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
     expect(generateUUID()).not.toBe(uuid);
   });
 });

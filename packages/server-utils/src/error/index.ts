@@ -26,20 +26,6 @@ export function isAppError(error: unknown): error is AppError {
 
 export type AsyncFunction<T = unknown> = (...args: unknown[]) => Promise<T>;
 
-export function asyncHandler<T>(fn: AsyncFunction<T>) {
-  return async (...args: unknown[]): Promise<T> => {
-    try {
-      return await fn(...args);
-    } catch (error) {
-      if (isAppError(error)) {
-        throw error;
-      }
-
-      throw createError('INTERNAL_ERROR', 'An unexpected error occurred', 500, error);
-    }
-  };
-}
-
 export interface ErrorResponse {
   success: false;
   error: {
@@ -50,7 +36,7 @@ export interface ErrorResponse {
   };
 }
 
-export function errorFormatter(error: unknown): ErrorResponse {
+export function toErrorResponse(error: unknown): ErrorResponse {
   if (isAppError(error)) {
     return {
       success: false,
@@ -71,6 +57,25 @@ export function errorFormatter(error: unknown): ErrorResponse {
       statusCode: 500,
     },
   };
+}
+
+export function asyncHandler<T>(fn: AsyncFunction<T>) {
+  return async (...args: unknown[]): Promise<T> => {
+    try {
+      return await fn(...args);
+    } catch (error) {
+      if (isAppError(error)) {
+        throw error;
+      }
+
+      const response = toErrorResponse(error);
+      throw createError(response.error.code, response.error.message, response.error.statusCode, error);
+    }
+  };
+}
+
+export function errorFormatter(error: unknown): ErrorResponse {
+  return toErrorResponse(error);
 }
 
 export const ErrorCodes = {

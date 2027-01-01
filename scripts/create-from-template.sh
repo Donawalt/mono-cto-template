@@ -198,8 +198,8 @@ main() {
 
     # Get template config
     local config=$(get_template_config "$template_name")
-    local template_desc=$(echo "$config" | grep -o '"description": *"[^"]*"' | head -1 | sed 's/"description": *"\(.*\)"/\1/')
-    local setup_time=$(echo "$config" | grep -o '"setupTime": *"[^"]*"' | head -1 | sed 's/"setupTime": *"\(.*\)"/\1/')
+    local template_desc=$(node -e 'try { const c = JSON.parse(process.argv[1]); process.stdout.write(String(c.description ?? "")) } catch { process.stdout.write("") }' "$config")
+    local setup_time=$(node -e 'try { const c = JSON.parse(process.argv[1]); process.stdout.write(String(c.setupTime ?? "")) } catch { process.stdout.write("") }' "$config")
 
     if [ -n "$template_desc" ]; then
         print_info "Description: $template_desc"
