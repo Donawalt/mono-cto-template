@@ -11,7 +11,7 @@ export default defineConfig({
       formats: ['es', 'cjs'],
     },
     rollupOptions: {
-      external: ['@myapp/types', 'zod', 'fs', 'path'],
+      external: ['@myapp/types', 'zod', 'fs', 'path', 'url', 'chokidar'],
     },
   },
 });
