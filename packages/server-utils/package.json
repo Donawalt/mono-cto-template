@@ -51,6 +51,7 @@
   },
   "dependencies": {
     "@myapp/types": "workspace:*",
+    "jose": "^5.10.0",
     "zod": "^3.22.4"
   },
   "devDependencies": {
