@@ -59,3 +59,5 @@ temp/
 *.tmp
 packages/types/src/generated/
 packages/db/src/generated/
+templates/sanity-cms/schemaTypes/generated/
+apps/*/schemaTypes/generated/
