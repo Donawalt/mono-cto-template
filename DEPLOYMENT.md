@@ -5,6 +5,7 @@ A comprehensive guide for deploying MyApp monorepo applications to production ac
 ## Table of Contents
 
 - [Overview](#overview)
+- [Deploying by Template](#deploying-by-template)
 - [Pre-Deployment Checklist](#pre-deployment-checklist)
 - [Platform-Specific Guides](#platform-specific-guides)
   - [Frontend Platforms](#frontend-platforms)
@@ -31,37 +32,144 @@ A comprehensive guide for deploying MyApp monorepo applications to production ac
 
 ## Overview
 
-The MyApp monorepo supports multiple deployment strategies across **9 production-ready platforms** depending on your template choice:
+The MyApp monorepo ships **9 active templates** (bedrock-sage is paused). Which platform you deploy
+to depends on what you scaffolded — start from the [Deploying by Template](#deploying-by-template)
+section, then use the platform guide below for the details.
 
-### Template Compatibility Matrix
+### Which platform for which template
 
-| Platform | vite-react | astro | api-server | bedrock-sage (paused) | library |
-|----------|-----------|-------|-----------|--------------|---------|
-| **Vercel** | ✅ | ✅ | - | - | - |
-| **Netlify** | ✅ | ✅ | - | - | - |
-| **Cloudflare** | ✅ | ✅ | ✅ (Workers) | - | - |
-| **Railway** | - | - | ✅ | ✅ | - |
-| **Render** | - | - | ✅ | ✅ | - |
-| **Infomaniak** | - | - | ✅ | ✅ | - |
-| **Scaleway** | - | - | ✅ | ✅ | - |
-| **AWS** | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **DigitalOcean** | ✅ | ✅ | ✅ | ✅ | - |
+| Template     | What it produces                 | Best platforms                                                                                 | Deploy command                            |
+| ------------ | -------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `vite-react` | Static SPA (`dist/`)             | Vercel, Netlify, Cloudflare Pages, S3+CloudFront                                               | `pnpm build` → upload `dist/`             |
+| `astro`      | Static site or SSR               | Vercel (`@astrojs/vercel` adapter), Netlify, Cloudflare Pages                                  | `pnpm build` → `dist/`                    |
+| `nextjs-app` | Fullstack Next.js app            | **Vercel** (first-class), or self-host `next start` on Railway/Render/AWS/DO                   | `pnpm build` → `next start`               |
+| `api-server` | Hono API (server-agnostic)       | Railway, Render, Cloudflare Workers, Vercel/Netlify functions, AWS ECS/Lambda, DO App Platform | `pnpm build` + Dockerfile, or edge bundle |
+| `sanity-cms` | Sanity Studio                    | **Sanity hosting** (`*.sanity.studio`) or self-host the built studio                           | `pnpm deploy` (`sanity deploy`)           |
+| `expo-app`   | iOS/Android binaries + web build | **EAS Build/Submit** (app stores); web via `expo export --platform web` → any static host      | `eas build` / `eas submit`                |
+| `cli`        | npm package with `bin`           | **npm registry**                                                                               | `pnpm build && npm publish`               |
+| `library`    | npm package (ESM/CJS+dts)        | **npm registry**                                                                               | `pnpm pack:check && npm publish`          |
+| `extension`  | MV3 extension (`dist/`)          | **Chrome Web Store**, Edge Add-ons, Firefox AMO                                                | zip `dist/` → store dashboard upload      |
 
-### Deployment Categories
+### Template × platform matrix
 
-- **Frontend Platforms**: Vercel, Netlify, Cloudflare Pages (static site hosting)
-- **Backend Platforms**: Railway, Render, Cloudflare Workers, Infomaniak, Scaleway (API/server deployment)
-- **Full-Stack Platforms**: AWS, DigitalOcean (complete infrastructure control)
+| Platform                     | vite-react       | astro            | nextjs-app      | api-server               | sanity-cms    | expo-app (web)       | cli / library           | extension                     |
+| ---------------------------- | ---------------- | ---------------- | --------------- | ------------------------ | ------------- | -------------------- | ----------------------- | ----------------------------- |
+| **Vercel**                   | ✅               | ✅               | ✅ first-class  | ✅ functions             | ✅ self-host  | ✅ static            | —                       | —                             |
+| **Netlify**                  | ✅               | ✅               | ✅              | ✅ edge/functions        | ✅ self-host  | ✅ static            | —                       | —                             |
+| **Cloudflare Pages/Workers** | ✅               | ✅               | ⚠️ via adapter  | ✅ Workers               | ✅ self-host  | ✅ static            | —                       | —                             |
+| **Railway**                  | —                | —                | ✅ `next start` | ✅                       | —             | —                    | —                       | —                             |
+| **Render**                   | ✅ static        | ✅ static        | ✅              | ✅                       | —             | ✅ static            | —                       | —                             |
+| **Infomaniak**               | ✅ static        | ✅ static        | ✅              | ✅ Node.js site          | —             | ✅ static            | —                       | —                             |
+| **Scaleway**                 | —                | —                | ✅ containers   | ✅ Serverless Containers | —             | —                    | —                       | —                             |
+| **AWS**                      | ✅ S3+CloudFront | ✅ S3+CloudFront | ✅ ECS/Lambda   | ✅ ECS Fargate/Lambda    | —             | ✅ S3+CloudFront     | ✅ npm via CodeArtifact | —                             |
+| **DigitalOcean**             | ✅ static        | ✅ static        | ✅ App Platform | ✅ App Platform          | —             | ✅ static            | —                       | —                             |
+| **Store / registry**         | —                | —                | —               | —                        | sanity.studio | EAS (App Store/Play) | npm                     | Chrome Web Store / Edge / AMO |
 
-### Platform Highlights
+### Deployment categories
 
-- **Privacy-Focused**: Infomaniak (Swiss data residency, GDPR compliance)
-- **Edge Computing**: Cloudflare Workers (global edge deployment)
-- **Enterprise-Ready**: AWS, Scaleway (full infrastructure control)
-- **Developer-Friendly**: Vercel, Netlify, Railway, Render (simple deployment)
-- **Cost-Effective**: DigitalOcean, Infomaniak, Scaleway (competitive pricing)
+- **Static site hosts**: Vercel, Netlify, Cloudflare Pages, AWS S3+CloudFront, DigitalOcean static, Render/Infomaniak static
+- **Backend/PaaS**: Railway, Render, Cloudflare Workers, Infomaniak Node.js, Scaleway, AWS, DigitalOcean App Platform
+- **Registries/stores**: npm (cli, library), Chrome Web Store / Edge / AMO (extension), Sanity hosting (studio), EAS (mobile)
 
-> **See Also**: [ARCHITECTURE.md](./ARCHITECTURE.md) for system design details, [GETTING_STARTED.md](./GETTING_STARTED.md) for local development setup.
+### Platform highlights
+
+- **Privacy-focused**: Infomaniak (Swiss data residency, GDPR compliance)
+- **Edge computing**: Cloudflare Workers/Pages (global CDN + edge runtime)
+- **Enterprise-ready**: AWS, Scaleway (full infrastructure control)
+- **Developer-friendly**: Vercel, Netlify, Railway, Render (git-push deploys)
+- **Cost-effective**: DigitalOcean, Infomaniak, Scaleway (competitive pricing)
+
+> **Scaffold first:** templates stay pristine. Deploy an in-repo app from `apps/<name>`
+> (created with `pnpm app:new <template> <name>`) or a standalone project from
+> `pnpm create-from-template <template> ../dest` — see [apps/README.md](./apps/README.md).
+>
+> **See Also**: [ARCHITECTURE.md](./ARCHITECTURE.md) for system design, [GETTING_STARTED.md](./GETTING_STARTED.md) for local setup.
+
+## Deploying by Template
+
+Recipes per template. In all cases, build from a **scaffolded app** (`pnpm app:new <template> <name>` →
+`apps/<name>`, or standalone `pnpm create-from-template <template> ../dest`), not from `templates/`.
+
+### vite-react (SPA) → Vercel / Netlify / Cloudflare Pages / S3+CloudFront
+
+```bash
+cd apps/web          # or your standalone scaffold
+pnpm build           # -> dist/
+```
+
+- **Vercel/Netlify**: git-connect the repo; both auto-detect Vite (`build: pnpm build`, `output/publish: dist`).
+  Monorepo on Vercel: set **Root Directory** to the app dir; build command `turbo build --filter=<app>`
+  (Vercel infers the filter from the root dir for Turborepo).
+- **Netlify SPA routing** (TanStack Router uses pushState): keep the `/* → /index.html` redirect in `netlify.toml`.
+- **Cloudflare Pages**: `npx wrangler pages deploy dist` (or dashboard with `pages_build_output_dir = "dist"`).
+- **S3+CloudFront**: upload `dist/` with correct content types; CloudFront default root object `index.html`, plus a 403/404 → `/index.html` error response for client routes.
+
+### astro → Vercel / Netlify / Cloudflare Pages
+
+Static by default (`pnpm build` → `dist/`). For SSR, add the platform adapter, e.g.
+`pnpm add @astrojs/vercel` and `output: 'server', adapter: vercel()` in `astro.config.mjs` for Vercel.
+Static deploys work the same as vite-react above.
+
+### nextjs-app → Vercel (first-class) or self-hosted `next start`
+
+- **Vercel**: git-connect; Next.js is auto-detected (`build: next build`, output `.next`). Monorepo:
+  Root Directory = app dir, build command `turbo build --filter=<app>`. Set `AUTH_SECRET`,
+  `DATABASE_URL` in Project Settings → Environment Variables (Secrets for sensitive values;
+  64 KB total per deployment across all variables).
+- **Self-hosted** (Railway/Render/DO/AWS): `pnpm build` then `pnpm start` (`next start -p $PORT`).
+  Requires Node.js ≥ 18.18 (use 22 LTS). `DATABASE_URL` enables the Drizzle store.
+
+### api-server → Railway / Render / Cloudflare Workers / Vercel & Netlify functions / AWS / DO App Platform
+
+The Hono app is server-agnostic (`app.fetch`), so pick by runtime:
+
+- **Railway/Render/DO**: git-connect or Dockerfile; start `pnpm start` (listens on `$PORT`).
+  Railway monorepos are auto-detected — set the service root and start command per app.
+  Railway's PostgreSQL add-on injects `DATABASE_URL` automatically into referencing services.
+- **Cloudflare Workers**: bundle for the edge (`main = "src/index.ts"`,
+  `compatibility_date = "2025-01-01"` or later **plus** `compatibility_flags = ["nodejs_compat"]` —
+  required for Node APIs since 2024-09-23). D1/KV bindings via `wrangler.toml`; deploy `npx wrangler deploy`.
+- **Vercel/Netlify functions**: wrap with the platform adapter (`@hono/vercel`, Netlify edge/functions).
+- **AWS**: ECS Fargate (push image to ECR, task definition with `PORT` env) or Lambda (`@hono/aws-lambda`).
+
+### sanity-cms → Sanity hosting or self-host
+
+- **Sanity hosting** (quickest): from the studio dir run `pnpm deploy` (`sanity deploy`) →
+  hosted at `<project>.sanity.studio`. Custom domain via sanity.io/manage after `sanity deploy --external`.
+- **Self-host**: `pnpm build` → serve `dist/` statically (Vercel/Netlify/Pages/S3). Set
+  `SANITY_STUDIO_PROJECT_ID`/`SANITY_STUDIO_DATASET` as build-time env vars.
+
+### expo-app → EAS (app stores) + static web
+
+- **Mobile**: `npm i -g eas-cli && eas login`, add `eas.json` with `build`/`submit` profiles
+  (`production`), then `eas build --platform ios|android --profile production` and
+  `eas submit --platform ios|android --profile production` (App Store Connect / Google Play credentials).
+- **Web**: `pnpm build` (`expo export --platform web --output-dir dist`) → deploy `dist/`
+  to Vercel/Netlify/Cloudflare Pages like any static site.
+- Point the app at your API with `EXPO_PUBLIC_API_URL` (build-time env; must be HTTPS in production).
+
+### cli / library → npm registry
+
+```bash
+pnpm build            # tsup -> dist/ (cli keeps its shebang bin entry)
+pnpm test
+pnpm pack:check      # library only: attw --pack + publint
+npm publish           # add --provenance --access public for public scoped packages
+```
+
+CLI users install with `npm i -g <pkg>`; the `bin` entry in package.json wires the command.
+2FA is required on the npm account for publish.
+
+### extension → Chrome Web Store / Edge / Firefox
+
+```bash
+pnpm build            # -> dist/ with manifest.json at root
+cd dist && zip -r ../extension.zip . && cd ..
+```
+
+Upload `extension.zip` in the Chrome Developer Dashboard (**Add new item** → Choose file).
+Edge Add-ons and Firefox AMO accept the same unpacked `dist/` (Firefox needs a signed zip via AMO).
+Keep secrets out of `public/` — anything bundled is readable.
 
 ## Pre-Deployment Checklist
 
@@ -83,39 +191,47 @@ Before deploying to production, ensure you have:
 
 ### Vercel
 
-Best for: `vite-react` template, `astro` template
+Best for: `nextjs-app` (first-class), `vite-react`, `astro`, self-hosted Sanity studio, expo web export
 
 **Setup:**
 
 1. Install Vercel CLI:
+
 ```bash
 npm i -g vercel
 ```
 
-2. Deploy from root:
+2. Deploy from the scaffolded app:
+
 ```bash
-# For vite-react template
-cd templates/vite-react
+cd apps/web   # scaffolded via: pnpm app:new vite-react web
 pnpm build
 vercel --prod
 ```
 
-3. Configure build settings in `vercel.json`:
+3. Monorepo: set **Root Directory** to the app dir in Project Settings. Vercel auto-detects
+   Turborepo and infers `turbo build --filter=<app>`; override with `buildCommand` in `vercel.json`:
+
 ```json
 {
-  "buildCommand": "pnpm build",
+  "buildCommand": "turbo build --filter=web",
   "outputDirectory": "dist",
-  "framework": "vite",
   "installCommand": "pnpm install"
 }
 ```
 
-**Environment Variables:**
-- Navigate to Project Settings → Environment Variables
-- Add all variables from `.env.client`
-- Prefix client variables with `VITE_`
+(For `nextjs-app` no `vercel.json` is needed — Next.js is auto-detected, output `.next`.)
+
+**Environment variables:**
+
+- Project Settings → Environment Variables → choose **Secret** for sensitive values
+  (`AUTH_SECRET`, `DATABASE_URL`, `STRIPE_SECRET_KEY`); plain **Config** for the rest.
+  Limit: 64 KB total per deployment across all variables.
+- CLI: `vercel env add AUTH_SECRET production` / `vercel env pull .env.local`.
+- Client bundles only see framework-prefixed vars (`VITE_*`, `NEXT_PUBLIC_*`, `EXPO_PUBLIC_*`).
 
 **Custom Domain:**
+
 ```bash
 vercel domains add yourdomain.com
 ```
@@ -124,23 +240,26 @@ vercel domains add yourdomain.com
 
 ### Netlify
 
-Best for: `vite-react` template, `astro` template
+Best for: `vite-react`, `astro`, expo web export (static)
 
 **Setup:**
 
 1. Install Netlify CLI:
+
 ```bash
 npm i -g netlify-cli
 ```
 
 2. Deploy:
+
 ```bash
-cd templates/vite-react
+cd apps/web   # scaffolded via: pnpm app:new vite-react web
 pnpm build
 netlify deploy --prod --dir=dist
 ```
 
 3. Configure `netlify.toml`:
+
 ```toml
 [build]
   command = "pnpm build"
@@ -153,43 +272,60 @@ netlify deploy --prod --dir=dist
 ```
 
 **Environment Variables:**
-- Site Settings → Build & Deploy → Environment
-- Add all `.env.client` variables
+
+- Site Settings → Build & Deploy → Environment (or `netlify env:set`)
+- Client bundles only see `VITE_*` vars — build them in with the Vite build.
+
+**Notes:**
+
+- Netlify auto-detects Vite on git-connect (build `pnpm build`, publish `dist`); keep the SPA
+  redirect above so TanStack Router's pushState routes resolve.
+- For the `api-server` on Netlify, use Edge Functions/Netlify Functions with the Hono adapter.
 
 **Continuous Deployment:**
+
 - Connect your Git repository
 - Netlify auto-deploys on push to main branch
 
 ### Railway
 
-Best for: `api-server` template
+Best for: `api-server`, `nextjs-app` (self-hosted `next start`)
 
 **Setup:**
 
 1. Install Railway CLI:
+
 ```bash
 npm i -g @railway/cli
 ```
 
 2. Initialize project:
+
 ```bash
 railway login
 railway init
 ```
 
 3. Deploy API server:
+
 ```bash
-cd templates/api-server
+cd apps/my-api   # scaffolded via: pnpm app:new api-server my-api
 railway up
 ```
 
 4. Add PostgreSQL database:
+
 ```bash
 railway add
-# Select PostgreSQL
+# Select PostgreSQL — it injects DATABASE_URL into referencing services automatically
 ```
 
+**Monorepo note:** Railway auto-detects pnpm/npm/yarn/bun monorepos and stages one service per
+deployable package. Set each service's **Root Directory** to its app dir (e.g. `apps/my-api`)
+and start command to `pnpm start`; the app listens on Railway's injected `$PORT`.
+
 **Environment Variables:**
+
 ```bash
 # Set via CLI
 railway variables set DATABASE_URL=postgresql://...
@@ -200,12 +336,14 @@ railway variables set NODE_ENV=production
 ```
 
 **Database Migrations:**
+
 ```bash
 # Run migrations on Railway
 railway run pnpm migrate:run
 ```
 
 **Custom Domain:**
+
 - Settings → Domains → Custom Domain
 - Add CNAME record pointing to your Railway URL
 
@@ -213,18 +351,21 @@ railway run pnpm migrate:run
 
 ### Render
 
-Best for: `api-server` template
+Best for: `api-server`, `nextjs-app` (self-hosted `next start`), static sites
 
 **Setup:**
 
-1. Create `render.yaml` in project root:
+1. Create `render.yaml` in project root (Blueprint spec — `env: node` defaults to the
+   current Node LTS, 22):
+
 ```yaml
 services:
   - type: web
     name: myapp-api
     env: node
-    buildCommand: pnpm install && pnpm build
-    startCommand: pnpm start
+    rootDir: apps/my-api # monorepo: point at the scaffolded app
+    buildCommand: pnpm install && pnpm turbo build --filter=my-api
+    startCommand: pnpm start # Hono listens on $PORT; Next.js: next start -p $PORT
     envVars:
       - key: DATABASE_URL
         fromDatabase:
@@ -242,18 +383,21 @@ databases:
 ```
 
 2. Deploy:
+
 ```bash
 # Connect your Git repository
 # Render auto-deploys from render.yaml
 ```
 
 **Health Checks:**
+
 ```javascript
 // Add to your Hono api-server template
 app.get('/api/health', (c) => c.json({ status: 'ok' }));
 ```
 
 **Database Backups:**
+
 - Dashboard → Database → Backups
 - Enable automatic daily backups
 
@@ -266,23 +410,27 @@ Best for: All templates, production-scale deployments
 For `vite-react` and `astro` templates:
 
 1. Build your app:
+
 ```bash
-cd templates/vite-react
+cd apps/web   # scaffolded via: pnpm app:new vite-react web
 pnpm build
 ```
 
 2. Create S3 bucket:
+
 ```bash
 aws s3 mb s3://myapp-prod
 aws s3 website s3://myapp-prod --index-document index.html
 ```
 
 3. Upload files:
+
 ```bash
 aws s3 sync dist/ s3://myapp-prod --delete
 ```
 
 4. Create CloudFront distribution:
+
 ```bash
 aws cloudfront create-distribution \
   --origin-domain-name myapp-prod.s3.amazonaws.com \
@@ -290,14 +438,17 @@ aws cloudfront create-distribution \
 ```
 
 5. Configure Cache Policy for SPA routing:
+
 ```json
 {
   "ErrorResponses": {
-    "Items": [{
-      "ErrorCode": 404,
-      "ResponseCode": 200,
-      "ResponsePagePath": "/index.html"
-    }]
+    "Items": [
+      {
+        "ErrorCode": 404,
+        "ResponseCode": 200,
+        "ResponsePagePath": "/index.html"
+      }
+    ]
   }
 }
 ```
@@ -307,8 +458,9 @@ aws cloudfront create-distribution \
 For the `api-server` template:
 
 1. Create `Dockerfile`:
+
 ```dockerfile
-FROM node:18-alpine
+FROM node:22-alpine
 
 WORKDIR /app
 
@@ -320,7 +472,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY packages/types/package.json ./packages/types/
 COPY packages/db/package.json ./packages/db/
 COPY packages/server-utils/package.json ./packages/server-utils/
-COPY templates/api-server/package.json ./templates/api-server/
+COPY apps/my-api/package.json ./apps/my-api/
 
 # Install dependencies
 RUN pnpm install --frozen-lockfile
@@ -339,6 +491,7 @@ CMD ["pnpm", "start"]
 ```
 
 2. Build and push image:
+
 ```bash
 aws ecr create-repository --repository-name myapp-api
 docker build -t myapp-api .
@@ -347,6 +500,7 @@ docker push <account-id>.dkr.ecr.us-east-1.amazonaws.com/myapp-api:latest
 ```
 
 3. Create ECS service:
+
 ```bash
 aws ecs create-cluster --cluster-name myapp-cluster
 aws ecs create-service \
@@ -358,6 +512,7 @@ aws ecs create-service \
 ```
 
 4. Configure RDS (PostgreSQL):
+
 ```bash
 aws rds create-db-instance \
   --db-instance-identifier myapp-db \
@@ -377,6 +532,7 @@ Best for: All templates, cost-effective deployments
 #### App Platform (Simple Deployment)
 
 1. Create `app.yaml`:
+
 ```yaml
 name: myapp
 services:
@@ -398,10 +554,11 @@ services:
 databases:
   - name: db
     engine: PG
-    version: "14"
+    version: '14'
 ```
 
 2. Deploy:
+
 ```bash
 doctl apps create --spec app.yaml
 ```
@@ -409,6 +566,7 @@ doctl apps create --spec app.yaml
 #### Droplets (Full Control)
 
 1. Create droplet:
+
 ```bash
 doctl compute droplet create myapp \
   --image ubuntu-22-04-x64 \
@@ -417,6 +575,7 @@ doctl compute droplet create myapp \
 ```
 
 2. Install dependencies:
+
 ```bash
 ssh root@your-droplet-ip
 apt update && apt upgrade -y
@@ -425,6 +584,7 @@ npm install -g pnpm
 ```
 
 3. Clone and build:
+
 ```bash
 git clone <your-repo> /var/www/myapp
 cd /var/www/myapp
@@ -433,6 +593,7 @@ pnpm build
 ```
 
 4. Configure Nginx:
+
 ```nginx
 server {
     listen 80;
@@ -450,6 +611,7 @@ server {
 ```
 
 5. Set up PM2 for process management:
+
 ```bash
 npm install -g pm2
 pm2 start pnpm --name myapp -- start
@@ -459,28 +621,32 @@ pm2 save
 
 ### Cloudflare Pages
 
-Best for: `vite-react` template, `astro` template
+Best for: `vite-react`, `astro`, expo web export (static)
 
 **Privacy & Performance**: Global CDN, edge caching, excellent performance
 
 **Setup:**
 
 1. Install Wrangler CLI:
+
 ```bash
 npm install -g wrangler
 ```
 
 2. Deploy static site:
+
 ```bash
-cd templates/vite-react
+cd apps/web   # scaffolded via: pnpm app:new vite-react web
 pnpm build
 npx wrangler pages deploy dist
 ```
 
 3. Configure `wrangler.toml`:
+
 ```toml
 name = "myapp"
-compatibility_date = "2023-10-30"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]   # required for Node APIs (jose, scrypt, postgres) on compat dates >= 2024-09-23
 
 [env.production]
 workers_dev = false
@@ -490,6 +656,7 @@ NODE_ENV = "production"
 ```
 
 **Environment Variables:**
+
 ```bash
 # Set via Wrangler CLI
 npx wrangler pages secret put VITE_API_URL --env=production
@@ -499,11 +666,13 @@ npx wrangler pages secret put VITE_PUBLIC_KEY --env=production
 ```
 
 **Custom Domain:**
+
 ```bash
 npx wrangler pages domain add yourdomain.com --env=production
 ```
 
 **CDN & Caching Strategy:**
+
 ```javascript
 // Cache static assets for 1 year
 // Cache HTML for 1 hour
@@ -521,16 +690,19 @@ Best for: `api-server` template, edge functions, global distribution
 **Setup:**
 
 1. Create Worker:
+
 ```bash
 npx wrangler init myapp-worker
 cd myapp-worker
 ```
 
 2. Configure `wrangler.toml`:
+
 ```toml
 name = "myapp-api"
 main = "src/index.ts"
-compatibility_date = "2023-10-30"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]   # required for Node APIs (jose, scrypt, postgres) on compat dates >= 2024-09-23
 
 # Database bindings
 [[d1_databases]]
@@ -550,11 +722,13 @@ JWT_SECRET = "your-secret-key"
 ```
 
 3. Deploy Worker:
+
 ```bash
 npx wrangler deploy --env=production
 ```
 
 **Database Setup (D1):**
+
 ```bash
 # Create D1 database
 npx wrangler d1 create myapp-db
@@ -564,6 +738,7 @@ npx wrangler d1 execute myapp-db --file=./migrations/schema.sql --env=production
 ```
 
 **KV Store for Sessions:**
+
 ```bash
 # Create KV namespace
 npx wrangler kv:namespace create SESSIONS
@@ -572,6 +747,7 @@ npx wrangler kv:namespace create SESSIONS
 ```
 
 **CORS Configuration:**
+
 ```typescript
 // src/index.ts
 export default {
@@ -596,6 +772,7 @@ export default {
 ```
 
 **Rate Limiting:**
+
 ```typescript
 // Implement rate limiting using KV store
 const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -606,7 +783,9 @@ if (requests && parseInt(requests) > 100) {
   return new Response('Rate limit exceeded', { status: 429 });
 }
 
-await env.SESSIONS.put(rateLimitKey, String((parseInt(requests) || 0) + 1), { expirationTtl: 3600 });
+await env.SESSIONS.put(rateLimitKey, String((parseInt(requests) || 0) + 1), {
+  expirationTtl: 3600,
+});
 ```
 
 ### Cloudflare R2 (Object Storage)
@@ -614,6 +793,7 @@ await env.SESSIONS.put(rateLimitKey, String((parseInt(requests) || 0) + 1), { ex
 Best for: Static assets, file uploads, media storage
 
 **Setup:**
+
 ```bash
 # Create R2 bucket
 npx wrangler r2 bucket create myapp-assets
@@ -625,16 +805,17 @@ bucket_name = "myapp-assets"
 ```
 
 **File Upload Example:**
+
 ```typescript
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     if (request.method === 'POST') {
       const formData = await request.formData();
       const file = formData.get('file') as File;
-      
+
       const key = `uploads/${Date.now()}-${file.name}`;
       await env.ASSETS.put(key, file.stream());
-      
+
       return new Response(JSON.stringify({ key, url: `https://pub-xxx.r2.dev/${key}` }));
     }
     return new Response('Method not allowed', { status: 405 });
@@ -643,6 +824,7 @@ export default {
 ```
 
 **Signed URLs for Private Assets:**
+
 ```typescript
 const url = await env.ASSETS.createSignedUrl('private-file.jpg', 3600);
 ```
@@ -650,12 +832,14 @@ const url = await env.ASSETS.createSignedUrl('private-file.jpg', 3600);
 ### Cloudflare WAF (Web Application Firewall)
 
 **Setup via Dashboard:**
+
 1. Security → WAF → Custom rules
 2. Rate limiting rules (100 requests per 10 minutes per IP)
 3. Bot management (challenge suspicious traffic)
 4. DDoS protection (automatically enabled)
 
 **Custom Rules Example:**
+
 ```javascript
 # Block common attack patterns
 (http.request.uri.path contains "sqlmap" or http.request.uri.path contains "wp-admin")
@@ -670,12 +854,14 @@ const url = await env.ASSETS.createSignedUrl('private-file.jpg', 3600);
 ### Cloudflare DDoS Protection
 
 **Automatic Protection:**
+
 - L3/L4 DDoS protection (free)
 - L7 DDoS protection (Pro/Enterprise)
 - Always-on monitoring
 - No configuration needed
 
 **Custom Rules:**
+
 ```javascript
 # Rate limiting for API endpoints
 (http.request.uri.path contains "/api/" and rate(5m) > 1000)
@@ -690,6 +876,7 @@ Best for: `api-server` template, privacy-focused projects
 **Privacy & Compliance**: Swiss data residency, GDPR compliance, encrypted backups, no third-party data sharing
 
 **Key Features:**
+
 - **Data Residency**: All data stored in Switzerland
 - **GDPR Compliance**: Built-in privacy controls
 - **Encrypted Backups**: Automatic and manual backup encryption
@@ -699,6 +886,7 @@ Best for: `api-server` template, privacy-focused projects
 ### Setup
 
 #### 1. Create Account
+
 ```bash
 # Register at infomaniak.com
 # Choose hosting plan (App Hosting or Virtual Server)
@@ -709,12 +897,14 @@ Best for: `api-server` template, privacy-focused projects
 **Option A: Managed Hosting (Similar to Railway/Render)**
 
 1. Upload via Git:
+
 ```bash
 # Connect GitHub repository
 # Auto-deploy on push to main branch
 ```
 
 2. Configure build:
+
 ```yaml
 # infomaniak.yml
 build:
@@ -724,7 +914,7 @@ build:
     - pnpm build
 
 start:
-  command: "pnpm start"
+  command: 'pnpm start'
   port: 4000
 
 environments:
@@ -735,6 +925,7 @@ environments:
 ```
 
 3. Environment Variables:
+
 ```bash
 # Dashboard → Environment Variables
 NODE_ENV=production
@@ -746,12 +937,14 @@ API_PORT=4000
 **Option B: Virtual Server (VPS)**
 
 1. Create VPS:
+
 ```bash
 # Choose Ubuntu 22.04 LTS
 # Recommended: 2 vCPU, 4GB RAM, 50GB SSD
 ```
 
 2. Server Setup:
+
 ```bash
 # SSH into server
 ssh root@your-server-ip
@@ -759,7 +952,7 @@ ssh root@your-server-ip
 # Update system
 apt update && apt upgrade -y
 
-# Install Node.js 18
+# Install Node.js 22 LTS
 curl -fsSL https://deb.nodesource.com/setup_18.x | bash -
 apt install -y nodejs
 
@@ -774,6 +967,7 @@ apt install -y postgresql postgresql-contrib
 ```
 
 3. Deploy Application:
+
 ```bash
 # Clone repository
 git clone <your-repo> /var/www/myapp
@@ -794,6 +988,7 @@ pm2 save
 ### Database Setup (PostgreSQL)
 
 #### Managed Database:
+
 ```bash
 # Create PostgreSQL database in Infomaniak dashboard
 # Get connection string: postgresql://user:password@host:5432/database
@@ -803,6 +998,7 @@ DATABASE_URL=postgresql://user:password@host:5432/database
 ```
 
 #### Manual PostgreSQL Setup:
+
 ```bash
 # Connect to PostgreSQL
 sudo -u postgres psql
@@ -823,6 +1019,7 @@ systemctl restart postgresql
 ### SSL/TLS Setup
 
 **Let's Encrypt (Free SSL):**
+
 ```bash
 # Install Certbot
 apt install -y certbot python3-certbot-nginx
@@ -836,6 +1033,7 @@ crontab -e
 ```
 
 **Infomaniak Managed SSL:**
+
 - SSL certificates included with hosting plans
 - Automatic renewal
 - Free Let's Encrypt certificates
@@ -843,6 +1041,7 @@ crontab -e
 ### Encrypted Backups
 
 #### Automatic Encrypted Backups:
+
 ```bash
 # Enable in dashboard → Backups
 # Frequency: Daily/Weekly
@@ -851,6 +1050,7 @@ crontab -e
 ```
 
 #### Manual Backup Script:
+
 ```bash
 #!/bin/bash
 # /opt/myapp/backup.sh
@@ -870,6 +1070,7 @@ echo "Backup completed: db_backup_$DATE.sql.gz.gpg"
 ### Monitoring & Logging
 
 #### Application Monitoring:
+
 ```bash
 # PM2 monitoring
 pm2 monit
@@ -882,6 +1083,7 @@ apt install -y htop iotop
 ```
 
 #### Health Checks:
+
 ```typescript
 // Add to your API server
 app.get('/health', async (req, res) => {
@@ -905,6 +1107,7 @@ app.get('/health', async (req, res) => {
 ### Swiss Privacy Compliance
 
 #### Data Protection Features:
+
 - **Swiss Data Residency**: All data stays in Switzerland
 - **GDPR Compliance**: Built-in consent management
 - **No US Surveillance**: Protected from CLOUD Act
@@ -912,6 +1115,7 @@ app.get('/health', async (req, res) => {
 - **Privacy by Design**: Minimal data collection
 
 #### GDPR Compliance Setup:
+
 ```typescript
 // Add privacy headers
 app.use((req, res, next) => {
@@ -939,6 +1143,7 @@ Best for: `api-server` template, production-scale deployments
 **Enterprise Features**: Docker/Kubernetes, VPC networking, security groups, managed databases, auto-scaling
 
 **Key Features:**
+
 - **Container Registry**: Build and store Docker images
 - **Kubernetes K8s**: Managed K8s clusters with auto-scaling
 - **VPC Networking**: Private network isolation
@@ -949,6 +1154,7 @@ Best for: `api-server` template, production-scale deployments
 ### Container Registry & Docker Deployment
 
 #### 1. Create Container Registry
+
 ```bash
 # Install Scaleway CLI
 curl -o /usr/local/bin/scw -L https://github.com/scaleway/scaleway-cli/releases/latest/download/scw-linux-amd64
@@ -962,9 +1168,10 @@ scw registry namespace create name=myapp-registry
 ```
 
 #### 2. Build and Push Docker Image
+
 ```dockerfile
 # Dockerfile for api-server
-FROM node:18-alpine
+FROM node:22-alpine
 
 WORKDIR /app
 
@@ -974,7 +1181,7 @@ RUN npm install -g pnpm
 # Copy package files
 COPY package.json pnpm-lock.yaml ./
 COPY packages/*/package.json ./packages/*/
-COPY templates/api-server/package.json ./templates/api-server/
+COPY apps/my-api/package.json ./apps/my-api/
 
 # Install dependencies
 RUN pnpm install --frozen-lockfile
@@ -1001,6 +1208,7 @@ docker push rg.fr-par.scw.cloud/myapp-registry/myapp-api:latest
 #### 3. Deploy with Docker
 
 **Option A: Single Container**
+
 ```bash
 # Create instance
 scw instance server create \
@@ -1018,6 +1226,7 @@ ssh root@instance-ip "docker run -d -p 4000:4000 --name myapp rg.fr-par.scw.clou
 ```
 
 **Option B: Docker Compose**
+
 ```yaml
 # docker-compose.yml
 version: '3.8'
@@ -1025,18 +1234,18 @@ services:
   myapp:
     image: rg.fr-par.scw.cloud/myapp-registry/myapp-api:latest
     ports:
-      - "4000:4000"
+      - '4000:4000'
     environment:
       - NODE_ENV=production
       - DATABASE_URL=postgresql://user:pass@host:5432/db
       - JWT_SECRET=your-secret-key
     restart: unless-stopped
-    
+
   nginx:
     image: nginx:alpine
     ports:
-      - "80:80"
-      - "443:443"
+      - '80:80'
+      - '443:443'
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf
       - ./ssl:/etc/ssl/certs
@@ -1048,6 +1257,7 @@ services:
 ### Kubernetes Deployment
 
 #### 1. Create K8s Cluster
+
 ```bash
 # Create Kubernetes cluster
 scw k8s cluster create \
@@ -1065,6 +1275,7 @@ export KUBECONFIG=kubeconfig.yaml
 #### 2. Deploy Application with Helm
 
 **Create Helm Chart:**
+
 ```bash
 # Install Helm
 curl https://get.helm.sh/helm-v3.13.0-linux-amd64.tar.gz | tar xz
@@ -1075,13 +1286,14 @@ helm create myapp-chart
 ```
 
 **Helm Values:**
+
 ```yaml
 # myapp-chart/values.yaml
 replicaCount: 3
 
 image:
   repository: rg.fr-par.scw.cloud/myapp-registry/myapp-api
-  tag: "latest"
+  tag: 'latest'
   pullPolicy: Always
 
 service:
@@ -1120,6 +1332,7 @@ resources:
 ```
 
 **Deploy:**
+
 ```bash
 # Deploy with Helm
 helm upgrade --install myapp ./myapp-chart \
@@ -1135,6 +1348,7 @@ kubectl get ingress
 ### VPC & Networking
 
 #### 1. Create VPC and Subnet
+
 ```bash
 # Create VPC
 scw vpc private-network create \
@@ -1152,6 +1366,7 @@ scw vpc subnet create \
 #### 2. Security Groups
 
 **Create Security Group:**
+
 ```bash
 # Create security group
 scw instance security-group create \
@@ -1194,6 +1409,7 @@ scw instance security-group add-rule myapp-sg \
 #### 3. Load Balancer
 
 **Create Load Balancer:**
+
 ```bash
 # Create load balancer
 scw lb create \
@@ -1220,6 +1436,7 @@ scw lb target create \
 ### Database Services (Managed PostgreSQL)
 
 #### 1. Create Database Instance
+
 ```bash
 # Create PostgreSQL instance
 scw db instance create \
@@ -1234,6 +1451,7 @@ scw db instance list
 ```
 
 #### 2. Configure Database
+
 ```bash
 # Create database
 scw db database create \
@@ -1252,6 +1470,7 @@ echo $CONNECTION_STRING
 ```
 
 #### 3. Redis Cache (Optional)
+
 ```bash
 # Create Redis cluster
 scw redis cluster create \
@@ -1263,6 +1482,7 @@ scw redis cluster create \
 ### Auto-scaling Configuration
 
 #### Horizontal Pod Autoscaler (HPA):
+
 ```yaml
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
@@ -1276,21 +1496,22 @@ spec:
   minReplicas: 3
   maxReplicas: 20
   metrics:
-  - type: Resource
-    resource:
-      name: cpu
-      target:
-        type: Utilization
-        averageUtilization: 70
-  - type: Resource
-    resource:
-      name: memory
-      target:
-        type: Utilization
-        averageUtilization: 80
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80
 ```
 
 #### Vertical Pod Autoscaler (VPA):
+
 ```yaml
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
@@ -1302,12 +1523,13 @@ spec:
     kind: Deployment
     name: myapp
   updatePolicy:
-    updateMode: "Auto"
+    updateMode: 'Auto'
 ```
 
 ### Monitoring & Logging
 
 #### 1. Enable Scaleway Observability
+
 ```bash
 # Enable metrics and logs
 scw observability enable \
@@ -1316,16 +1538,17 @@ scw observability enable \
 ```
 
 #### 2. Application Monitoring
+
 ```typescript
 // Add to your API server
 app.get('/health', async (req, res) => {
   try {
     // Database health check
     await db.execute(sql`SELECT 1`);
-    
+
     // Memory usage
     const memoryUsage = process.memoryUsage();
-    
+
     res.status(200).json({
       status: 'ok',
       timestamp: new Date().toISOString(),
@@ -1351,6 +1574,7 @@ app.get('/health', async (req, res) => {
 ### PostgreSQL (Production)
 
 **Railway:**
+
 ```bash
 railway add
 # Select PostgreSQL
@@ -1358,12 +1582,14 @@ railway add
 ```
 
 **Render:**
+
 ```bash
 # Create PostgreSQL database in dashboard
 # Add connection string to environment variables
 ```
 
 **Cloudflare D1:**
+
 ```bash
 # Create D1 database
 npx wrangler d1 create myapp-db
@@ -1377,6 +1603,7 @@ DATABASE_URL=postgres://user:password@localhost:5432/database
 ```
 
 **Infomaniak:**
+
 ```bash
 # Create PostgreSQL database in dashboard
 # Get connection string: postgresql://user:password@host:5432/database
@@ -1386,6 +1613,7 @@ DATABASE_URL=postgresql://user:password@host:5432/database
 ```
 
 **Scaleway:**
+
 ```bash
 # Create PostgreSQL instance
 scw db instance create \
@@ -1404,6 +1632,7 @@ echo $CONNECTION_STRING
 ```
 
 **AWS RDS:**
+
 ```bash
 aws rds create-db-instance \
   --db-instance-identifier myapp-prod \
@@ -1416,6 +1645,7 @@ aws rds create-db-instance \
 ```
 
 **DigitalOcean:**
+
 ```bash
 # Create managed PostgreSQL database
 doctl databases create myapp-db \
@@ -1532,30 +1762,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v2
         with:
           version: 8
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
           node-version: '18'
           cache: 'pnpm'
-      
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      
+
       - name: Type check
         run: pnpm type-check
-      
+
       - name: Lint
         run: pnpm lint
-      
+
       - name: Test
         run: pnpm test
-      
+
       - name: Build
         run: pnpm build
 
@@ -1564,7 +1794,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      
+
       - name: Deploy to Vercel
         uses: amondnet/vercel-action@v20
         with:
@@ -1586,7 +1816,7 @@ stages:
 
 test:
   stage: test
-  image: node:18-alpine
+  image: node:22-alpine
   before_script:
     - npm install -g pnpm
     - pnpm install --frozen-lockfile
@@ -1597,7 +1827,7 @@ test:
 
 build:
   stage: build
-  image: node:18-alpine
+  image: node:22-alpine
   before_script:
     - npm install -g pnpm
     - pnpm install --frozen-lockfile
@@ -1610,7 +1840,7 @@ build:
 
 deploy:
   stage: deploy
-  image: node:18-alpine
+  image: node:22-alpine
   script:
     - npm install -g netlify-cli
     - netlify deploy --prod --dir=dist
@@ -1631,7 +1861,7 @@ orbs:
 jobs:
   test:
     docker:
-      - image: cimg/node:18.0
+      - image: cimg/node:22
     steps:
       - checkout
       - node/install-packages:
@@ -1648,7 +1878,7 @@ jobs:
 
   deploy:
     docker:
-      - image: cimg/node:18.0
+      - image: cimg/node:22
     steps:
       - checkout
       - node/install-packages:
@@ -1677,17 +1907,20 @@ workflows:
 ### Drizzle Kit Migrations
 
 1. **Generate migration:**
+
 ```bash
 pnpm migrate:create   # from the repo root
 ```
 
 2. **Review migration file:**
+
 ```bash
 ls -la drizzle/migrations/
 cat drizzle/migrations/0001_*.sql
 ```
 
 3. **Run migration:**
+
 ```bash
 # Local
 pnpm migrate:run
@@ -1705,6 +1938,7 @@ railway run pnpm migrate:run
 For production deployments with active users:
 
 1. **Additive changes first:**
+
 ```sql
 -- Step 1: Add new column (nullable)
 ALTER TABLE users ADD COLUMN new_email VARCHAR(255);
@@ -1720,6 +1954,7 @@ ALTER TABLE users DROP COLUMN old_email;
 ```
 
 2. **Deploy in stages:**
+
 ```bash
 # Stage 1: Add column
 git commit -m "Add new_email column"
@@ -1762,11 +1997,13 @@ pnpm drizzle-kit drop
 #### Sentry (Error Tracking)
 
 1. Install:
+
 ```bash
 pnpm add @sentry/node @sentry/react
 ```
 
 2. Configure server:
+
 ```typescript
 // Server setup
 import * as Sentry from '@sentry/node';
@@ -1782,6 +2019,7 @@ app.use(Sentry.Handlers.errorHandler());
 ```
 
 3. Configure client:
+
 ```typescript
 // Client setup
 import * as Sentry from '@sentry/react';
@@ -1850,9 +2088,7 @@ app.use((req, res, next) => {
 });
 
 // Track database query times
-const result = await metrics.measure('db.query.users', () =>
-  db.select().from(users)
-);
+const result = await metrics.measure('db.query.users', () => db.select().from(users));
 ```
 
 ### Health Checks
@@ -1863,7 +2099,7 @@ app.get('/health', async (req, res) => {
   try {
     // Check database
     await db.execute(sql`SELECT 1`);
-    
+
     res.status(200).json({
       status: 'ok',
       timestamp: new Date().toISOString(),
@@ -1886,6 +2122,7 @@ app.get('/health', async (req, res) => {
 ### Frontend Optimization
 
 1. **Code Splitting:**
+
 ```typescript
 // Lazy load routes
 import { lazy } from 'react';
@@ -1895,6 +2132,7 @@ const Settings = lazy(() => import('./routes/settings'));
 ```
 
 2. **Asset Optimization:**
+
 ```typescript
 // vite.config.ts
 export default defineConfig({
@@ -1912,12 +2150,14 @@ export default defineConfig({
 ```
 
 3. **Image Optimization:**
+
 ```bash
 # Use optimized formats
 pnpm add vite-plugin-image-optimizer
 ```
 
 4. **Caching Strategy:**
+
 ```typescript
 // Service Worker for caching
 // public/sw.js
@@ -1933,6 +2173,7 @@ self.addEventListener('fetch', (event) => {
 ### Backend Optimization
 
 1. **Database Connection Pooling:**
+
 ```typescript
 // packages/db/src/index.ts
 const client = postgres(process.env.DATABASE_URL!, {
@@ -1943,6 +2184,7 @@ const client = postgres(process.env.DATABASE_URL!, {
 ```
 
 2. **Query Optimization:**
+
 ```typescript
 // Use indexes
 await db.execute(sql`
@@ -1951,12 +2193,11 @@ await db.execute(sql`
 `);
 
 // Batch queries
-const users = await db.select()
-  .from(users)
-  .where(inArray(users.id, userIds)); // Better than N+1 queries
+const users = await db.select().from(users).where(inArray(users.id, userIds)); // Better than N+1 queries
 ```
 
 3. **Response Compression:**
+
 ```typescript
 import compression from 'compression';
 
@@ -1964,6 +2205,7 @@ app.use(compression());
 ```
 
 4. **Caching with Redis:**
+
 ```typescript
 import Redis from 'ioredis';
 
@@ -1972,10 +2214,10 @@ const redis = new Redis(process.env.REDIS_URL);
 async function getCachedUser(id: string) {
   const cached = await redis.get(`user:${id}`);
   if (cached) return JSON.parse(cached);
-  
+
   const user = await db.select().from(users).where(eq(users.id, id));
   await redis.set(`user:${id}`, JSON.stringify(user), 'EX', 3600);
-  
+
   return user;
 }
 ```
@@ -1983,6 +2225,7 @@ async function getCachedUser(id: string) {
 ### CDN Setup
 
 **CloudFlare:**
+
 ```bash
 # Point DNS to CloudFlare
 # Enable caching rules
@@ -1990,6 +2233,7 @@ async function getCachedUser(id: string) {
 ```
 
 **AWS CloudFront:**
+
 ```bash
 aws cloudfront create-distribution \
   --origin-domain-name myapp-prod.s3.amazonaws.com \
@@ -2004,6 +2248,7 @@ aws cloudfront create-distribution \
 ### Horizontal Scaling
 
 **Load Balancing:**
+
 ```nginx
 # Nginx load balancer config
 upstream api_servers {
@@ -2022,6 +2267,7 @@ server {
 ```
 
 **Auto-scaling (AWS):**
+
 ```bash
 aws autoscaling create-auto-scaling-group \
   --auto-scaling-group-name myapp-asg \
@@ -2034,16 +2280,19 @@ aws autoscaling create-auto-scaling-group \
 ### Vertical Scaling
 
 **Railway:**
+
 - Dashboard → Settings → Resources
 - Increase memory and CPU allocation
 
 **Render:**
+
 - Dashboard → Instance Type
 - Upgrade to larger instance
 
 ### Database Scaling
 
 **Read Replicas:**
+
 ```typescript
 // packages/db/src/index.ts
 import { drizzle } from 'drizzle-orm/postgres-js';
@@ -2063,6 +2312,7 @@ await dbWrite.insert(users).values(newUser); // Write to primary
 ```
 
 **Connection Pooling (PgBouncer):**
+
 ```bash
 # Add PgBouncer between app and database
 # Railway includes this automatically
@@ -2072,20 +2322,22 @@ await dbWrite.insert(users).values(newUser); // Write to primary
 ### Caching Layers
 
 **Application Cache (Redis):**
+
 ```typescript
 // High-traffic endpoints
 app.get('/api/popular-posts', async (req, res) => {
   const cached = await redis.get('popular-posts');
   if (cached) return res.json(JSON.parse(cached));
-  
+
   const posts = await db.select().from(posts).limit(10);
   await redis.set('popular-posts', JSON.stringify(posts), 'EX', 300);
-  
+
   res.json(posts);
 });
 ```
 
 **CDN Caching:**
+
 ```typescript
 // Set cache headers
 app.use((req, res, next) => {
@@ -2105,6 +2357,7 @@ app.use((req, res, next) => {
 **Issue:** `Module not found` errors during build
 
 **Solution:**
+
 ```bash
 # Clear caches and rebuild
 pnpm clean
@@ -2118,6 +2371,7 @@ pnpm build
 **Issue:** `Connection timeout` or `Connection refused`
 
 **Solution:**
+
 ```bash
 # Check connection string
 echo $DATABASE_URL
@@ -2137,6 +2391,7 @@ psql $DATABASE_URL -c "SELECT 1"
 **Issue:** `JavaScript heap out of memory`
 
 **Solution:**
+
 ```bash
 # Increase Node.js memory limit
 NODE_OPTIONS="--max-old-space-size=4096" pnpm build
@@ -2150,14 +2405,17 @@ NODE_OPTIONS="--max-old-space-size=4096" pnpm build
 **Issue:** `CORS policy: No 'Access-Control-Allow-Origin' header`
 
 **Solution:**
+
 ```typescript
 // Server setup
 import cors from 'cors';
 
-app.use(cors({
-  origin: process.env.ALLOWED_ORIGINS?.split(',') || '*',
-  credentials: true,
-}));
+app.use(
+  cors({
+    origin: process.env.ALLOWED_ORIGINS?.split(',') || '*',
+    credentials: true,
+  })
+);
 ```
 
 #### SSL/TLS Issues
@@ -2165,6 +2423,7 @@ app.use(cors({
 **Issue:** `ERR_CERT_AUTHORITY_INVALID`
 
 **Solution:**
+
 ```bash
 # Use Let's Encrypt for free SSL
 # Railway/Render/Vercel provide automatic SSL
@@ -2176,12 +2435,14 @@ certbot --nginx -d yourdomain.com
 ### Debugging Production Issues
 
 **Enable Debug Logging:**
+
 ```bash
 # Set environment variable
 DEBUG=* NODE_ENV=production pnpm start
 ```
 
 **Check Logs:**
+
 ```bash
 # Railway
 railway logs
@@ -2194,6 +2455,7 @@ aws logs tail /aws/ecs/myapp --follow
 ```
 
 **Database Query Logging:**
+
 ```typescript
 // Enable in development only
 const client = postgres(process.env.DATABASE_URL!, {
@@ -2204,6 +2466,7 @@ const client = postgres(process.env.DATABASE_URL!, {
 ### Performance Debugging
 
 **Profile Database Queries:**
+
 ```sql
 -- PostgreSQL slow query log
 ALTER DATABASE myapp SET log_min_duration_statement = 1000; -- Log queries > 1s
@@ -2213,6 +2476,7 @@ EXPLAIN ANALYZE SELECT * FROM users WHERE email = 'test@example.com';
 ```
 
 **Memory Profiling:**
+
 ```bash
 # Generate heap snapshot
 node --inspect server.js
@@ -2222,6 +2486,7 @@ node --inspect server.js
 ```
 
 **Load Testing:**
+
 ```bash
 # Install k6
 brew install k6
@@ -2259,14 +2524,22 @@ export default function () {
 - **[COMMUNICATION.md](./COMMUNICATION.md)** - API patterns and contracts
 
 ### Package Documentation
+
 - [@myapp/db](./packages/db/README.md) - Database setup and migrations
 - [@myapp/server-utils](./packages/server-utils/README.md) - Server utilities
 - [@myapp/types](./packages/types/README.md) - Type definitions
 
 ### Template Documentation
-- [vite-react](./templates/vite-react/README.md) - React app deployment
+
+- [vite-react](./templates/vite-react/README.md) - React SPA deployment
 - [astro](./templates/astro/README.md) - Static site deployment
+- [nextjs-app](./templates/nextjs-app/README.md) - Fullstack Next.js deployment
 - [api-server](./templates/api-server/README.md) - API server deployment
+- [sanity-cms](./templates/sanity-cms/README.md) - Studio deployment (Sanity hosting / self-host)
+- [expo-app](./templates/expo-app/README.md) - Mobile (EAS) + web deployment
+- [cli](./templates/cli/README.md) - CLI publishing to npm
+- [extension](./templates/extension/README.md) - Browser extension store publishing
+- [library](./templates/library/README.md) - npm package publishing
 - [bedrock-sage](./templates/bedrock-sage/README.md) - Full-stack deployment (paused)
 - [library](./templates/library/README.md) - NPM package publishing
 
