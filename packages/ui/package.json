@@ -7,27 +7,27 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
+      "types": "./src/index.ts",
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
     "./button": {
-      "types": "./dist/button/index.d.ts",
+      "types": "./src/button/index.ts",
       "import": "./dist/button/index.mjs",
       "require": "./dist/button/index.js"
     },
     "./card": {
-      "types": "./dist/card/index.d.ts",
+      "types": "./src/card/index.ts",
       "import": "./dist/card/index.mjs",
       "require": "./dist/card/index.js"
     },
     "./input": {
-      "types": "./dist/input/index.d.ts",
+      "types": "./src/input/index.ts",
       "import": "./dist/input/index.mjs",
       "require": "./dist/input/index.js"
     },
     "./layout": {
-      "types": "./dist/layout/index.d.ts",
+      "types": "./src/layout/index.ts",
       "import": "./dist/layout/index.mjs",
       "require": "./dist/layout/index.js"
     }
