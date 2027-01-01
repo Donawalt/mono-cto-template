@@ -24,3 +24,95 @@ jobs:
 
       - name: Lint, type-check, test, build
         run: pnpm exec turbo run lint type-check test build
+
+  deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Doctor (env, lockfile, workspace, template integrity)
+        run: pnpm doctor
+
+      - name: Dependency report (fails on high/critical vulns or doctor errors)
+        run: pnpm deps:check:json
+
+  templates:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        template: [api-server, vite-react, sanity-cms, astro, library]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Scaffold standalone project from template
+        run: bash scripts/create-from-template.sh ${{ matrix.template }} /tmp/${{ matrix.template }}
+
+      - name: Install
+        working-directory: /tmp/${{ matrix.template }}
+        run: pnpm install --ignore-scripts
+
+      - name: Test
+        working-directory: /tmp/${{ matrix.template }}
+        run: pnpm test
+
+      - name: Build
+        working-directory: /tmp/${{ matrix.template }}
+        run: pnpm build
+
+      - name: Pack check (library)
+        if: matrix.template == 'library'
+        working-directory: /tmp/${{ matrix.template }}
+        run: pnpm pack:check
+
+      - name: Boot smoke
+        if: matrix.template != 'library'
+        working-directory: /tmp/${{ matrix.template }}
+        run: |
+          case "${{ matrix.template }}" in
+            api-server)
+              AUTH_SECRET="ci-secret-that-is-long-enough-32chars!" PORT=3999 pnpm start &
+              SERVER_PID=$!
+              sleep 5
+              curl --fail http://localhost:3999/api/health
+              curl --fail -o /dev/null http://localhost:3999/api/spec
+              kill $SERVER_PID
+              ;;
+            vite-react)
+              pnpm preview --port 4173 --strictPort &
+              SERVER_PID=$!
+              sleep 5
+              curl --fail -o /dev/null http://localhost:4173/
+              kill $SERVER_PID
+              ;;
+            astro)
+              pnpm preview --port 4321 --strictPort &
+              SERVER_PID=$!
+              sleep 5
+              curl --fail -o /dev/null http://localhost:4321/
+              kill $SERVER_PID
+              ;;
+            sanity-cms)
+              SANITY_STUDIO_PROJECT_ID=ciprojectid SANITY_STUDIO_DATASET=production pnpm dev --port 3333 --strictPort &
+              SERVER_PID=$!
+              sleep 20
+              curl --fail -o /dev/null http://localhost:3333/
+              kill $SERVER_PID
+              ;;
+          esac

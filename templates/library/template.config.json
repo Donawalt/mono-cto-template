@@ -1,6 +1,6 @@
 {
   "name": "library",
-  "description": "Production-ready NPM package template with TypeScript, Tsup, and comprehensive tooling",
+  "description": "Publishable TypeScript library: tsup dual ESM/CJS + dts, attw/publint pack checks, changesets",
   "type": "library",
   "framework": "typescript",
   "setupTime": "2 minutes",
@@ -8,27 +8,36 @@
   "standaloneReady": true,
   "features": [
     "TypeScript strict mode",
-    "Tsup for building",
-    "Dual ESM/CJS exports",
-    "Automatic type declarations",
+    "tsup dual ESM/CJS build with type declarations",
+    "attw + publint pack checks (pnpm pack:check)",
+    "Changesets for versioning and changelogs",
+    "npm publish --dry-run (pnpm publish:dry)",
     "Vitest testing",
-    "ESLint + Prettier",
-    "NPM publishing ready",
-    "Change log generation"
+    "ESLint flat config"
   ],
   "scripts": {
-    "build": "tsup",
     "dev": "tsup --watch",
-    "test": "vitest",
-    "lint": "eslint src --ext .ts",
+    "build": "tsup",
+    "test": "vitest run",
     "type-check": "tsc --noEmit",
-    "prepack": "pnpm build"
+    "lint": "eslint .",
+    "prepack": "pnpm build",
+    "publish:dry": "npm publish --dry-run",
+    "pack:check": "attw --pack . && publint"
   },
   "devDependencies": {
-    "typescript": "^5.3.0",
-    "tsup": "^8.0.0",
-    "vitest": "^1.0.0",
-    "eslint": "^8.56.0"
+    "@changesets/cli": "^3.2.0",
+    "@types/node": "^20.11.5",
+    "attw": "^1.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.3.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "publint": "^0.3.25",
+    "tsup": "^9.0.0",
+    "typescript": "^5.3.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "~4.0.18"
   },
   "keywords": [
     "typescript",
