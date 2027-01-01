@@ -28,7 +28,12 @@
     "docs": "echo 'Documentation index: DOCUMENTATION_MAP.md'",
     "knip": "DATABASE_URL=postgresql://localhost:5432/knip knip",
     "create-from-template": "bash scripts/create-from-template.sh",
-    "create-template": "bash scripts/create-from-template.sh"
+    "create-template": "bash scripts/create-from-template.sh",
+    "deps:check": "node scripts/check-updates.mjs",
+    "deps:check:json": "node scripts/check-updates.mjs --json",
+    "deps:update": "node scripts/check-updates.mjs --write",
+    "deps:audit": "node scripts/check-updates.mjs --audit",
+    "doctor": "node scripts/check-updates.mjs --doctor"
   },
   "devDependencies": {
     "@types/react": "^18.2.48",
