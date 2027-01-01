@@ -5,7 +5,7 @@ import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/build/**', 'node_modules/**', '**/routeTree.gen.ts'],
+    ignores: ['**/dist/**', '**/build/**', 'node_modules/**', '**/.astro/**', '**/routeTree.gen.ts'],
   },
   ...tseslint.configs.recommendedTypeChecked,
   {

@@ -19,7 +19,8 @@ Docs index: [DOCUMENTATION_MAP.md](./DOCUMENTATION_MAP.md).
 3. **Sanitization = DOMPurify** (`packages/utils`), input validation = Zod. Never regex-sanitize HTML.
 4. **`templates/` are consumers** of the packages, never owners of shared logic. Templates must be
    scaffoldable standalone (`pnpm create-from-template <name> <dest>`); the scaffolder vendors
-   `@myapp/*` deps automatically — keep `workspace:*` in template package.json files.
+   `@myapp/*` deps automatically — keep `workspace:*` in template package.json files. Working copies
+   live in `apps/` (`pnpm app:new <template> [name]`); `apps/*` are workspace members.
 5. **Never hand-edit generated files**: router-generated route trees (`routeTree.gen.ts`),
    `packages/types/src/generated/`, `packages/db/src/generated/`. They are gitignored/regenerated.
 6. **paused ≠ deleted**: `templates/bedrock-sage` is paused — do not modify it, do not scaffold it.
@@ -28,7 +29,7 @@ Docs index: [DOCUMENTATION_MAP.md](./DOCUMENTATION_MAP.md).
 
 ```bash
 pnpm install            # after any package.json change (updates pnpm-lock.yaml)
-pnpm dev                # types:generate + dev servers (vite-react template + api-server template)
+pnpm dev                # types:generate + dev servers (apps/web + apps/api)
 pnpm test               # vitest, all workspace projects
 pnpm lint               # ESLint 9 flat config, all packages
 pnpm type-check         # tsc --noEmit across packages + templates
@@ -39,7 +40,8 @@ pnpm deps:check:json    # machine-readable report — prefer this in agents
 pnpm deps:update        # apply minor/patch only; majors are manual
 pnpm deps:audit         # vulnerabilities (CI fails on high/critical)
 pnpm knip               # unused deps/exports
-pnpm create-from-template <name> <destination>
+pnpm create-from-template <name> <destination>   # standalone project
+pnpm app:new <template> [name]                    # working app in apps/
 ```
 
 Dependency rule: bump shared versions once in the `catalogs` section of `pnpm-workspace.yaml`.

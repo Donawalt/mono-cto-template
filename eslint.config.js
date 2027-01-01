@@ -9,7 +9,7 @@ export default tseslint.config(
   },
   ...tseslint.configs.recommendedTypeChecked,
   {
-    files: ['templates/*/src/store/**/*.ts'],
+    files: ['templates/*/src/store/**/*.ts', 'apps/*/src/store/**/*.ts'],
     rules: {
       '@typescript-eslint/require-await': 'off',
     },

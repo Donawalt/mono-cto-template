@@ -25,8 +25,8 @@ jobs:
       - name: Lint, type-check, test
         run: pnpm exec turbo run lint type-check test
 
-      - name: Build (sanity studio build needs SANITY_STUDIO_PROJECT_ID, so it is excluded here and covered by the templates matrix)
-        run: pnpm exec turbo run build --filter=!sanity-cms-template
+      - name: Build (a sanity-cms app needs SANITY_STUDIO_PROJECT_ID, so it is excluded here and templates are covered by the templates matrix)
+        run: pnpm exec turbo run build --filter=!sanity-cms
 
   deps:
     runs-on: ubuntu-latest

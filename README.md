@@ -40,8 +40,13 @@ pnpm create-from-template api-server ../my-api   # or vite-react | astro | sanit
 cd ../my-api && pnpm install && pnpm dev
 ```
 
-To use a template **inside this monorepo**, copy its directory into `packages/` and add it to
-`pnpm-workspace.yaml` — no other changes needed.
+To use a template **inside this monorepo**, scaffold it into `apps/` (working apps live there;
+`templates/` stays pristine):
+
+```bash
+pnpm app:new api-server my-api   # -> apps/my-api, a workspace member
+pnpm install && pnpm turbo run dev --filter=my-api
+```
 
 ## 🎯 What You Can Build
 

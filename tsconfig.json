@@ -50,7 +50,8 @@
   "include": [
     "packages/types/src/global.d.ts",
     "packages/*/src/**/*",
-    "templates/*/src/**/*"
+    "templates/*/src/**/*",
+    "apps/*/src/**/*"
   ],
   "exclude": ["node_modules", "dist", "build", ".turbo"]
 }
