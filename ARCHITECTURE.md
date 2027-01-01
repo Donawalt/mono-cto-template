@@ -19,6 +19,17 @@ This document describes the architecture of the MyApp monorepo, including packag
 - [Development Workflow](#development-workflow)
 - [Testing Strategy](#testing-strategy)
 
+## Schema strategy (read before adding tables)
+
+Two complementary sources of truth, use each for its job:
+
+- `packages/schema` (DSL + codegen) generates **API contracts** into `@myapp/types` — use it for
+  request/response shapes that the client and server share.
+- `packages/db` + `drizzle-zod` (`createSelectSchema`/`createInsertSchema`) derives **table-level
+  validators** from the Drizzle schema itself — use it for DB row validation.
+
+Do not duplicate a contract in both places; pick per layer.
+
 ## Package Responsibilities
 
 ### Client-Side Packages
