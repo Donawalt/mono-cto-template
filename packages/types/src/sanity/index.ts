@@ -187,3 +187,4 @@ export const SanitySchemas = {
   settings: sanitySettingsSchema,
   blockContent: sanityBlockContentSchema,
 } as const
+export * from './content';

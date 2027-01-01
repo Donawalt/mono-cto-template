@@ -9,9 +9,9 @@
   },
   "packageManager": "pnpm@9.15.9",
   "scripts": {
-    "dev": "pnpm types:generate && turbo run dev --parallel --filter=web --filter=api",
+    "dev": "pnpm types:generate && pnpm sanity:generate && turbo run dev --parallel --filter=web --filter=api",
     "dev:web": "turbo run dev --filter=web",
-    "build": "pnpm types:generate && turbo run build --filter=!sanity-cms",
+    "build": "pnpm types:generate && pnpm sanity:generate && turbo run build --filter=!sanity-cms",
     "build:web": "turbo run build --filter=web",
     "type-check": "turbo run type-check",
     "lint": "turbo run lint",
@@ -34,7 +34,8 @@
     "deps:update": "node scripts/check-updates.mjs --write",
     "deps:audit": "node scripts/check-updates.mjs --audit",
     "doctor": "node scripts/check-updates.mjs --doctor",
-    "app:new": "bash scripts/create-app.sh"
+    "app:new": "bash scripts/create-app.sh",
+    "sanity:generate": "pnpm --filter=@myapp/schema run sanity:generate"
   },
   "devDependencies": {
     "@types/react": "^18.2.48",

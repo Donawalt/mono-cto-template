@@ -23,7 +23,8 @@
     "generate:watch": "tsx src/cli.ts generate --watch",
     "migrate:create": "tsx src/cli.ts migrate:create --name",
     "migrate:run": "tsx src/cli.ts migrate:run",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "sanity:generate": "tsx src/cli.ts sanity:generate"
   },
   "dependencies": {
     "@myapp/types": "workspace:*",

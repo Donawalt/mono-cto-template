@@ -28,3 +28,4 @@ export function createDatabase(config: DatabaseConfig) {
 }
 
 export { sql, eq, and, or, not, gt, gte, lt, lte, like, ilike } from 'drizzle-orm';
+export * from './repository';

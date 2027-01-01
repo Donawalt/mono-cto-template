@@ -230,6 +230,23 @@ async function main() {
         }
         break;
 
+      case 'sanity:generate': {
+        const outputDir = options.output || resolve(__dirname, '../../../apps/sanity/schemaTypes/generated');
+        const { sanityTypeRegistry } = await import('./sanity-registry');
+        const { emitSanityType, emitSanityIndex } = await import('./codegen/sanity');
+
+        if (!existsSync(outputDir)) {
+          mkdirSync(outputDir, { recursive: true });
+        }
+        for (const meta of sanityTypeRegistry) {
+          writeFileSync(join(outputDir, `${meta.name}.ts`), emitSanityType(meta));
+          console.log(`✅ Generated ${meta.name}.ts`);
+        }
+        writeFileSync(join(outputDir, 'index.ts'), emitSanityIndex(sanityTypeRegistry));
+        console.log(`✅ Generated sanity schema index in: ${outputDir}`);
+        break;
+      }
+
       case 'migrate:create':
         if (!options.name) {
           console.error('❌ Migration name required');
@@ -258,11 +275,15 @@ Commands:
     
   migrate:run       Run pending migrations
 
+  sanity:generate   Generate Sanity schemaTypes from Zod content schemas
+    --output <dir>  Output directory (default: apps/sanity/schemaTypes/generated)
+
 Examples:
   schema generate
   schema generate --watch --output ./types
   schema migrate:create --name AddUsers
   schema migrate:run
+  schema sanity:generate
         `);
         break;
     }
