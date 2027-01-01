@@ -116,17 +116,24 @@ function collectOutdated() {
 function collectVulnerabilities() {
   const res = run('pnpm', ['audit', '--json']);
   const data = tryJson(res.stdout) ?? {};
-  const meta = data.metadata?.vulnerabilities ?? {};
-  const total = Object.values(meta).reduce((a, b) => a + (Number(b) || 0), 0);
+  let ignored = [];
+  try {
+    const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+    ignored = pkg.pnpm?.auditConfig?.ignoreCves ?? [];
+  } catch { /* no ignore list */ }
+  const advisories = Object.values(data.advisories ?? {}).filter((a) => {
+    const cves = a.cves ?? [];
+    if (a.github_advisory_id) cves.push(a.github_advisory_id);
+    return !cves.some((c) => ignored.includes(c));
+  });
+  const bySeverity = { info: 0, low: 0, moderate: 0, high: 0, critical: 0 };
+  for (const a of advisories) {
+    if (bySeverity[a.severity] !== undefined) bySeverity[a.severity] += 1;
+  }
   return {
-    total,
-    bySeverity: {
-      info: meta.info ?? 0,
-      low: meta.low ?? 0,
-      moderate: meta.moderate ?? 0,
-      high: meta.high ?? 0,
-      critical: meta.critical ?? 0,
-    },
+    total: advisories.length,
+    ignoredCves: ignored,
+    bySeverity,
   };
 }
 

@@ -14,13 +14,13 @@ export interface DatabaseConfig {
 export function createDatabase(config: DatabaseConfig) {
   switch (config.type) {
     case 'postgres':
-      return drizzlePostgres(config.connection as Parameters<typeof drizzlePostgres>[0]);
+      return drizzlePostgres(config.connection as never);
     
     case 'mysql':
-      return drizzleMySQL(config.connection as Parameters<typeof drizzleMySQL>[0]);
+      return drizzleMySQL(config.connection as never);
     
     case 'sqlite':
-      return drizzleSQLite(config.connection as Parameters<typeof drizzleSQLite>[0]);
+      return drizzleSQLite(config.connection as never);
     
     default:
       throw new Error(`Unsupported database type: ${config.type}`);
