@@ -48,6 +48,14 @@ pnpm build    # tsc emit to dist/
 pnpm start    # tsx src/index.ts
 ```
 
+## Rate limiting
+
+`rateLimit()` defaults to an in-memory store keyed by the rightmost `X-Forwarded-For` IP
+(spoof-resistant behind exactly one trusted proxy; override with `keyExtractor`). The default
+store is per-instance: on serverless or multi-instance hosts (Cloudflare Workers, Lambda),
+inject a shared store — `rateLimit({ store: myKvStore })` where the store implements
+`RateLimitStore` (`increment(key, windowMs)`), e.g. backed by Cloudflare KV or Upstash Redis.
+
 ## Hosting matrix
 
 | Platform | Adapter |
