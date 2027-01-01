@@ -114,6 +114,22 @@ main() {
         fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + "\n");
     ' "$dest/package.json" "$app_name"
 
+    # In the monorepo, @myapp/* resolves via node_modules -> package exports
+    # (types -> src, import -> dist/*.mjs). The template tsconfig paths point at
+    # ./vendor (standalone only) and break tsx resolution when they escape the
+    # app dir, so drop them here.
+    if [ -f "$dest/tsconfig.json" ]; then
+        print_msg "Pointing tsconfig at workspace packages (dropping vendor paths)..."
+        node -e '
+            const fs = require("fs");
+            const p = process.argv[1];
+            const t = JSON.parse(fs.readFileSync(p, "utf8"));
+            delete t.compilerOptions.paths;
+            delete t.compilerOptions.baseUrl;
+            fs.writeFileSync(p, JSON.stringify(t, null, 2) + "\n");
+        ' "$dest/tsconfig.json"
+    fi
+
     echo ""
     print_msg "App created at: $dest"
     echo ""

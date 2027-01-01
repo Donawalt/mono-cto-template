@@ -7,39 +7,39 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "types": "./src/index.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
     },
     "./auth": {
-      "types": "./dist/auth/index.d.ts",
-      "import": "./dist/auth/index.js",
-      "require": "./dist/auth/index.cjs"
+      "types": "./src/auth/index.ts",
+      "import": "./dist/auth/index.mjs",
+      "require": "./dist/auth/index.js"
     },
     "./crypto": {
-      "types": "./dist/crypto/index.d.ts",
-      "import": "./dist/crypto/index.js",
-      "require": "./dist/crypto/index.cjs"
+      "types": "./src/crypto/index.ts",
+      "import": "./dist/crypto/index.mjs",
+      "require": "./dist/crypto/index.js"
     },
     "./error": {
-      "types": "./dist/error/index.d.ts",
-      "import": "./dist/error/index.js",
-      "require": "./dist/error/index.cjs"
+      "types": "./src/error/index.ts",
+      "import": "./dist/error/index.mjs",
+      "require": "./dist/error/index.js"
     },
     "./validation": {
-      "types": "./dist/validation/index.d.ts",
-      "import": "./dist/validation/index.js",
-      "require": "./dist/validation/index.cjs"
+      "types": "./src/validation/index.ts",
+      "import": "./dist/validation/index.mjs",
+      "require": "./dist/validation/index.js"
     },
     "./logging": {
-      "types": "./dist/logging/index.d.ts",
-      "import": "./dist/logging/index.js",
-      "require": "./dist/logging/index.cjs"
+      "types": "./src/logging/index.ts",
+      "import": "./dist/logging/index.mjs",
+      "require": "./dist/logging/index.js"
     },
     "./db": {
-      "types": "./dist/db/index.d.ts",
-      "import": "./dist/db/index.js",
-      "require": "./dist/db/index.cjs"
+      "types": "./src/db/index.ts",
+      "import": "./dist/db/index.mjs",
+      "require": "./dist/db/index.js"
     }
   },
   "scripts": {

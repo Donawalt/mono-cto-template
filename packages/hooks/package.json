@@ -7,22 +7,22 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
+      "types": "./src/index.ts",
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
     "./scroll": {
-      "types": "./dist/scroll/index.d.ts",
+      "types": "./src/scroll/index.ts",
       "import": "./dist/scroll/index.mjs",
       "require": "./dist/scroll/index.js"
     },
     "./state": {
-      "types": "./dist/state/index.d.ts",
+      "types": "./src/state/index.ts",
       "import": "./dist/state/index.mjs",
       "require": "./dist/state/index.js"
     },
     "./dom": {
-      "types": "./dist/dom/index.d.ts",
+      "types": "./src/dom/index.ts",
       "import": "./dist/dom/index.mjs",
       "require": "./dist/dom/index.js"
     }
