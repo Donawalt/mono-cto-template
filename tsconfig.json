@@ -47,6 +47,11 @@
       "@myapp/server-utils/*": ["./packages/server-utils/src/*"]
     }
   },
-  "include": ["packages/types/src/global.d.ts", "packages/web/src/env.d.ts", "packages/*/src/**/*"],
+  "include": [
+    "packages/types/src/global.d.ts",
+    "packages/web/src/env.d.ts",
+    "packages/*/src/**/*",
+    "templates/*/src/**/*"
+  ],
   "exclude": ["node_modules", "dist", "build", ".turbo"]
 }

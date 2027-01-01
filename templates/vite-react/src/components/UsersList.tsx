@@ -1,4 +1,3 @@
-import React from 'react'
 import type { User } from '@myapp/types'
 import { UserCard } from './UserCard'
 
