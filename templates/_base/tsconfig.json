@@ -22,8 +22,22 @@
     "types": ["node"],
     "baseUrl": ".",
     "paths": {
-      "@myapp/*/*": ["./vendor/*/src/*", "../*/src/*"],
-      "@myapp/*": ["./vendor/*/src/index.ts", "./vendor/*/src", "../*/src/index.ts", "../*/src"]
+      "@myapp/db": ["./vendor/db/src/index.ts", "./vendor/db/src", "../db/src/index.ts", "../db/src"],
+      "@myapp/db/*": ["./vendor/db/src/*", "../db/src/*"],
+      "@myapp/hooks": ["./vendor/hooks/src/index.ts", "./vendor/hooks/src", "../hooks/src/index.ts", "../hooks/src"],
+      "@myapp/hooks/*": ["./vendor/hooks/src/*", "../hooks/src/*"],
+      "@myapp/lib": ["./vendor/lib/src/index.ts", "./vendor/lib/src", "../lib/src/index.ts", "../lib/src"],
+      "@myapp/lib/*": ["./vendor/lib/src/*", "../lib/src/*"],
+      "@myapp/server-utils": ["./vendor/server-utils/src/index.ts", "./vendor/server-utils/src", "../server-utils/src/index.ts", "../server-utils/src"],
+      "@myapp/server-utils/*": ["./vendor/server-utils/src/*", "../server-utils/src/*"],
+      "@myapp/tokens": ["./vendor/tokens/src/index.ts", "./vendor/tokens/src", "../tokens/src/index.ts", "../tokens/src"],
+      "@myapp/tokens/*": ["./vendor/tokens/src/*", "../tokens/src/*"],
+      "@myapp/types": ["./vendor/types/src/index.ts", "./vendor/types/src", "../types/src/index.ts", "../types/src"],
+      "@myapp/types/*": ["./vendor/types/src/*", "../types/src/*"],
+      "@myapp/ui": ["./vendor/ui/src/index.ts", "./vendor/ui/src", "../ui/src/index.ts", "../ui/src"],
+      "@myapp/ui/*": ["./vendor/ui/src/*", "../ui/src/*"],
+      "@myapp/utils": ["./vendor/utils/src/index.ts", "./vendor/utils/src", "../utils/src/index.ts", "../utils/src"],
+      "@myapp/utils/*": ["./vendor/utils/src/*", "../utils/src/*"]
     }
   },
   "include": ["src/**/*", "tests/**/*", "*.config.ts", "*.config.mts", "*.config.js"],
