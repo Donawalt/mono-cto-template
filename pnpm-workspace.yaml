@@ -1,5 +1,8 @@
 packages:
   - 'packages/*'
+  - 'templates/*'
+  - '!templates/_base'
+  - '!templates/bedrock-sage'  # paused
 catalog:
   '@types/node': ^20.11.5
   typescript: ^5.3.3

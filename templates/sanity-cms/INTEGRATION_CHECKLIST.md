@@ -113,7 +113,7 @@ pnpm dev
 ### Connecting to vite-react
 
 ```bash
-# In packages/web
+# In the vite-react template (templates/vite-react)
 pnpm add @sanity/client @sanity/image-url
 ```
 

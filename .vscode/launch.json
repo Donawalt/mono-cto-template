@@ -6,7 +6,7 @@
       "request": "launch",
       "name": "Debug Web App (Vite)",
       "url": "http://localhost:3000",
-      "webRoot": "${workspaceRoot}/packages/web/src",
+      "webRoot": "${workspaceRoot}/templates/vite-react/src",
       "sourceMapPathOverrides": {
         "webpack:///./src/*": "${webRoot}/*"
       }

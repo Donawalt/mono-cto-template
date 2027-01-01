@@ -9,10 +9,10 @@
   },
   "packageManager": "pnpm@9.15.9",
   "scripts": {
-    "dev": "pnpm types:generate && turbo run dev --parallel",
-    "dev:web": "turbo run dev --filter=@myapp/web",
+    "dev": "pnpm types:generate && turbo run dev --parallel --filter=vite-react-template --filter=api-server-template",
+    "dev:web": "turbo run dev --filter=vite-react-template",
     "build": "pnpm types:generate && turbo run build",
-    "build:web": "turbo run build --filter=@myapp/web",
+    "build:web": "turbo run build --filter=vite-react-template",
     "type-check": "turbo run type-check",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",

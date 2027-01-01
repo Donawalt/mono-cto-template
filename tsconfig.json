@@ -49,7 +49,6 @@
   },
   "include": [
     "packages/types/src/global.d.ts",
-    "packages/web/src/env.d.ts",
     "packages/*/src/**/*",
     "templates/*/src/**/*"
   ],

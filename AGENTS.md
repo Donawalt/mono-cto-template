@@ -20,7 +20,7 @@ Docs index: [DOCUMENTATION_MAP.md](./DOCUMENTATION_MAP.md).
 4. **`templates/` are consumers** of the packages, never owners of shared logic. Templates must be
    scaffoldable standalone (`pnpm create-from-template <name> <dest>`); the scaffolder vendors
    `@myapp/*` deps automatically — keep `workspace:*` in template package.json files.
-5. **Never hand-edit generated files**: `packages/web` route trees (`routeTree.gen.ts`),
+5. **Never hand-edit generated files**: router-generated route trees (`routeTree.gen.ts`),
    `packages/types/src/generated/`, `packages/db/src/generated/`. They are gitignored/regenerated.
 6. **paused ≠ deleted**: `templates/bedrock-sage` is paused — do not modify it, do not scaffold it.
 

@@ -1,8 +1,8 @@
 # MyApp Universal Monorepo Template
 
-A **production-ready TypeScript monorepo** (pnpm + Turborepo) with 10 workspace packages,
+A **production-ready TypeScript monorepo** (pnpm + Turborepo) with 9 shared packages,
 end-to-end type safety via shared Zod contracts, a hardened security baseline, and 5 runnable
-templates (bedrock-sage is paused).
+templates (bedrock-sage is paused). The vite-react template is also the in-repo React app.
 
 ## 📑 Table of Contents
 
@@ -68,7 +68,6 @@ packages/
 ├── @myapp/tokens/        # Design tokens + Tailwind config source
 ├── @myapp/ui/            # React component library (Button, Card, Input, Layout)
 ├── @myapp/hooks/         # React hooks (scroll, state, dom)
-└── @myapp/web/           # Demo React app (TanStack Router + Lenis + Tailwind)
 ```
 
 **Communication rule:** types flow down, never up. `@myapp/types` owns the contracts; every other
@@ -93,7 +92,7 @@ Each ships `README.md`, `QUICK_START.md`, `INTEGRATION_CHECKLIST.md`, `SECURITY.
 ### Development
 ```bash
 pnpm dev              # types:generate + turbo dev (all packages)
-pnpm dev:web          # only @myapp/web
+pnpm dev:web          # only the vite-react template app
 pnpm dev:watch        # types:watch + turbo dev
 pnpm types:generate   # schema -> types/src/generated
 pnpm types:watch      # watch schemas, auto-regenerate

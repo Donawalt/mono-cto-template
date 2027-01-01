@@ -34,7 +34,7 @@ Do not duplicate a contract in both places; pick per layer.
 
 ### Client-Side Packages
 
-#### @myapp/web
+#### vite-react template (templates/vite-react)
 The main React application that serves as the entry point for end users.
 
 **Responsibilities:**
@@ -46,7 +46,7 @@ The main React application that serves as the entry point for end users.
 
 **Dependencies:** All other packages except server-side ones
 
-**Documentation:** [@myapp/web README](./packages/web/README.md)
+**Documentation:** [vite-react template README](./templates/vite-react/README.md)
 
 #### @myapp/ui
 A component library with Tailwind styling and Lenis-aware patterns.
@@ -260,7 +260,7 @@ return { success: true, data: user } satisfies API.Responses.UserResponse;
 ## Dependency Graph
 
 ```
-@myapp/web
+templates/vite-react (vite-react-template)
 ├── @myapp/ui
 │   ├── @myapp/types
 │   ├── @myapp/tokens
@@ -316,7 +316,7 @@ return { success: true, data: user } satisfies API.Responses.UserResponse;
 7. **@myapp/db** - Third (depends on types)
 8. **@myapp/schema** - Third (depends on types)
 9. **@myapp/server-utils** - Third (depends on types)
-10. **@myapp/web** - Last (depends on ui, hooks, utils, lib, types, tokens)
+10. **vite-react-template** - the single React app (templates/vite-react); depends on ui, hooks, utils, lib, types, tokens
 
 ## Type Safety Guarantees
 
@@ -350,7 +350,7 @@ return { success: true, data: user } satisfies API.Responses.UserResponse;
    - Unused code eliminated at build time
 
 2. **Code Splitting**
-   - Route-based splitting in @myapp/web
+   - Route-based splitting in templates/vite-react (vite-react-template)
    - Component lazy loading
    - Dynamic imports where appropriate
 
