@@ -61,8 +61,17 @@ show_usage() {
     echo ""
     echo "Available templates:"
     for t in "${TEMPLATES[@]}"; do
-        echo "  - $t"
+        if [ ! -f "templates/$t/package.json" ]; then
+            echo "  - $t (docs only)"
+        else
+            echo "  - $t"
+        fi
     done
+}
+
+# Slugify a name into a safe directory name
+slugify() {
+    printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | sed -e 's/[^a-z0-9_-]\{1,\}/-/g' -e 's/^-*//' -e 's/-*$//'
 }
 
 # Check if template exists
@@ -106,8 +115,15 @@ main() {
     fi
 
     local template_name=$(parse_template_name "$1")
-    local destination="$2"
     local integration_mode="standalone"
+
+    if [ $# -lt 2 ]; then
+        print_error "Destination is required!"
+        show_usage
+        exit 1
+    fi
+
+    local destination="$2"
 
     # Shift to parse remaining options
     shift 2
@@ -146,6 +162,20 @@ main() {
 
     # Check template exists
     check_template "$template_name"
+
+    # Refuse documentation-only templates (no package.json to scaffold)
+    if [ ! -f "templates/$template_name/package.json" ]; then
+        print_error "Template '$template_name' is documentation-only and cannot be scaffolded."
+        exit 1
+    fi
+
+    # Slugify the destination directory name
+    local dest_dir=$(dirname -- "$destination")
+    local dest_base=$(basename -- "$destination")
+    local dest_slug=$(slugify "$dest_base")
+    if [ -n "$dest_slug" ] && [ "$dest_slug" != "." ] && [ "$dest_slug" != ".." ]; then
+        destination="$dest_dir/$dest_slug"
+    fi
 
     # Resolve destination path
     if [[ "$destination" = /* ]]; then

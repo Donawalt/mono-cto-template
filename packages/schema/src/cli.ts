@@ -169,6 +169,13 @@ async function startWatch(outputDir: string) {
 }
 
 // Migration commands
+function slugify(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 function createMigration(name: string) {
   console.log(`🔨 Creating migration: ${name}`);
   const migrationsDir = resolve(__dirname, '../migrations');
@@ -177,8 +184,14 @@ function createMigration(name: string) {
     mkdirSync(migrationsDir, { recursive: true });
   }
 
+  const slug = slugify(name);
+  if (!slug) {
+    console.error('❌ Migration name must contain at least one letter or digit');
+    process.exit(1);
+  }
+
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, -5);
-  const filename = `${timestamp}_${name}.sql`;
+  const filename = `${timestamp}_${slug}.sql`;
   const filepath = join(migrationsDir, filename);
 
   const migrationTemplate = `-- Migration: ${name}
@@ -193,30 +206,10 @@ function createMigration(name: string) {
 }
 
 function runMigrations() {
-  console.log(`🚀 Running migrations...`);
-  const migrationsDir = resolve(__dirname, '../migrations');
-
-  if (!existsSync(migrationsDir)) {
-    console.log('📁 No migrations directory found');
-    return;
-  }
-
-  const migrations = readdirSync(migrationsDir)
-    .filter((file) => file.endsWith('.sql'))
-    .sort();
-
-  if (migrations.length === 0) {
-    console.log('📭 No migrations to run');
-    return;
-  }
-
-  console.log(`🔄 Found ${migrations.length} migrations to run`);
-
-  migrations.forEach((migration) => {
-    console.log(`▶️ Running migration: ${migration}`);
-    // In a real implementation, you would execute the SQL here
-    console.log(`✅ Migration completed: ${migration}`);
-  });
+  console.error('❌ migrate:run is not implemented: no migration runner is configured in this template.');
+  console.error('   Apply the SQL files in packages/schema/migrations manually with your database client,');
+  console.error('   or wire migrate:run to a real runner (e.g. drizzle-kit or node-pg-migrate).');
+  process.exit(1);
 }
 
 // Main CLI handler

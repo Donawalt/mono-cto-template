@@ -5,19 +5,18 @@
   "description": "Production-ready monorepo with automatic type generation, comprehensive tooling, and 6 ready-to-use templates",
   "engines": {
     "node": ">=18.0.0",
-    "pnpm": ">=8.0.0"
+    "pnpm": ">=9.0.0"
   },
-  "packageManager": "pnpm@8.15.0",
+  "packageManager": "pnpm@9.15.9",
   "scripts": {
     "dev": "pnpm types:generate && turbo run dev --parallel",
     "dev:web": "turbo run dev --filter=@myapp/web",
-    "dev:server": "turbo run dev --filter=@myapp/server",
     "build": "pnpm types:generate && turbo run build",
     "build:web": "turbo run build --filter=@myapp/web",
     "type-check": "turbo run type-check",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
-    "test": "turbo run test",
+    "test": "vitest run",
     "types:generate": "pnpm --filter=@myapp/schema run generate -- --output ../types/src/generated",
     "types:watch": "pnpm --filter=@myapp/schema run generate:watch -- --output ../types/src/generated",
     "types:check": "turbo run type-check",
@@ -26,7 +25,7 @@
     "migrate:create": "pnpm --filter=@myapp/schema migrate:create",
     "migrate:run": "pnpm --filter=@myapp/schema migrate:run",
     "clean": "turbo run clean && rm -rf packages/types/src/generated",
-    "docs": "echo 'API documentation generation coming soon'",
+    "docs": "echo 'Documentation index: DOCUMENTATION_MAP.md'",
     "create-from-template": "bash scripts/create-from-template.sh",
     "create-template": "bash scripts/create-from-template.sh"
   },
@@ -41,6 +40,7 @@
     "prettier": "^3.2.4",
     "tsx": "^4.7.0",
     "turbo": "^1.11.3",
-    "typescript": "^5.3.3"
+    "vitest": "catalog:",
+    "typescript": "catalog:"
   }
 }
