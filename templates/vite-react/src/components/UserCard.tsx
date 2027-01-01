@@ -1,8 +1,8 @@
-import type { User } from '@myapp/types'
+import { formatCreatedAt, type ApiUser } from '../types';
 
 interface UserCardProps {
-  user: User
-  onClick?: () => void
+  user: ApiUser;
+  onClick?: () => void;
 }
 
 export function UserCard({ user, onClick }: UserCardProps) {
@@ -32,9 +32,9 @@ export function UserCard({ user, onClick }: UserCardProps) {
 
       <div className="mt-4 flex items-center justify-end">
         <span className="text-xs text-gray-500">
-          {user.createdAt.toLocaleDateString()}
+          {formatCreatedAt(user.createdAt)}
         </span>
       </div>
     </div>
-  )
+  );
 }
