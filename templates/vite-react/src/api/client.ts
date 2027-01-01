@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ApiUsersListSchema, type ApiUser } from '../types';
 import { demoUsers } from '../data/demo';
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
+const API_URL = String(import.meta.env.VITE_API_URL ?? 'http://localhost:3000');
 
 export async function fetchUsers(): Promise<ApiUser[]> {
   try {

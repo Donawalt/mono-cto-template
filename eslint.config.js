@@ -5,9 +5,15 @@ import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
   {
-    ignores: ['**/routeTree.gen.ts', '**/dist/**', 'node_modules/**'],
+    ignores: ['**/routeTree.gen.ts', '**/dist/**', 'node_modules/**', '**/.astro/**'],
   },
   ...tseslint.configs.recommendedTypeChecked,
+  {
+    files: ['templates/*/src/store/**/*.ts'],
+    rules: {
+      '@typescript-eslint/require-await': 'off',
+    },
+  },
   {
     files: ['**/*.{ts,tsx,js,jsx,mjs,cjs}'],
     plugins: {

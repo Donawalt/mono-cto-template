@@ -51,7 +51,7 @@ Path aliases are defined in the root `tsconfig.json` and mirrored in `vite.confi
 ### Type Discovery
 
 - **Global Types**: Shared ambient types are located in `packages/types/src/global.d.ts`.
-- **Environment Variables**: Vite env types are in `packages/web/src/env.d.ts`.
+- **Environment Variables**: Vite env types are in `templates/vite-react` (see its `env` typings).
 
 ## Tailwind CSS Support
 
@@ -67,7 +67,7 @@ const classes = cn('...'); // Autocomplete works here
 
 ### CSS Layers
 
-Global styles and Tailwind directives are managed in `packages/web/src/styles/tailwind.css` using `@layer` for better IDE discovery of custom components and utilities.
+Global styles and Tailwind directives are managed in `templates/vite-react/src/styles.css` using `@layer` for better IDE discovery of custom components and utilities.
 
 ## Troubleshooting
 

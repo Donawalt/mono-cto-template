@@ -1,4 +1,12 @@
 # Security
+## Known accepted advisories
+
+- **CVE-2023-54404 / GHSA-mrhx-c7xc-m3w5 (zod, high)** — memory exhaustion when validating oversized
+  constrained collections. No zod 3.x patch exists (fixed only in zod >= 4.6.6); migrating the repo to
+  zod 4 is tracked as a follow-up. Mitigation in the meantime: the api-server template rejects oversized
+  request bodies at the edge and validates with bounded schemas. Listed in `pnpm.auditConfig.ignoreCves`.
+
+
 
 Comprehensive security guidelines for the mono-cto-template monorepo, covering all aspects of secure development, deployment, and operations.
 

@@ -364,7 +364,7 @@ pnpm build:web
 
 ### Deploy Web App
 
-The built web app is in `packages/web/dist` and can be deployed to:
+The built web app is in `templates/vite-react/dist` and can be deployed to:
 - [Vercel](./DEPLOYMENT.md#vercel)
 - [Netlify](./DEPLOYMENT.md#netlify)
 - [AWS S3 + CloudFront](./DEPLOYMENT.md#aws)
@@ -438,12 +438,12 @@ pnpm build
 - Read [COMMUNICATION.md](./COMMUNICATION.md) for API patterns
 - Read [DEPLOYMENT.md](./DEPLOYMENT.md) for production deployment strategies
 - Explore package-specific READMEs for detailed documentation
-- Check out example components and routes in @myapp/web
+- Check out example components and routes in `templates/vite-react`
 
 ## Getting Help
 
 - Check package-specific READMEs
-- Review example code in `packages/web/src/routes`
+- Review example code in `templates/vite-react/src/routes`
 - Read TypeScript types and JSDoc comments
 
 ---

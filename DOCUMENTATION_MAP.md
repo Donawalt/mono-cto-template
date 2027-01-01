@@ -37,7 +37,7 @@ The single index for every document in this repo — for humans and AI agents.
 | `@myapp/tokens` | [README](./packages/tokens/README.md) | Design tokens + Tailwind source |
 | `@myapp/ui` | [README](./packages/ui/README.md) | React components |
 | `@myapp/hooks` | [README](./packages/hooks/README.md) | React hooks |
-| `@myapp/web` | [README](./packages/web/README.md) | Demo React app |
+| `vite-react-template` | [README](./templates/vite-react/README.md) | The single React app (also the vite-react template) |
 
 ### Template docs (each template ships the same four)
 
@@ -45,7 +45,7 @@ The single index for every document in this repo — for humans and AI agents.
 |---|---|---|
 | api-server | [README](./templates/api-server/README.md) | active — Hono REST + OpenAPI |
 | vite-react | [README](./templates/vite-react/README.md) | active — React 18 SPA |
-| astro | [README](./templates/astro/README.md) | active — Astro 5 static site |
+| astro | [README](./templates/astro/README.md) | active — Astro 7 static site |
 | sanity-cms | [README](./templates/sanity-cms/README.md) | active — Sanity Studio v4 |
 | library | [README](./templates/library/README.md) | active — tsup package |
 | bedrock-sage | [README](./templates/bedrock-sage/README.md) | **paused** |

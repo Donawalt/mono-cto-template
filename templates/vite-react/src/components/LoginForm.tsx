@@ -22,7 +22,13 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-md p-6 space-y-4">
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        void handleSubmit(e);
+      }}
+      className="bg-white rounded-lg shadow-md p-6 space-y-4"
+    >
       <h2 className="text-lg font-semibold text-gray-900">Log in</h2>
       <label className="block">
         <span className="text-sm text-gray-600">Email</span>

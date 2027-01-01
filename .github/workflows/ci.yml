@@ -22,8 +22,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint, type-check, test, build
-        run: pnpm exec turbo run lint type-check test build
+      - name: Lint, type-check, test
+        run: pnpm exec turbo run lint type-check test
+
+      - name: Build (sanity studio build needs SANITY_STUDIO_PROJECT_ID, so it is excluded here and covered by the templates matrix)
+        run: pnpm exec turbo run build --filter=!sanity-cms-template
 
   deps:
     runs-on: ubuntu-latest

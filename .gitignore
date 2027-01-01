@@ -36,6 +36,9 @@ Thumbs.db
 *.swo
 *~
 
+# Astro generated
+.astro/
+
 # TypeScript
 *.tsbuildinfo
 .tsconfig.tsbuildinfo
