@@ -1,27 +1,22 @@
 astro
 ================================================================================
 Type:        Frontend Template
-Framework:   Astro 4.x + React
-Purpose:     Static Site Generator / Hybrid
+Framework:   Astro 5
+Purpose:     Static site / blog
 Setup Time:  ~2 minutes
 
 Features:
-- Astro 4.x with React integration
-- Static Site Generation (SSG) by default
-- Optional Server-Side Rendering (SSR)
-- Tailwind CSS styling
-- File-based routing
-- Component islands architecture
-- TypeScript support
+- Astro 5 + React islands + Tailwind
+- astro:env typed env vars
+- Content collections + optional Sanity posts (@myapp/types/sanity)
+- Vitest tests
 
 Usage:
-  cp -r templates/astro my-site
-  cd my-site
-  pnpm install
-  pnpm dev
+  pnpm create-from-template astro ../my-site
+  cd ../my-site && pnpm install && pnpm dev
 
 For full documentation, see:
   - QUICK_START.md
+  - README.md
   - INTEGRATION_CHECKLIST.md
   - SECURITY.md
-  - templates/astro/README.md

@@ -1,6 +1,10 @@
-export { default as post } from './post'
-export { default as author } from './author'
-export { default as category } from './category'
-export { default as project } from './project'
-export { default as settings } from './settings'
-export { default as blockContent } from './blockContent'
+import post from './post';
+import author from './author';
+import category from './category';
+import project from './project';
+import settings from './settings';
+import blockContent from './blockContent';
+
+export { post, author, category, project, settings, blockContent };
+
+export const schemaTypes = [post, author, category, project, settings, blockContent];

@@ -1,5 +1,3 @@
-import type { StructureResolver } from 'sanity/structure'
-
 export const singletons = [
   'settings',
 ]
