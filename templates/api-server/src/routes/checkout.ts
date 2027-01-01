@@ -16,7 +16,7 @@ const CheckoutResponseSchema = z.object({
   success: z.literal(true),
   data: z.object({
     sessionId: z.string(),
-    url: z.string().url(),
+    url: z.url(),
   }),
 });
 
@@ -35,7 +35,7 @@ const OrderSchema = z.object({
   currency: z.string().length(3),
   status: z.enum(['pending', 'paid', 'failed']),
   stripeSessionId: z.string().nullable(),
-  createdAt: z.string().datetime(),
+  createdAt: z.iso.datetime(),
 });
 
 const OrdersListSchema = z.object({

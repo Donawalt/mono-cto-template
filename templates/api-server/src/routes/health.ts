@@ -13,7 +13,7 @@ export const healthRoute = createRoute({
           schema: z.object({
             status: z.literal('ok'),
             uptime: z.number(),
-            timestamp: z.string().datetime(),
+            timestamp: z.iso.datetime(),
           }),
         },
       },

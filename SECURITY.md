@@ -1,10 +1,10 @@
 # Security
-## Known accepted advisories
+## Dependency advisories
 
-- **CVE-2023-54404 / GHSA-mrhx-c7xc-m3w5 (zod, high)** — memory exhaustion when validating oversized
-  constrained collections. No zod 3.x patch exists (fixed only in zod >= 4.6.6); migrating the repo to
-  zod 4 is tracked as a follow-up. Mitigation in the meantime: the api-server template rejects oversized
-  request bodies at the edge and validates with bounded schemas. Listed in `pnpm.auditConfig.ignoreCves`.
+The repo runs on **zod ^4.6.7**, which patches CVE-2023-54404 / GHSA-mrhx-c7xc-m3w5 (memory exhaustion
+in oversized constrained collections — previously accepted on zod 3, now resolved). The CI `deps` job
+fails on any high/critical advisory; accepted exceptions, if ever needed, live in
+`pnpm.auditConfig.ignoreCves` and must be documented here.
 
 
 

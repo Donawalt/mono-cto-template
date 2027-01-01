@@ -39,6 +39,12 @@ Thumbs.db
 # Astro generated
 .astro/
 
+# Stale build artifacts accidentally emitted into src
+packages/*/src/**/*.js
+packages/*/src/**/*.d.ts
+templates/*/src/**/*.js
+templates/*/src/**/*.d.ts
+
 # TypeScript
 *.tsbuildinfo
 .tsconfig.tsbuildinfo

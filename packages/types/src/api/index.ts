@@ -11,14 +11,14 @@ export namespace API {
 
   export namespace Validators {
     export const CreateUserSchema = z.object({
-      email: z.string().email(),
+      email: z.email(),
       name: z.string().min(1).max(100),
       password: z.string().min(8).max(100),
     });
 
     export const UpdateUserSchema = z.object({
       name: z.string().min(1).max(100).optional(),
-      email: z.string().email().optional(),
+      email: z.email().optional(),
     });
 
     export const CreatePostSchema = z.object({
@@ -39,7 +39,7 @@ export namespace API {
     });
 
     export const LoginSchema = z.object({
-      email: z.string().email(),
+      email: z.email(),
       password: z.string().min(1),
     });
 

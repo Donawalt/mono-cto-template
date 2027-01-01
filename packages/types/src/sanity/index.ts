@@ -3,8 +3,8 @@ import { z } from 'zod'
 export const sanityPostSchema = z.object({
   _id: z.string(),
   _type: z.literal('post'),
-  _createdAt: z.string().datetime(),
-  _updatedAt: z.string().datetime(),
+  _createdAt: z.iso.datetime(),
+  _updatedAt: z.iso.datetime(),
   title: z.string().min(1).max(200),
   slug: z.object({
     _type: z.literal('slug'),
@@ -29,7 +29,7 @@ export const sanityPostSchema = z.object({
       _ref: z.string(),
     })
   ).optional(),
-  publishedAt: z.string().datetime().optional(),
+  publishedAt: z.iso.datetime().optional(),
   excerpt: z.string().max(500).optional(),
   body: z.array(z.unknown()).optional(),
 })
@@ -39,8 +39,8 @@ export type SanityPost = z.infer<typeof sanityPostSchema>
 export const sanityAuthorSchema = z.object({
   _id: z.string(),
   _type: z.literal('author'),
-  _createdAt: z.string().datetime(),
-  _updatedAt: z.string().datetime(),
+  _createdAt: z.iso.datetime(),
+  _updatedAt: z.iso.datetime(),
   name: z.string().min(1).max(100),
   slug: z.object({
     _type: z.literal('slug'),
@@ -55,12 +55,12 @@ export const sanityAuthorSchema = z.object({
     alt: z.string().optional(),
   }).optional(),
   bio: z.array(z.unknown()).optional(),
-  email: z.string().email().optional(),
+  email: z.email().optional(),
   social: z.object({
-    twitter: z.string().url().optional(),
-    linkedin: z.string().url().optional(),
-    github: z.string().url().optional(),
-    website: z.string().url().optional(),
+    twitter: z.url().optional(),
+    linkedin: z.url().optional(),
+    github: z.url().optional(),
+    website: z.url().optional(),
   }).optional(),
 })
 
@@ -69,8 +69,8 @@ export type SanityAuthor = z.infer<typeof sanityAuthorSchema>
 export const sanityCategorySchema = z.object({
   _id: z.string(),
   _type: z.literal('category'),
-  _createdAt: z.string().datetime(),
-  _updatedAt: z.string().datetime(),
+  _createdAt: z.iso.datetime(),
+  _updatedAt: z.iso.datetime(),
   title: z.string().min(1).max(50),
   slug: z.object({
     _type: z.literal('slug'),
@@ -84,8 +84,8 @@ export type SanityCategory = z.infer<typeof sanityCategorySchema>
 export const sanityProjectSchema = z.object({
   _id: z.string(),
   _type: z.literal('project'),
-  _createdAt: z.string().datetime(),
-  _updatedAt: z.string().datetime(),
+  _createdAt: z.iso.datetime(),
+  _updatedAt: z.iso.datetime(),
   title: z.string().min(1).max(100),
   slug: z.object({
     _type: z.literal('slug'),
@@ -112,9 +112,9 @@ export const sanityProjectSchema = z.object({
     })
   ).optional(),
   technologies: z.array(z.string()).optional(),
-  demoUrl: z.string().url().optional(),
-  repoUrl: z.string().url().optional(),
-  publishedAt: z.string().datetime().optional(),
+  demoUrl: z.url().optional(),
+  repoUrl: z.url().optional(),
+  publishedAt: z.iso.datetime().optional(),
   featured: z.boolean().optional(),
 })
 
@@ -123,8 +123,8 @@ export type SanityProject = z.infer<typeof sanityProjectSchema>
 export const sanitySettingsSchema = z.object({
   _id: z.string(),
   _type: z.literal('settings'),
-  _createdAt: z.string().datetime(),
-  _updatedAt: z.string().datetime(),
+  _createdAt: z.iso.datetime(),
+  _updatedAt: z.iso.datetime(),
   title: z.string().min(1).max(100),
   description: z.string().max(300).optional(),
   logo: z.object({
@@ -137,11 +137,11 @@ export const sanitySettingsSchema = z.object({
   socialLinks: z.array(
     z.object({
       platform: z.string(),
-      url: z.string().url(),
+      url: z.url(),
     })
   ).optional(),
   seo: z.object({
-    ogImage: z.string().url().optional(),
+    ogImage: z.url().optional(),
     twitterHandle: z.string().optional(),
   }).optional(),
 })

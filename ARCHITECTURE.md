@@ -21,6 +21,8 @@ This document describes the architecture of the MyApp monorepo, including packag
 
 ## Schema strategy (read before adding tables)
 
+All validation uses **zod ^4** (`z.email()`, `z.url()`, `z.iso.datetime()`, `.issues` — not the removed v3 `.errors`/`z.ZodIssue`).
+
 Two complementary sources of truth, use each for its job:
 
 - `packages/schema` (DSL + codegen) generates **API contracts** into `@myapp/types` — use it for

@@ -7,8 +7,8 @@ export const ProductSchema = z.object({
   priceCents: z.number().int().nonnegative(),
   currency: z.string().length(3),
   stock: z.number().int().nonnegative(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
 });
 
 const IdParamSchema = z.object({ id: z.string().uuid() });

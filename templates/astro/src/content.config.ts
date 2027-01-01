@@ -6,7 +6,7 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string().min(1).max(200),
     description: z.string().max(500).optional(),
-    publishedAt: z.string().datetime(),
+    publishedAt: z.iso.datetime(),
   }),
 });
 
