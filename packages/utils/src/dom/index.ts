@@ -1,3 +1,9 @@
+import DOMPurify from 'dompurify';
+
+export function sanitizeHtml(html: string): string {
+  return DOMPurify.sanitize(html);
+}
+
 export function querySelector<T extends Element = Element>(
   selector: string,
   parent: Document | Element = document

@@ -1,10 +1,14 @@
 import type { PaginationParams, PaginatedResponse } from '@myapp/types';
+import { createError } from '../error';
+
+const MAX_LIMIT = 100;
 
 export function paginate<T>(
   items: T[],
   params: PaginationParams
 ): PaginatedResponse<T> {
-  const { page, limit } = params;
+  const page = Math.max(1, Math.floor(params.page) || 1);
+  const limit = Math.min(MAX_LIMIT, Math.max(1, Math.floor(params.limit) || 1));
   const offset = (page - 1) * limit;
   const paginatedItems = items.slice(offset, offset + limit);
   const total = items.length;
@@ -36,16 +40,34 @@ export function buildWhereClause(filters: Record<string, unknown>): WhereClause 
   return where;
 }
 
-export function buildOrderBy(sort?: string, order: 'asc' | 'desc' = 'asc'): OrderByClause | undefined {
+export function buildOrderBy(
+  sort?: string,
+  order: 'asc' | 'desc' = 'asc',
+  allowedFields?: string[]
+): OrderByClause | undefined {
   if (!sort) return undefined;
+
+  if (allowedFields && !allowedFields.includes(sort)) {
+    throw createError('BAD_REQUEST', `Sorting by '${sort}' is not allowed`, 400);
+  }
 
   return {
     [sort]: order,
   };
 }
 
-export function buildSelectFields(fields?: string[]): Record<string, boolean> | undefined {
+export function buildSelectFields(
+  fields?: string[],
+  allowedFields?: string[]
+): Record<string, boolean> | undefined {
   if (!fields || fields.length === 0) return undefined;
+
+  if (allowedFields) {
+    const disallowed = fields.filter((field) => !allowedFields.includes(field));
+    if (disallowed.length > 0) {
+      throw createError('BAD_REQUEST', `Selecting fields is not allowed: ${disallowed.join(', ')}`, 400);
+    }
+  }
 
   return fields.reduce((acc, field) => {
     acc[field] = true;

@@ -20,6 +20,36 @@ export interface Logger {
   error(message: string, error?: Error, context?: Record<string, unknown>): void;
 }
 
+const SENSITIVE_KEYS = new Set([
+  'password',
+  'passwd',
+  'token',
+  'secret',
+  'authorization',
+  'cookie',
+  'apikey',
+  'api_key',
+  'sessionid',
+]);
+
+export function redactSensitiveData<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map((item) => redactSensitiveData(item)) as T;
+  }
+
+  if (value !== null && typeof value === 'object') {
+    const redacted: Record<string, unknown> = {};
+    for (const [key, entryValue] of Object.entries(value)) {
+      redacted[key] = SENSITIVE_KEYS.has(key.toLowerCase())
+        ? '[REDACTED]'
+        : redactSensitiveData(entryValue);
+    }
+    return redacted as T;
+  }
+
+  return value;
+}
+
 export function createLogger(namespace?: string): Logger {
   const formatLog = (entry: LogEntry): string => {
     const prefix = namespace ? `[${namespace}]` : '';
@@ -34,7 +64,7 @@ export function createLogger(namespace?: string): Logger {
       level,
       message,
       timestamp: new Date().toISOString(),
-      context,
+      context: context ? redactSensitiveData(context) : undefined,
       error,
     };
 
