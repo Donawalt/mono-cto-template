@@ -12,7 +12,7 @@ import {
 import { isAppError } from '../error';
 
 const schema = z.object({
-  email: z.string().email(),
+  email: z.email(),
   age: z.number().int().min(0),
 });
 

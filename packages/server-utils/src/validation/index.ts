@@ -1,11 +1,11 @@
-import { z, ZodSchema } from 'zod';
+import { z, type ZodSchema } from 'zod';
 import { createValidationError } from '../error';
 
 export function validateRequestBody<T>(schema: ZodSchema<T>, data: unknown): T {
   const result = schema.safeParse(data);
 
   if (!result.success) {
-    const errors = result.error.errors.map((err: z.ZodIssue) => ({
+    const errors = result.error.issues.map((err: z.core.$ZodIssue) => ({
       path: err.path.join('.'),
       message: err.message,
     }));
@@ -19,7 +19,7 @@ export function validateRequestBody<T>(schema: ZodSchema<T>, data: unknown): T {
 export function createValidationErrorFromZod(
   error: z.ZodError
 ): ReturnType<typeof createValidationError> {
-  const errors = error.errors.map((err: z.ZodIssue) => ({
+  const errors = error.issues.map((err: z.core.$ZodIssue) => ({
     path: err.path.join('.'),
     message: err.message,
   }));

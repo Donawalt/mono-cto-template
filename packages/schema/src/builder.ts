@@ -39,8 +39,8 @@ export const RelationshipDefinitionSchema = z.object({
 export const TableDefinitionSchema = z.object({
   name: z.string(),
   description: z.string().optional(),
-  columns: z.record(ColumnDefinitionSchema),
-  relationships: z.record(RelationshipDefinitionSchema).optional(),
+  columns: z.record(z.string(), ColumnDefinitionSchema),
+  relationships: z.record(z.string(), RelationshipDefinitionSchema).optional(),
 });
 
 export type ColumnType = z.infer<typeof ColumnType>;

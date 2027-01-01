@@ -1,7 +1,7 @@
 # MyApp Universal Monorepo Template
 
 A **production-ready TypeScript monorepo** (pnpm + Turborepo) with 9 shared packages,
-end-to-end type safety via shared Zod contracts, a hardened security baseline, and 5 runnable
+end-to-end type safety via shared Zod 4 contracts, a hardened security baseline, and 5 runnable
 templates (bedrock-sage is paused). The vite-react template is also the in-repo React app.
 
 ## 📑 Table of Contents
