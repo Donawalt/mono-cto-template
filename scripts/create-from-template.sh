@@ -11,8 +11,12 @@
 # Templates:
 #   api-server    - Hono REST + OpenAPI backend
 #   vite-react    - React 18 + Vite SPA
+#   astro         - Astro static site
 #   sanity-cms    - Sanity Studio v4
-#   astro         - Astro 5 static site
+#   nextjs-app    - Next.js 14 App Router fullstack app
+#   expo-app      - Expo SDK 52 mobile app (iOS/Android/web)
+#   cli           - Node.js CLI tool (commander + tsup)
+#   extension     - Chrome/Edge MV3 browser extension (Vite + React)
 #   library       - Publishable TypeScript library (tsup)
 #   bedrock-sage  - (paused)
 #
@@ -30,7 +34,7 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m'
 
-TEMPLATES=("api-server" "vite-react" "sanity-cms" "astro" "library" "bedrock-sage")
+TEMPLATES=("api-server" "vite-react" "astro" "sanity-cms" "nextjs-app" "expo-app" "cli" "extension" "library" "bedrock-sage")
 
 print_msg() { echo -e "${GREEN}✓${NC} $1"; }
 print_warn() { echo -e "${YELLOW}⚠${NC} $1"; }

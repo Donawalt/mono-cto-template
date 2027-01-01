@@ -1,0 +1,48 @@
+{
+  "name": "cli",
+  "description": "Node.js CLI tool: commander program, tsup dual ESM/CJS build with shebang bin entry, vitest tests",
+  "type": "tooling",
+  "framework": "node",
+  "setupTime": "2 minutes",
+  "monorepoReady": true,
+  "standaloneReady": true,
+  "features": [
+    "commander-based CLI with subcommands and --version",
+    "Shebang bin entry (dist/index.js) wired via package.json bin",
+    "tsup dual ESM/CJS build with type declarations",
+    "Pure, testable core logic separated from the CLI entry (src/core.ts)",
+    "Vitest tests",
+    "TypeScript strict mode"
+  ],
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.3.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "tsup": "^9.0.0",
+    "typescript": "^5.3.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^4.1.12"
+  },
+  "keywords": [
+    "cli",
+    "node",
+    "commander",
+    "tsup",
+    "typescript"
+  ],
+  "author": "test-cto",
+  "version": "1.0.0"
+}

@@ -7,10 +7,12 @@ One supported flow: scaffold standalone with `pnpm create-from-template sanity-c
 ### 1. Initialize
 
 ```bash
-cp -r templates/sanity-cms my-studio
-cd my-studio
+pnpm create-from-template sanity-cms ../my-studio   # from the monorepo root
+cd ../my-studio
 pnpm install
 ```
+
+The scaffolder vendors `@myapp/*` workspace deps into `vendor/` automatically — no manual cleanup needed.
 
 ### 2. Configure Sanity
 
@@ -39,30 +41,20 @@ pnpm dev
 
 ## Option B: Monorepo Integration
 
-### 1. Copy to Packages
+### 1. Scaffold into apps/
 
 ```bash
-cp -r templates/sanity-cms packages/sanity
+pnpm app:new sanity-cms studio   # -> apps/studio, already a workspace member (apps/* is in pnpm-workspace.yaml)
+pnpm install
 ```
 
-### 2. Add to pnpm-workspace.yaml
+No manual pnpm-workspace.yaml edit needed — `apps/*` is already a workspace glob. `workspace:*` deps resolve against `packages/` with no vendoring.
 
-```yaml
-packages:
-  - 'packages/*'
-  - 'packages/sanity'
-```
-
-### 3. Configure Dependencies
-
-The template includes its own dependencies. No workspace dependencies needed.
-
-### 4. Install and Start
+### 2. Install and Start
 
 ```bash
 pnpm install
-cd packages/sanity
-pnpm dev
+pnpm turbo run dev --filter=studio
 ```
 
 ---

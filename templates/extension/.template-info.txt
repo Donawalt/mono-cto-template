@@ -1,0 +1,25 @@
+extension
+================================================================================
+Type:        Browser Extension Template
+Framework:   Chrome/Edge Manifest V3 + Vite + React
+Purpose:     Browser extension (popup, options, background worker, content script)
+Setup Time:  ~3 minutes
+
+Features:
+- MV3 manifest with action popup, options page, service worker, content script
+- Vite multi-input build with stable hashed-free asset names
+- Zod-validated message protocol between contexts
+- chrome.storage wrapper with in-memory fallback for tests
+- Vitest + TypeScript strict
+
+Usage:
+  pnpm create-from-template extension ../my-extension
+  cd ../my-extension && pnpm install && pnpm dev
+
+Load unpacked: chrome://extensions -> Load unpacked -> select dist/.
+
+For full documentation, see:
+  - QUICK_START.md
+  - README.md
+  - INTEGRATION_CHECKLIST.md
+  - SECURITY.md

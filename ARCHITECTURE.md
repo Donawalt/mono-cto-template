@@ -36,8 +36,8 @@ Do not duplicate a contract in both places; pick per layer.
 
 ### Client-Side Packages
 
-#### apps/web (scaffolded from templates/vite-react)
-The main React application that serves as the entry point for end users. Working apps live in `apps/`; `templates/` stays pristine.
+#### apps/* (scaffolded from templates/ via `pnpm app:new`)
+Working applications — the entry points for end users. `apps/` ships empty (README only); scaffold the apps you need from `templates/`, which stays pristine.
 
 **Responsibilities:**
 - Route definitions and page components
@@ -262,7 +262,7 @@ return { success: true, data: user } satisfies API.Responses.UserResponse;
 ## Dependency Graph
 
 ```
-apps/web (web, from vite-react template)
+apps/<app> (scaffolded from a templates/ entry via `pnpm app:new`)
 ├── @myapp/ui
 │   ├── @myapp/types
 │   ├── @myapp/tokens
@@ -318,7 +318,7 @@ apps/web (web, from vite-react template)
 7. **@myapp/db** - Third (depends on types)
 8. **@myapp/schema** - Third (depends on types)
 9. **@myapp/server-utils** - Third (depends on types)
-10. **web** - the single React app (apps/web, from templates/vite-react); depends on ui, hooks, utils, lib, types, tokens
+10. **apps/\*** - working apps scaffolded from templates (e.g. a vite-react app named `web`); depend on ui, hooks, utils, lib, types, tokens as needed
 
 ## Type Safety Guarantees
 
@@ -352,7 +352,7 @@ apps/web (web, from vite-react template)
    - Unused code eliminated at build time
 
 2. **Code Splitting**
-   - Route-based splitting in apps/web (web, from vite-react template)
+   - Route-based splitting in scaffolded apps (e.g. a vite-react app in apps/)
    - Component lazy loading
    - Dynamic imports where appropriate
 

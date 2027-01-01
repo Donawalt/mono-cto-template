@@ -1,0 +1,23 @@
+expo-app
+================================================================================
+Type:        Mobile Template
+Framework:   Expo SDK 52 + expo-router (iOS / Android / web)
+Purpose:     Mobile app consuming the api-server REST endpoints
+Setup Time:  ~3 minutes
+
+Features:
+- expo-router file-based routing (app/)
+- Typed API client (src/lib/api.ts) using @myapp/types endpoints + zod
+- EXPO_PUBLIC_API_URL env for the API base URL
+- Vitest tests with mocked fetch
+- TypeScript strict
+
+Usage:
+  pnpm create-from-template expo-app ../my-mobile
+  cd ../my-mobile && pnpm install && pnpm start
+
+For full documentation, see:
+  - QUICK_START.md
+  - README.md
+  - INTEGRATION_CHECKLIST.md
+  - SECURITY.md

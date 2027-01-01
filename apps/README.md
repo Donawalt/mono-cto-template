@@ -12,8 +12,8 @@ against `packages/` — no vendoring needed. Run them with turbo filters:
 
 ```bash
 pnpm install
-pnpm turbo run dev --parallel --filter=api --filter=web --filter=site
-pnpm turbo run test --filter=api
+pnpm turbo run dev --parallel --filter=my-api --filter=my-app
+pnpm turbo run test --filter=my-api
 ```
 
 To change a template, edit `templates/<name>` and re-scaffold the app

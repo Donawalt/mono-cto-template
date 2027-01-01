@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "MyApp Extension",
+  "version": "1.0.0",
+  "description": "MV3 extension scaffolded from the mono-cto-template extension template",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MyApp"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["assets/content.js"]
+    }
+  ],
+  "permissions": ["storage"]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "extension",
+  "description": "Chrome/Edge MV3 browser extension: Vite + React popup/options pages, background service worker, content script, zod-validated runtime messages",
+  "type": "extension",
+  "framework": "chrome-mv3",
+  "setupTime": "3 minutes",
+  "monorepoReady": true,
+  "standaloneReady": true,
+  "features": [
+    "Manifest V3 (public/manifest.json): action popup, options page, background service worker, content script",
+    "Vite multi-input build with stable asset names (assets/[name].js) so the manifest stays valid",
+    "React popup + options pages",
+    "Zod-validated message protocol between popup/content/background (src/lib/messages.ts)",
+    "chrome.storage.local wrapper with in-memory fallback for tests (src/lib/storage.ts)",
+    "Vitest tests",
+    "TypeScript strict mode"
+  ],
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^20.11.5",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.3.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript": "^5.3.3",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
+  },
+  "keywords": [
+    "browser-extension",
+    "chrome",
+    "mv3",
+    "vite",
+    "react"
+  ],
+  "author": "test-cto",
+  "version": "1.0.0"
+}

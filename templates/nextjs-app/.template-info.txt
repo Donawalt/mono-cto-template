@@ -1,0 +1,24 @@
+nextjs-app
+================================================================================
+Type:        Fullstack Template
+Framework:   Next.js 14 (App Router)
+Purpose:     Full-stack product / SaaS / e-commerce app
+Setup Time:  ~3 minutes
+
+Features:
+- Next.js 14 App Router: server components, route handlers, server actions
+- jose HS256 session cookies + scrypt hashing via @myapp/server-utils
+- Drizzle ORM via @myapp/db when DATABASE_URL is set
+- Zod contracts from @myapp/types (single source of truth)
+- In-memory user service for local dev and tests
+- Vitest tests
+
+Usage:
+  pnpm create-from-template nextjs-app ../my-app
+  cd ../my-app && pnpm install && pnpm dev
+
+For full documentation, see:
+  - QUICK_START.md
+  - README.md
+  - INTEGRATION_CHECKLIST.md
+  - SECURITY.md

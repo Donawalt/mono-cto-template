@@ -1,0 +1,19 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@myapp/types": ["./vendor/types/src/index.ts", "./vendor/types/src", "../../packages/types/src/index.ts", "../../packages/types/src"],
+      "@myapp/types/*": ["./vendor/types/src/*", "../../packages/types/src/*"]
+    }
+  },
+  "include": ["app/**/*", "src/**/*", "tests/**/*", "vitest.config.ts"],
+  "exclude": ["node_modules", "dist"]
+}

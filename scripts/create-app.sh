@@ -8,6 +8,7 @@
 #   pnpm app:new api-server          # -> apps/api-server
 #   pnpm app:new api-server my-api   # -> apps/my-api
 #   pnpm app:new sanity-cms studio    # -> apps/studio
+#   pnpm app:new nextjs-app web       # -> apps/web
 #
 # Templates stay pristine in templates/; the copy in apps/ is the real,
 # working app. Unlike standalone scaffolding (create-from-template.sh), no
@@ -22,7 +23,7 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m'
 
-TEMPLATES=("api-server" "vite-react" "sanity-cms" "astro" "library" "bedrock-sage")
+TEMPLATES=("api-server" "vite-react" "astro" "sanity-cms" "nextjs-app" "expo-app" "cli" "extension" "library" "bedrock-sage")
 
 print_msg() { echo -e "${GREEN}✓${NC} $1"; }
 print_error() { echo -e "${RED}✗${NC} $1"; }

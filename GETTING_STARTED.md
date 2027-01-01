@@ -355,11 +355,11 @@ describe('formatCurrency', () => {
 ### Build for Production
 
 ```bash
-# Build all packages
+# Build all packages (apps/ is empty until you scaffold one with pnpm app:new)
 pnpm build
 
-# Build only web app
-pnpm build:web
+# Build a scaffolded app
+pnpm turbo run build --filter=<app-name>
 ```
 
 ### Deploy Web App
@@ -468,5 +468,9 @@ pnpm build
 - [vite-react](./templates/vite-react/README.md) - React app template
 - [astro](./templates/astro/README.md) - Static site template
 - [api-server](./templates/api-server/README.md) - API server template
+- [nextjs-app](./templates/nextjs-app/README.md) - Next.js fullstack app template
+- [expo-app](./templates/expo-app/README.md) - Mobile app template
+- [cli](./templates/cli/README.md) - Node.js CLI template
+- [extension](./templates/extension/README.md) - Browser extension template
 - [bedrock-sage](./templates/bedrock-sage/README.md) - Full-stack template (paused)
 - [library](./templates/library/README.md) - NPM package template

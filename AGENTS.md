@@ -29,7 +29,7 @@ Docs index: [DOCUMENTATION_MAP.md](./DOCUMENTATION_MAP.md).
 
 ```bash
 pnpm install            # after any package.json change (updates pnpm-lock.yaml)
-pnpm dev                # types:generate + dev servers (apps/web + apps/api)
+pnpm dev                # types:generate + watch builds (packages; apps/ is empty until you scaffold with pnpm app:new)
 pnpm test               # vitest, all workspace projects
 pnpm lint               # ESLint 9 flat config, all packages
 pnpm type-check         # tsc --noEmit across packages + templates
