@@ -33,7 +33,7 @@ export default defineType({
           type: 'object',
           fields: [
             { name: 'platform', title: 'Platform', type: 'string' },
-            { name: 'url', title: 'URL', type: 'url', validation: (Rule) => Rule.uri() },
+            { name: 'url', title: 'URL', type: 'url', validation: (Rule) => Rule.uri({ scheme: ["http", "https"] }) },
           ],
         },
       ],

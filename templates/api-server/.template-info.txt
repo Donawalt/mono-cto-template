@@ -1,29 +1,25 @@
 api-server
 ================================================================================
 Type:        Backend Template
-Framework:   Express + Drizzle ORM
-Purpose:     REST API Server
+Framework:   Hono (REST + OpenAPI 3.1)
+Purpose:     REST API server
 Setup Time:  ~2 minutes
 
 Features:
-- Express.js backend
-- Drizzle ORM with PostgreSQL
-- Zod input validation
-- JWT authentication
-- Role-based authorization
-- Rate limiting
-- Helmet security headers
-- Docker + docker-compose support
-- Vitest testing
+- Hono REST API on Web Standards (Node/Bun/Deno/Workers/Lambda adapters)
+- OpenAPI spec at /api/spec, Swagger UI at /docs
+- jose HS256 JWT + scrypt auth via @myapp/server-utils
+- Zod validation from @myapp/types API namespace
+- Users CRUD + rate limiting
+- Drizzle store via @myapp/db when DATABASE_URL is set (in-memory otherwise)
+- Vitest tests, Dockerfile
 
 Usage:
-  cp -r templates/api-server my-api
-  cd my-api
-  pnpm install
-  pnpm dev
+  pnpm create-from-template api-server ../my-api
+  cd ../my-api && pnpm install && pnpm dev
 
 For full documentation, see:
   - QUICK_START.md
+  - README.md (hosting matrix)
   - INTEGRATION_CHECKLIST.md
   - SECURITY.md
-  - templates/api-server/README.md

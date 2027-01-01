@@ -65,13 +65,13 @@ export default defineType({
       name: 'demoUrl',
       title: 'Demo URL',
       type: 'url',
-      validation: (Rule) => Rule.uri(),
+      validation: (Rule) => Rule.uri({ scheme: ["http", "https"] }),
     }),
     defineField({
       name: 'repoUrl',
       title: 'Repository URL',
       type: 'url',
-      validation: (Rule) => Rule.uri(),
+      validation: (Rule) => Rule.uri({ scheme: ["http", "https"] }),
     }),
     defineField({
       name: 'publishedAt',

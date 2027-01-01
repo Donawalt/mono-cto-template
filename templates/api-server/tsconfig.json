@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "noImplicitThis": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noEmit": true,
+    "moduleResolution": "bundler",
+    "module": "ESNext",
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "forceConsistentCasingInFileNames": true,
+    "verbatimModuleSyntax": true,
+    "types": ["node", "react"],
+    "baseUrl": ".",
+    "paths": {
+      "@myapp/db": ["./vendor/db/src/index.ts", "./vendor/db/src", "../db/src/index.ts", "../db/src"],
+      "@myapp/db/*": ["./vendor/db/src/*", "../db/src/*"],
+      "@myapp/server-utils": ["./vendor/server-utils/src/index.ts", "./vendor/server-utils/src", "../server-utils/src/index.ts", "../server-utils/src"],
+      "@myapp/server-utils/*": ["./vendor/server-utils/src/*", "../server-utils/src/*"],
+      "@myapp/types": ["./vendor/types/src/index.ts", "./vendor/types/src", "../types/src/index.ts", "../types/src"],
+      "@myapp/types/*": ["./vendor/types/src/*", "../types/src/*"]
+    }
+  },
+  "include": ["src/**/*", "tests/**/*", "vitest.config.ts"],
+  "exclude": ["node_modules", "dist"]
+}

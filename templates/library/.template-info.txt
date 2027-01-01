@@ -1,28 +1,22 @@
 library
 ================================================================================
 Type:        Library Template
-Framework:   TypeScript + Tsup
-Purpose:     NPM Package / Shared Library
+Framework:   TypeScript + tsup
+Purpose:     Publishable npm package
 Setup Time:  ~2 minutes
 
 Features:
-- TypeScript strict mode
-- Tsup for building (ESM + CJS)
-- Automatic type declarations
-- Vitest testing setup
-- ESLint + Prettier
-- NPM publishing ready
-- Dual module format exports
+- tsup dual ESM/CJS build with d.ts
+- attw + publint pack checks
+- changesets versioning, publish dry-run
+- Vitest tests
 
 Usage:
-  cp -r templates/library my-lib
-  cd my-lib
-  pnpm install
-  pnpm build
-  pnpm publish
+  pnpm create-from-template library ../my-lib
+  cd ../my-lib && pnpm install && pnpm dev
 
 For full documentation, see:
   - QUICK_START.md
+  - README.md
   - INTEGRATION_CHECKLIST.md
   - SECURITY.md
-  - templates/library/README.md

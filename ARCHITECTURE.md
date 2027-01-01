@@ -271,6 +271,9 @@ return { success: true, data: user } satisfies API.Responses.UserResponse;
 
 ## Build Pipeline
 
+**Build-tool rule: vite for internal packages, tsup for published libraries** (the
+`library` template uses tsup + attw + publint).
+
 ### Turborepo Pipeline
 
 ```json

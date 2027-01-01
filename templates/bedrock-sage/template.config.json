@@ -1,5 +1,6 @@
 {
   "name": "bedrock-sage",
+  "status": "paused",
   "description": "Full-stack WordPress template with Bedrock (backend) and Sage (frontend), Docker-ready",
   "type": "fullstack",
   "framework": "wordpress",

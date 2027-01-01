@@ -1,6 +1,6 @@
 # MyApp Universal Monorepo Template
 
-A **complete, production-ready monorepo** with automatic type generation, comprehensive tooling, and 6 ready-to-use templates.
+A **complete, production-ready monorepo** with automatic type generation, comprehensive tooling, and 5 runnable templates (bedrock-sage is paused).
 
 ## 📑 Table of Contents
 
@@ -37,7 +37,7 @@ A **complete, production-ready monorepo** with automatic type generation, compre
 - ⚛️ [React App](./templates/vite-react/README.md) - Modern SPA with Vite
 - 🌟 [Astro Site](./templates/astro/README.md) - Static site generator
 - 🔧 [API Server](./templates/api-server/README.md) - Backend API
-- 🎯 [Full-Stack](./templates/bedrock-sage/README.md) - Complete WordPress application
+- 🎯 [Full-Stack](./templates/bedrock-sage/README.md) - Complete WordPress application (paused)
 - 📚 [NPM Library](./templates/library/README.md) - Package template
 - 🎬 [Sanity CMS](./templates/sanity-cms/README.md) - Headless CMS with Sanity Studio
 

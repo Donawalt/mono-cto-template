@@ -38,8 +38,9 @@ describe('encrypt / decrypt', () => {
   it('returns null for a tampered tag, salt, or wrong key', () => {
     const encrypted = encrypt('hello world', 'key-one');
 
-    expect(decrypt({ ...encrypted, tag: `0${encrypted.tag.slice(1)}` }, 'key-one')).toBeNull();
-    expect(decrypt({ ...encrypted, salt: `0${encrypted.salt.slice(1)}` }, 'key-one')).toBeNull();
+    const flip = (hex: string) => (hex[0] === '0' ? '1' : '0') + hex.slice(1);
+    expect(decrypt({ ...encrypted, tag: flip(encrypted.tag) }, 'key-one')).toBeNull();
+    expect(decrypt({ ...encrypted, salt: flip(encrypted.salt) }, 'key-one')).toBeNull();
     expect(decrypt(encrypted, 'key-two')).toBeNull();
   });
 });

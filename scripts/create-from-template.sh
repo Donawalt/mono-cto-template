@@ -1,67 +1,54 @@
 #!/bin/bash
 
-# create-from-template.sh - Create a new project from a test-cto template
+# create-from-template.sh - Create a new standalone project from a template
 #
-# Usage: pnpm create-from-template <template-name> <destination> [options]
+# Usage: pnpm create-from-template <template-name> <destination>
 #
 # Examples:
 #   pnpm create-from-template vite-react ../my-app
-#   pnpm create-from-template astro my-site --standalone
-#   pnpm create-from-template api-server ../my-api --monorepo
+#   pnpm create-from-template api-server ../my-api
 #
 # Templates:
-#   vite-react    - Modern React SPA with Vite
-#   astro         - Static site generator with Astro
-#   library       - NPM package template
-#   api-server    - Express API backend
-#   bedrock-sage  - WordPress with Bedrock + Sage
-#   sanity-cms    - Sanity Studio (if available)
+#   api-server    - Hono REST + OpenAPI backend
+#   vite-react    - React 18 + Vite SPA
+#   sanity-cms    - Sanity Studio v4
+#   astro         - Astro 5 static site
+#   library       - Publishable TypeScript library (tsup)
+#   bedrock-sage  - (paused)
+#
+# The copied project is fully standalone: it installs and runs without the
+# monorepo. Any `@myapp/*` workspace dependencies are vendored into `vendor/`
+# and their runtime dependencies are merged into the project package.json.
+# To use a template inside this monorepo instead, copy the template directory
+# into `packages/` unchanged.
 
 set -e
 
-# Colors for output
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
-NC='\033[0m' # No Color
+NC='\033[0m'
 
-# Template list
-TEMPLATES=("vite-react" "astro" "library" "api-server" "bedrock-sage" "sanity-cms")
+TEMPLATES=("api-server" "vite-react" "sanity-cms" "astro" "library" "bedrock-sage")
 
-# Print colored message
-print_msg() {
-    echo -e "${GREEN}✓${NC} $1"
-}
+print_msg() { echo -e "${GREEN}✓${NC} $1"; }
+print_warn() { echo -e "${YELLOW}⚠${NC} $1"; }
+print_error() { echo -e "${RED}✗${NC} $1"; }
+print_info() { echo -e "${BLUE}ℹ${NC} $1"; }
 
-print_warn() {
-    echo -e "${YELLOW}⚠${NC} $1"
-}
-
-print_error() {
-    echo -e "${RED}✗${NC} $1"
-}
-
-print_info() {
-    echo -e "${BLUE}ℹ${NC} $1"
-}
-
-# Show usage
 show_usage() {
-    echo "Usage: pnpm create-from-template <template-name> <destination> [options]"
+    echo "Usage: pnpm create-from-template <template-name> <destination>"
     echo ""
     echo "Arguments:"
     echo "  template-name    Name of the template to use"
     echo "  destination      Destination directory for the new project"
     echo ""
-    echo "Options:"
-    echo "  --standalone     Create as standalone project (default)"
-    echo "  --monorepo       Create as monorepo workspace"
-    echo "  --help, -h       Show this help message"
-    echo ""
     echo "Available templates:"
     for t in "${TEMPLATES[@]}"; do
-        if [ ! -f "templates/$t/package.json" ]; then
+        if [ -f "templates/$t/template.config.json" ] && grep -q '"status": "paused"' "templates/$t/template.config.json"; then
+            echo "  - $t (paused)"
+        elif [ ! -f "templates/$t/package.json" ]; then
             echo "  - $t (docs only)"
         else
             echo "  - $t"
@@ -69,53 +56,18 @@ show_usage() {
     done
 }
 
-# Slugify a name into a safe directory name
 slugify() {
     printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | sed -e 's/[^a-z0-9_-]\{1,\}/-/g' -e 's/^-*//' -e 's/-*$//'
 }
 
-# Check if template exists
-check_template() {
-    local template=$1
-    if [ ! -d "templates/$template" ]; then
-        print_error "Template '$template' not found!"
-        echo ""
-        show_usage
-        exit 1
-    fi
-}
-
-# Get template config
-get_template_config() {
-    local template=$1
-    if [ -f "templates/$template/template.config.json" ]; then
-        cat "templates/$template/template.config.json"
-    else
-        echo "{}"
-    fi
-}
-
-# Parse template name
-parse_template_name() {
-    local input=$1
-    # Handle "sanity-cms" as the full name for sanity
-    if [ "$input" = "sanity" ] || [ "$input" = "sanity-cms" ]; then
-        echo "sanity-cms"
-    else
-        echo "$input"
-    fi
-}
-
-# Main function
 main() {
-    # Parse arguments
     if [ $# -eq 0 ] || [ "$1" = "--help" ] || [ "$1" = "-h" ]; then
         show_usage
         exit 0
     fi
 
-    local template_name=$(parse_template_name "$1")
-    local integration_mode="standalone"
+    local template_name="$1"
+    if [ "$template_name" = "sanity" ]; then template_name="sanity-cms"; fi
 
     if [ $# -lt 2 ]; then
         print_error "Destination is required!"
@@ -124,52 +76,30 @@ main() {
     fi
 
     local destination="$2"
-
-    # Shift to parse remaining options
     shift 2
 
-    while [ $# -gt 0 ]; do
-        case "$1" in
-            --standalone)
-                integration_mode="standalone"
-                shift
-                ;;
-            --monorepo)
-                integration_mode="monorepo"
-                shift
-                ;;
-            *)
-                print_error "Unknown option: $1"
-                show_usage
-                exit 1
-                ;;
-        esac
-    done
-
-    # Validate template name
-    if [ -z "$template_name" ]; then
-        print_error "Template name is required!"
+    if [ $# -gt 0 ]; then
+        print_error "Unknown option: $1 (standalone mode only — no --standalone/--monorepo flags)"
         show_usage
         exit 1
     fi
 
-    # Validate destination
-    if [ -z "$destination" ]; then
-        print_error "Destination is required!"
+    if [ ! -d "templates/$template_name" ]; then
+        print_error "Template '$template_name' not found!"
         show_usage
         exit 1
     fi
 
-    # Check template exists
-    check_template "$template_name"
+    if [ -f "templates/$template_name/template.config.json" ] && grep -q '"status": "paused"' "templates/$template_name/template.config.json"; then
+        print_error "Template '$template_name' is paused and cannot be scaffolded."
+        exit 1
+    fi
 
-    # Refuse documentation-only templates (no package.json to scaffold)
     if [ ! -f "templates/$template_name/package.json" ]; then
-        print_error "Template '$template_name' is documentation-only and cannot be scaffolded."
+        print_error "Template '$template_name' has no package.json and cannot be scaffolded."
         exit 1
     fi
 
-    # Slugify the destination directory name
     local dest_dir=$(dirname -- "$destination")
     local dest_base=$(basename -- "$destination")
     local dest_slug=$(slugify "$dest_base")
@@ -177,139 +107,45 @@ main() {
         destination="$dest_dir/$dest_slug"
     fi
 
-    # Resolve destination path
+    local abs_dest
     if [[ "$destination" = /* ]]; then
-        local abs_dest="$destination"
+        abs_dest="$destination"
     else
-        local abs_dest="$(pwd)/$destination"
+        abs_dest="$(pwd)/$destination"
     fi
 
-    # Check if destination already exists
     if [ -e "$abs_dest" ]; then
         print_error "Destination '$abs_dest' already exists!"
         exit 1
     fi
 
     echo ""
-    print_info "Creating project from template: $template_name"
+    print_info "Creating standalone project from template: $template_name"
     print_info "Destination: $abs_dest"
-    print_info "Integration mode: $integration_mode"
     echo ""
 
-    # Get template config
-    local config=$(get_template_config "$template_name")
-    local template_desc=$(node -e 'try { const c = JSON.parse(process.argv[1]); process.stdout.write(String(c.description ?? "")) } catch { process.stdout.write("") }' "$config")
-    local setup_time=$(node -e 'try { const c = JSON.parse(process.argv[1]); process.stdout.write(String(c.setupTime ?? "")) } catch { process.stdout.write("") }' "$config")
+    print_msg "Copying shared base (_base)..."
+    mkdir -p "$abs_dest"
+    cp -r "templates/_base/." "$abs_dest/"
 
-    if [ -n "$template_desc" ]; then
-        print_info "Description: $template_desc"
-    fi
-    if [ -n "$setup_time" ]; then
-        print_info "Estimated setup time: $setup_time"
-    fi
-    echo ""
-
-    # Copy template
     print_msg "Copying template files..."
-    cp -r "templates/$template_name" "$abs_dest"
+    cp -r "templates/$template_name/." "$abs_dest/"
 
-    # Handle template-info.txt - move to correct location after copy
     if [ -f "$abs_dest/.template-info.txt" ]; then
         mv "$abs_dest/.template-info.txt" "$abs_dest/template-info.txt"
     fi
 
-    # Handle standalone vs monorepo integration
-    if [ "$integration_mode" = "monorepo" ]; then
-        print_msg "Configuring for monorepo integration..."
-
-        # Update package.json for monorepo workspace
-        if [ -f "$abs_dest/package.json" ]; then
-            # Add workspace protocol to dependencies
-            sed -i 's/"dependencies": {/"dependencies": {\n    "@myapp\/types": "workspace:*",/' "$abs_dest/package.json" 2>/dev/null || true
-            sed -i 's/"dependencies": {/"dependencies": {\n    "@myapp\/db": "workspace:*",/' "$abs_dest/package.json" 2>/dev/null || true
-            sed -i 's/"dependencies": {/"dependencies": {\n    "@myapp\/server-utils": "workspace:*",/' "$abs_dest/package.json" 2>/dev/null || true
-        fi
-
-        # Add to pnpm-workspace.yaml if it exists
-        if [ -f "pnpm-workspace.yaml" ]; then
-            # Check if destination is already in workspaces
-            if ! grep -q "$destination" "pnpm-workspace.yaml" 2>/dev/null; then
-                print_info "You may want to add '$destination' to pnpm-workspace.yaml"
-            fi
-        fi
-
-        print_msg "Monorepo configuration complete!"
-    else
-        print_msg "Configuring as standalone project..."
-
-        # Remove workspace dependencies
-        if [ -f "$abs_dest/package.json" ]; then
-            # Remove workspace:* dependencies
-            sed -i '/"workspace:\*"/d' "$abs_dest/package.json" 2>/dev/null || true
-        fi
-
-        print_msg "Standalone configuration complete!"
-    fi
+    print_msg "Merging package.json and vendoring @myapp/* workspace deps..."
+    TEMPLATE_NAME="$template_name" DEST="$abs_dest" PROJECT_SLUG="$dest_slug" REPO_ROOT="$(pwd)" node scripts/scaffold-project.mjs
 
     echo ""
     print_msg "Project created successfully at: $abs_dest"
     echo ""
-
-    # Show next steps
-    echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-    echo ""
-    echo "Next Steps:"
-    echo ""
-    echo "  1. Navigate to your new project:"
-    echo "     cd $abs_dest"
-    echo ""
-    echo "  2. Install dependencies:"
-    echo "     pnpm install"
-    echo ""
-    echo "  3. Start development:"
-    echo "     pnpm dev"
-    echo ""
-    echo "  4. Read the documentation:"
-    if [ -f "$abs_dest/QUICK_START.md" ]; then
-        echo "     - QUICK_START.md (get started quickly)"
-    fi
-    if [ -f "$abs_dest/INTEGRATION_CHECKLIST.md" ]; then
-        echo "     - INTEGRATION_CHECKLIST.md (integration guide)"
-    fi
-    if [ -f "$abs_dest/SECURITY.md" ]; then
-        echo "     - SECURITY.md (security best practices)"
-    fi
-    if [ -f "$abs_dest/README.md" ]; then
-        echo "     - README.md (full documentation)"
-    fi
-    echo ""
-    echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-    echo ""
-
-    # Additional template-specific notes
-    case "$template_name" in
-        vite-react)
-            print_info "This template uses Vite + React. You may need to configure"
-            print_info "your API URL in .env files for full functionality."
-            ;;
-        astro)
-            print_info "This template uses Astro. Great for static sites and blogs!"
-            print_info "Consider adding Sanity CMS for content management."
-            ;;
-        api-server)
-            print_info "This template uses Express + Drizzle. Don't forget to:"
-            print_info "  - Set DATABASE_URL in .env"
-            print_info "  - Configure JWT_SECRET for authentication"
-            print_info "  - Run database migrations: pnpm db:migrate"
-            ;;
-        bedrock-sage)
-            print_info "This template requires PHP and Composer. See BEDROCK_SETUP.md"
-            print_info "for detailed installation instructions."
-            ;;
-    esac
-
+    echo "Next steps:"
+    echo "  1. cd $abs_dest"
+    echo "  2. pnpm install"
+    echo "  3. pnpm dev"
     echo ""
 }
 
-# Run main
 main "$@"

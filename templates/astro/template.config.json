@@ -1,39 +1,50 @@
 {
   "name": "astro",
-  "description": "Static site generator with Astro, React, Tailwind CSS, and optional SSR",
+  "description": "Astro 5 static site with React islands, Tailwind, typed env (astro:env), and Sanity-fed content",
   "type": "frontend",
   "framework": "astro",
   "setupTime": "2 minutes",
   "monorepoReady": true,
   "standaloneReady": true,
   "features": [
-    "Astro 4.x with React",
-    "Static Site Generation (SSG)",
-    "Tailwind CSS styling",
-    "Optional SSR mode",
-    "File-based routing",
-    "Component islands",
-    "TypeScript support",
-    "Vitest testing"
+    "Astro 5 with React integration and Tailwind",
+    "astro:env typed environment variables (SANITY_*)",
+    "Content collections (local posts) readable without JS",
+    "Sanity posts via @sanity/client + @myapp/types/sanity zod schemas",
+    "Static output (progressive enhancement by default)",
+    "Vitest tests",
+    "TypeScript strict mode"
   ],
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "vitest"
+    "test": "vitest run",
+    "type-check": "astro sync && tsc --noEmit",
+    "lint": "eslint ."
   },
   "dependencies": {
-    "astro": "^4.0.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/tailwind": "^6.0.2",
+    "@myapp/types": "workspace:*",
+    "@sanity/client": "^7.0.0",
+    "astro": "^5.18.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.19",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@astrojs/react": "^3.0.0",
-    "@astrojs/tailwind": "^5.0.0",
-    "@types/react": "^18.2.0",
-    "tailwindcss": "^3.4.0",
-    "typescript": "^5.3.0",
-    "vitest": "^1.0.0"
+    "@types/node": "^20.11.5",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.3.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript": "^5.3.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "~4.0.18"
   },
   "keywords": [
     "astro",
