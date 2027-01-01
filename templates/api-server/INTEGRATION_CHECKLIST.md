@@ -7,9 +7,11 @@ One supported flow: scaffold standalone with `pnpm create-from-template api-serv
 ### 1. Initialize
 
 ```bash
-cp -r templates/api-server my-api
-cd my-api
+pnpm create-from-template api-server ../my-api   # from the monorepo root
+cd ../my-api
 ```
+
+The scaffolder vendors `@myapp/*` workspace deps into `vendor/` automatically — no manual cleanup needed.
 
 ### 2. Install Dependencies
 
@@ -17,7 +19,7 @@ cd my-api
 pnpm install
 ```
 
-### 3. Configure Environment
+### 2. Configure Environment
 
 ```bash
 cp .env.example .env
@@ -42,17 +44,16 @@ pnpm dev
 
 ## Option B: Monorepo Integration
 
-### 1. Copy to Packages
+### 1. Scaffold into apps/
 
 ```bash
-cp -r templates/api-server packages/api-server
+pnpm app:new api-server my-api   # -> apps/my-api, already a workspace member (apps/* is in pnpm-workspace.yaml)
+pnpm install
 ```
 
-### 2. Update pnpm-workspace.yaml
+No manual pnpm-workspace.yaml edit needed — `apps/*` is already a workspace glob. `workspace:*` deps resolve against `packages/` with no vendoring.
 
-Add the new package to workspaces.
-
-### 3. Configure Dependencies
+### 2. Configure Dependencies
 
 The template includes workspace dependencies:
 
@@ -66,14 +67,14 @@ The template includes workspace dependencies:
 }
 ```
 
-### 4. Install and Build
+### 3. Install and Build
 
 ```bash
 pnpm install
 pnpm build
 ```
 
-### 5. Start Development
+### 4. Start Development
 
 ```bash
 pnpm dev --filter=@myapp/api-server

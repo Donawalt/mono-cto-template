@@ -231,7 +231,7 @@ async function main() {
         break;
 
       case 'sanity:generate': {
-        const outputDir = options.output || resolve(__dirname, '../../../apps/sanity/schemaTypes/generated');
+        const outputDir = options.output || resolve(__dirname, '../../../templates/sanity-cms/schemaTypes/generated');
         const { sanityTypeRegistry } = await import('./sanity-registry');
         const { emitSanityType, emitSanityIndex } = await import('./codegen/sanity');
 
@@ -276,7 +276,7 @@ Commands:
   migrate:run       Run pending migrations
 
   sanity:generate   Generate Sanity schemaTypes from Zod content schemas
-    --output <dir>  Output directory (default: apps/sanity/schemaTypes/generated)
+    --output <dir>  Output directory (default: templates/sanity-cms/schemaTypes/generated)
 
 Examples:
   schema generate

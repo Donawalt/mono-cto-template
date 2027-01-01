@@ -1,8 +1,9 @@
 # MyApp Universal Monorepo Template
 
 A **production-ready TypeScript monorepo** (pnpm + Turborepo) with 9 shared packages,
-end-to-end type safety via shared Zod 4 contracts, a hardened security baseline, and 5 runnable
-templates (bedrock-sage is paused). The vite-react template is also the in-repo React app.
+end-to-end type safety via shared Zod 4 contracts, a hardened security baseline, and 9 runnable
+templates (bedrock-sage is paused). `apps/` ships empty — scaffold the apps you need from
+`templates/` with `pnpm app:new`.
 
 ## 📑 Table of Contents
 
@@ -36,7 +37,7 @@ pnpm test && pnpm lint && pnpm type-check
 Start a new project from a template (standalone):
 
 ```bash
-pnpm create-from-template api-server ../my-api   # or vite-react | astro | sanity-cms | library
+pnpm create-from-template api-server ../my-api   # or vite-react | astro | sanity-cms | nextjs-app | expo-app | cli | extension | library
 cd ../my-api && pnpm install && pnpm dev
 ```
 
@@ -48,14 +49,23 @@ pnpm app:new api-server my-api   # -> apps/my-api, a workspace member
 pnpm install && pnpm turbo run dev --filter=my-api
 ```
 
+Scaffolded apps are automatically part of the root pipeline — `pnpm dev`, `pnpm build`,
+`pnpm lint`, `pnpm type-check`, and `pnpm test` all include everything in `apps/`.
+Scope a command to one app with `pnpm turbo run <task> --filter=<app-name>`
+(see [apps/README.md](./apps/README.md#commands-pipeline)).
+
 ## 🎯 What You Can Build
 
 | Project type | Start from | Compose with |
 |---|---|---|
-| SaaS / product app | `vite-react` + `api-server` | `@myapp/ui`, `@myapp/hooks`, `@myapp/tokens`, `@myapp/db` |
-| E-commerce / marketplace | `api-server` (catalog/cart/orders) + `vite-react` storefront | `@myapp/db`, `@myapp/types` API contracts |
+| Fullstack product / SaaS / e-commerce app | `nextjs-app` (App Router, server actions, Drizzle) | `@myapp/db`, `@myapp/server-utils`, `@myapp/types` |
+| SPA frontend | `vite-react` + `api-server` | `@myapp/ui`, `@myapp/hooks`, `@myapp/tokens` |
+| E-commerce / marketplace | `api-server` (catalog/cart/Stripe checkout/orders) + `vite-react` or `nextjs-app` storefront | `@myapp/db`, `@myapp/types` API contracts |
 | CMS-driven site / blog | `astro` + `sanity-cms` | `@myapp/types/sanity` (shared studio↔site schemas) |
+| Mobile app (iOS/Android/web) | `expo-app` + `api-server` | `@myapp/types` API contracts |
 | API product / backend-only | `api-server` standalone | `@myapp/server-utils`, `@myapp/db` — host anywhere Hono runs |
+| CLI tool / internal software | `cli` | tsup + commander |
+| Browser extension | `extension` (MV3) | Vite + React popup/options/background/content |
 | NPM library / SDK | `library` | tsup + attw/publint + changesets |
 | WordPress | `bedrock-sage` (**paused**) | — |
 
@@ -86,6 +96,10 @@ package and template imports from it. Server auth/crypto/errors live only in `@m
 | **vite-react** | React 18 + Vite + TanStack Router/Query + Tailwind + Lenis, progressive-enhancement friendly, tests | `pnpm create-from-template vite-react ../my-app` |
 | **astro** | Astro 7 static site, content layer, `astro:env`, Sanity content demo | `pnpm create-from-template astro ../my-site` |
 | **sanity-cms** | Sanity Studio v4 with blog/portfolio/settings schemas, typed client (`useCdn: false`, `perspective: 'published'`) | `pnpm create-from-template sanity-cms ../my-studio` |
+| **nextjs-app** | Next.js 14 App Router fullstack: server actions, jose session cookies, Drizzle via `@myapp/db`, `/api/health` | `pnpm create-from-template nextjs-app ../my-app` |
+| **expo-app** | Expo SDK 52 + expo-router mobile app (iOS/Android/web), typed API client to `api-server` | `pnpm create-from-template expo-app ../my-mobile` |
+| **cli** | Node.js CLI: commander program, tsup dual ESM/CJS shebang bin, vitest | `pnpm create-from-template cli ../my-cli` |
+| **extension** | Chrome/Edge MV3 extension: Vite + React popup/options, background worker, content script, zod messages | `pnpm create-from-template extension ../my-extension` |
 | **library** | Publishable TS package: tsup dual ESM/CJS, attw/publint checks, changesets | `pnpm create-from-template library ../my-lib` |
 | **bedrock-sage** | WordPress Bedrock + Sage — **paused**, kept for later | — |
 

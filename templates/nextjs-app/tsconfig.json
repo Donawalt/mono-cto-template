@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "noImplicitThis": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noEmit": true,
+    "moduleResolution": "bundler",
+    "module": "ESNext",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "preserve",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "forceConsistentCasingInFileNames": true,
+    "verbatimModuleSyntax": true,
+    "incremental": true,
+    "types": ["node"],
+    "plugins": [{ "name": "next" }],
+    "baseUrl": ".",
+    "paths": {
+      "@myapp/db": ["./vendor/db/src/index.ts", "./vendor/db/src", "../../packages/db/src/index.ts", "../../packages/db/src"],
+      "@myapp/db/*": ["./vendor/db/src/*", "../../packages/db/src/*"],
+      "@myapp/server-utils": ["./vendor/server-utils/src/index.ts", "./vendor/server-utils/src", "../../packages/server-utils/src/index.ts", "../../packages/server-utils/src"],
+      "@myapp/server-utils/*": ["./vendor/server-utils/src/*", "../../packages/server-utils/src/*"],
+      "@myapp/types": ["./vendor/types/src/index.ts", "./vendor/types/src", "../../packages/types/src/index.ts", "../../packages/types/src"],
+      "@myapp/types/*": ["./vendor/types/src/*", "../../packages/types/src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "src/**/*", "tests/**/*", "*.config.ts", "*.config.mjs", ".next/types/**/*.ts"],
+  "exclude": ["node_modules", "dist", ".next"]
+}

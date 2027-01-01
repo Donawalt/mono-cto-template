@@ -7,9 +7,11 @@ One supported flow: scaffold standalone with `pnpm create-from-template`, or sca
 ### 1. Initialize
 
 ```bash
-cp -r templates/vite-react my-app
-cd my-app
+pnpm create-from-template vite-react ../my-app   # from the monorepo root
+cd ../my-app
 ```
+
+The scaffolder vendors `@myapp/*` workspace deps into `vendor/` automatically — no manual cleanup needed.
 
 ### 2. Install Dependencies
 
@@ -17,21 +19,7 @@ cd my-app
 pnpm install
 ```
 
-### 3. Remove Monorepo References
-
-Edit `package.json` to remove workspace dependencies:
-
-```json
-{
-  "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
-    // Remove any @myapp/* dependencies
-  }
-}
-```
-
-### 4. Configure Environment
+### 3. Configure Environment
 
 Create `.env` file:
 
@@ -41,7 +29,7 @@ cp .env.example .env
 
 Update environment variables as needed.
 
-### 5. Start Development
+### 4. Start Development
 
 ```bash
 pnpm dev
@@ -51,23 +39,16 @@ pnpm dev
 
 ## Option B: Monorepo Integration
 
-### 1. Copy to Packages
+### 1. Scaffold into apps/
 
 ```bash
-cp -r templates/vite-react packages/my-app
+pnpm app:new vite-react my-app   # -> apps/my-app, already a workspace member (apps/* is in pnpm-workspace.yaml)
+pnpm install
 ```
 
-### 2. Update Root pnpm-workspace.yaml
+No manual pnpm-workspace.yaml edit needed — `apps/*` is already a workspace glob. `workspace:*` deps resolve against `packages/` with no vendoring.
 
-Add the new package:
-
-```yaml
-packages:
-  - 'packages/*'
-  - 'packages/my-app'  # Add this line
-```
-
-### 3. Update package.json
+### 2. Update package.json
 
 The template includes workspace dependencies by default. No changes needed:
 
@@ -81,7 +62,7 @@ The template includes workspace dependencies by default. No changes needed:
 }
 ```
 
-### 4. Install and Build
+### 3. Install and Build
 
 ```bash
 # From root
@@ -90,7 +71,7 @@ pnpm install
 pnpm build
 ```
 
-### 5. Start Development
+### 4. Start Development
 
 ```bash
 # From root

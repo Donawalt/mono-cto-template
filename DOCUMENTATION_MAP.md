@@ -48,6 +48,10 @@ The single index for every document in this repo — for humans and AI agents.
 | vite-react | [README](./templates/vite-react/README.md) | active — React 18 SPA |
 | astro | [README](./templates/astro/README.md) | active — Astro 7 static site |
 | sanity-cms | [README](./templates/sanity-cms/README.md) | active — Sanity Studio v4 |
+| nextjs-app | [README](./templates/nextjs-app/README.md) | active — Next.js 14 fullstack app |
+| expo-app | [README](./templates/expo-app/README.md) | active — Expo SDK 52 mobile app |
+| cli | [README](./templates/cli/README.md) | active — Node.js CLI tool |
+| extension | [README](./templates/extension/README.md) | active — MV3 browser extension |
 | library | [README](./templates/library/README.md) | active — tsup package |
 | bedrock-sage | [README](./templates/bedrock-sage/README.md) | **paused** |
 

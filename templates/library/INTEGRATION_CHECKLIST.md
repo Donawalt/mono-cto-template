@@ -7,8 +7,8 @@ One supported flow: scaffold standalone with `pnpm create-from-template library 
 ### 1. Initialize
 
 ```bash
-cp -r templates/library my-lib
-cd my-lib
+pnpm create-from-template library ../my-lib   # from the monorepo root
+cd ../my-lib
 ```
 
 ### 2. Install Dependencies
@@ -17,7 +17,7 @@ cd my-lib
 pnpm install
 ```
 
-### 3. Configure Package
+### 2. Configure Package
 
 Edit `package.json`:
 
@@ -40,17 +40,16 @@ pnpm publish
 
 ## Option B: Monorepo Integration
 
-### 1. Copy to Packages
+### 1. Scaffold into apps/
 
 ```bash
-cp -r templates/library packages/my-lib
+pnpm app:new library my-lib   # -> apps/my-lib, already a workspace member (apps/* is in pnpm-workspace.yaml)
+pnpm install
 ```
 
-### 2. Update pnpm-workspace.yaml
+No manual pnpm-workspace.yaml edit needed — `apps/*` is already a workspace glob. `workspace:*` deps resolve against `packages/` with no vendoring.
 
-Add the new package to workspaces.
-
-### 3. Configure package.json
+### 2. Configure package.json
 
 ```json
 {
@@ -70,7 +69,7 @@ Add the new package to workspaces.
 }
 ```
 
-### 4. Build and Use
+### 3. Build and Use
 
 ```bash
 pnpm install

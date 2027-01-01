@@ -2,17 +2,15 @@
   "name": "myapp-monorepo",
   "version": "1.0.0",
   "private": true,
-  "description": "Production-ready monorepo with automatic type generation, comprehensive tooling, and 6 ready-to-use templates",
+  "description": "Production-ready monorepo with automatic type generation, comprehensive tooling, and 9 ready-to-use templates",
   "engines": {
     "node": ">=18.0.0",
     "pnpm": ">=9.0.0"
   },
   "packageManager": "pnpm@9.15.9",
   "scripts": {
-    "dev": "pnpm types:generate && pnpm sanity:generate && turbo run dev --parallel --filter=web --filter=api",
-    "dev:web": "turbo run dev --filter=web",
+    "dev": "pnpm types:generate && pnpm sanity:generate && turbo run dev --parallel",
     "build": "pnpm types:generate && pnpm sanity:generate && turbo run build --filter=!sanity-cms",
-    "build:web": "turbo run build --filter=web",
     "type-check": "turbo run type-check",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",

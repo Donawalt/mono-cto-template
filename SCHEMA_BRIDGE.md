@@ -117,11 +117,10 @@ packages/
 ├── schema/src/
 │   ├── ...                # existing DSL → API contracts
 │   └── codegen/sanity.ts  # NEW: zod → defineType/defineField emitters (shared domain types)
-apps/
-├── sanity/                # NEW: the Studio (scaffolded from templates/sanity-cms)
-│   ├── schemaTypes/      # generated (shared types) + hand-written (editorial) + custom inputs
-│   └── components/        # custom input components calling api read-only endpoints
-└── api / site / web       # adapters + application services
+apps/                      # ships empty (README only); working apps are scaffolded via pnpm app:new
+└── sanity/                # e.g. `pnpm app:new sanity-cms sanity` — the Studio
+    ├── schemaTypes/      # generated (shared types) + hand-written (editorial) + custom inputs
+    └── components/        # custom input components calling api read-only endpoints
 ```
 
 ## Codegen design
@@ -129,7 +128,8 @@ apps/
 Two new tasks in `packages/schema` (same CLI pattern as the existing generator):
 
 1. **`sanity:generate` (Zod → Sanity):** reads Zod schemas tagged as "content" in
-   `packages/types/src/sanity/content.ts`, emits `apps/sanity/schemaTypes/generated/*.ts`
+   `packages/types/src/sanity/content.ts`, emits `templates/sanity-cms/schemaTypes/generated/*.ts`
+   (default; override with `--output` — e.g. into a scaffolded studio app in `apps/`)
    with `defineField` + mapped `validation` rules (required/min/max/regex/email/url → Rule equivalents).
    Mapping table lives in one file; unsupported Zod features fail loudly at codegen time (no silent
    drops — craftsmanship rule).
@@ -154,10 +154,11 @@ Generated files stay gitignored/regenerated (existing ownership rule #5).
 
 ## Migration of existing code
 
-1. Move `templates/sanity-cms` → `apps/sanity` via `pnpm app:new sanity-cms sanity` (once the apps/
-   convention lands, PR #12).
-2. Split `packages/types/src/sanity/*.ts` into hand-written helpers vs generated; re-point
-   `apps/site/src/lib/sanity.ts` at the generated schemas.
+1. Scaffold the studio with `pnpm app:new sanity-cms sanity` → `apps/sanity` (apps/ ships empty;
+   working apps are always scaffolded from templates).
+2. Split `packages/types/src/sanity/*.ts` into hand-written helpers vs generated; run
+   `pnpm sanity:generate -- --output apps/sanity/schemaTypes/generated` to re-point a scaffolded
+   studio at the generated schemas (the template default targets `templates/sanity-cms`).
 3. Classify each existing type (post/author/category/settings) as editorial (Sanity-first) — no
    shared types exist yet, so nothing moves to Zod-first initially.
 

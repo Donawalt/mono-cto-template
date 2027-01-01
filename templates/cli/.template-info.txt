@@ -1,0 +1,22 @@
+cli
+================================================================================
+Type:        Tooling Template
+Framework:   Node.js + commander
+Purpose:     Command-line tool / internal CLI
+Setup Time:  ~2 minutes
+
+Features:
+- commander program with subcommands and --version
+- Shebang bin entry via tsup dual ESM/CJS build
+- Pure core logic (src/core.ts) separated from the CLI entry, unit-tested
+- Vitest + TypeScript strict
+
+Usage:
+  pnpm create-from-template cli ../my-cli
+  cd ../my-cli && pnpm install && pnpm dev
+
+For full documentation, see:
+  - QUICK_START.md
+  - README.md
+  - INTEGRATION_CHECKLIST.md
+  - SECURITY.md

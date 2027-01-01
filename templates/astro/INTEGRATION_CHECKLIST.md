@@ -7,9 +7,11 @@ One supported flow: scaffold standalone with `pnpm create-from-template`, or sca
 ### 1. Initialize
 
 ```bash
-cp -r templates/astro my-site
-cd my-site
+pnpm create-from-template astro ../my-site   # from the monorepo root
+cd ../my-site
 ```
+
+The scaffolder vendors `@myapp/*` workspace deps into `vendor/` automatically — no manual cleanup needed.
 
 ### 2. Install Dependencies
 
@@ -17,15 +19,11 @@ cd my-site
 pnpm install
 ```
 
-### 3. Remove Monorepo References
-
-Edit `package.json` to remove workspace dependencies.
-
-### 4. Configure Environment
+### 2. Configure Environment
 
 Create `.env` file and configure API URLs.
 
-### 5. Start Development
+### 4. Start Development
 
 ```bash
 pnpm dev
@@ -35,17 +33,16 @@ pnpm dev
 
 ## Option B: Monorepo Integration
 
-### 1. Copy to Packages
+### 1. Scaffold into apps/
 
 ```bash
-cp -r templates/astro packages/my-site
+pnpm app:new astro my-site   # -> apps/my-site, already a workspace member (apps/* is in pnpm-workspace.yaml)
+pnpm install
 ```
 
-### 2. Update pnpm-workspace.yaml
+No manual pnpm-workspace.yaml edit needed — `apps/*` is already a workspace glob. `workspace:*` deps resolve against `packages/` with no vendoring.
 
-Add the new package to workspaces.
-
-### 3. Update package.json
+### 2. Update package.json
 
 The template includes workspace dependencies. No changes needed:
 
@@ -57,7 +54,7 @@ The template includes workspace dependencies. No changes needed:
 }
 ```
 
-### 4. Install and Build
+### 3. Install and Build
 
 ```bash
 pnpm install

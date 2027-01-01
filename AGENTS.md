@@ -29,7 +29,7 @@ Docs index: [DOCUMENTATION_MAP.md](./DOCUMENTATION_MAP.md).
 
 ```bash
 pnpm install            # after any package.json change (updates pnpm-lock.yaml)
-pnpm dev                # types:generate + dev servers (apps/web + apps/api)
+pnpm dev                # types:generate + watch builds (packages; apps/ is empty until you scaffold with pnpm app:new)
 pnpm test               # vitest, all workspace projects
 pnpm lint               # ESLint 9 flat config, all packages
 pnpm type-check         # tsc --noEmit across packages + templates
@@ -41,7 +41,8 @@ pnpm deps:update        # apply minor/patch only; majors are manual
 pnpm deps:audit         # vulnerabilities (CI fails on high/critical)
 pnpm knip               # unused deps/exports
 pnpm create-from-template <name> <destination>   # standalone project
-pnpm app:new <template> [name]                    # working app in apps/
+pnpm app:new <template> [name]                    # working app in apps/ (auto-included in the
+                                                  # root pipeline; scope with pnpm turbo run <task> --filter=<name>)
 ```
 
 Dependency rule: bump shared versions once in the `catalogs` section of `pnpm-workspace.yaml`.
