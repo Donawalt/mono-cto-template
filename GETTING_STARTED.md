@@ -9,6 +9,7 @@ This guide will help you set up the MyApp monorepo and start developing.
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
 - [Development](#development)
+- [Your First App (from a template)](#your-first-app-from-a-template)
 - [Creating Components](#creating-components)
 - [Defining Database Schemas](#defining-database-schemas)
 - [Type Generation](#type-generation)
@@ -52,14 +53,39 @@ pnpm dev
 ### Start Development Server
 
 ```bash
-# Start all packages in watch mode
+# Start all packages + any scaffolded apps in watch mode
 pnpm dev
 
-# Start only the web app
-pnpm dev:web
+# Scope to one scaffolded app (apps/ ships empty; create one with pnpm app:new)
+pnpm turbo run dev --filter=my-app
 ```
 
-The web application will be available at `http://localhost:3000`.
+With no apps scaffolded yet, `pnpm dev` runs the package watch builds. Scaffold an app
+(`pnpm app:new vite-react web`) and it joins the pipeline automatically — see
+[apps/README.md](./apps/README.md#commands-pipeline).
+
+## Your First App (from a template)
+
+`templates/` holds 9 runnable project templates (websites, SPAs, a fullstack Next.js app,
+mobile, API, CMS, CLI, browser extension, library). `apps/` ships empty — you scaffold the
+apps you need:
+
+```bash
+# Pick a template (see the "What You Can Build" table in README.md)
+# In this monorepo — becomes a workspace member, auto-included in pnpm dev/build/test/lint:
+pnpm app:new api-server my-api      # -> apps/my-api
+pnpm app:new vite-react shop         # -> apps/shop
+pnpm install
+pnpm turbo run dev --parallel --filter=my-api --filter=shop
+
+# Standalone, outside the monorepo — fully independent project:
+pnpm create-from-template nextjs-app ../my-app
+cd ../my-app && pnpm install && pnpm dev
+```
+
+Scope any command to one app with `pnpm turbo run <task> --filter=<app-name>`.
+Full reference: [apps/README.md](./apps/README.md) and each template's
+`QUICK_START.md` / `INTEGRATION_CHECKLIST.md`.
 
 ## Creating Components
 
@@ -222,25 +248,27 @@ export namespace API {
 ### 3. Use Generated Types
 
 **Client:**
+
 ```typescript
 import { API } from '@myapp/types/api';
 
 async function createProduct(data: API.Requests.CreateProduct) {
   // Validate on client
   const validated = API.Validators.CreateProductSchema.parse(data);
-  
+
   const response = await fetch(API.Endpoints.PRODUCTS, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(validated),
   });
-  
+
   const result: API.Responses.ProductResponse = await response.json();
   return result;
 }
 ```
 
 **Server:**
+
 ```typescript
 import { validateRequestBody } from '@myapp/server-utils/validation';
 import { API } from '@myapp/types/api';
@@ -248,10 +276,10 @@ import { API } from '@myapp/types/api';
 async function handleCreateProduct(req: Request) {
   // Validate on server
   const data = validateRequestBody(API.Validators.CreateProductSchema, req.body);
-  
+
   // Create product in database
   const product = await db.insert(products).values(data).returning();
-  
+
   return {
     success: true,
     data: product,
@@ -270,21 +298,24 @@ async function handleCreateProduct(req: Request) {
 app.post(API.Endpoints.USERS, async (req, res) => {
   try {
     const data = validateRequestBody(API.Validators.CreateUserSchema, req.body);
-    
+
     const { hash, salt } = await hashPassword(data.password);
-    
-    const user = await db.insert(users).values({
-      email: data.email,
-      name: data.name,
-      passwordHash: hash,
-      passwordSalt: salt,
-    }).returning();
-    
+
+    const user = await db
+      .insert(users)
+      .values({
+        email: data.email,
+        name: data.name,
+        passwordHash: hash,
+        passwordSalt: salt,
+      })
+      .returning();
+
     const response: API.Responses.UserResponse = {
       success: true,
       data: user[0],
     };
-    
+
     res.json(response);
   } catch (error) {
     res.status(500).json(errorFormatter(error));
@@ -303,9 +334,9 @@ async function createUser(formData: API.Requests.CreateUser) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(formData),
   });
-  
+
   const result: API.Responses.UserResponse = await response.json();
-  
+
   if (result.success) {
     console.log('User created:', result.data);
   } else {
@@ -341,7 +372,7 @@ describe('formatCurrency', () => {
   it('formats USD correctly', () => {
     expect(formatCurrency(1000, 'USD')).toBe('$1,000.00');
   });
-  
+
   it('formats EUR correctly', () => {
     expect(formatCurrency(1000, 'EUR')).toBe('€1,000.00');
   });
@@ -365,6 +396,7 @@ pnpm turbo run build --filter=<app-name>
 ### Deploy Web App
 
 The built web app is in `templates/vite-react/dist` and can be deployed to:
+
 - [Vercel](./DEPLOYMENT.md#vercel)
 - [Netlify](./DEPLOYMENT.md#netlify)
 - [AWS S3 + CloudFront](./DEPLOYMENT.md#aws)
@@ -456,6 +488,7 @@ pnpm build
 - **[DEPLOYMENT.md](./DEPLOYMENT.md)** - Production deployment strategies
 
 ### Package READMEs
+
 - [@myapp/types](./packages/types/README.md) - Type definitions
 - [@myapp/db](./packages/db/README.md) - Database utilities
 - [@myapp/schema](./packages/schema/README.md) - Schema builder
@@ -465,6 +498,7 @@ pnpm build
 - [@myapp/utils](./packages/utils/README.md) - Client utilities
 
 ### Template READMEs
+
 - [vite-react](./templates/vite-react/README.md) - React app template
 - [astro](./templates/astro/README.md) - Static site template
 - [api-server](./templates/api-server/README.md) - API server template

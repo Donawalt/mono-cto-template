@@ -56,18 +56,18 @@ Scope a command to one app with `pnpm turbo run <task> --filter=<app-name>`
 
 ## 🎯 What You Can Build
 
-| Project type | Start from | Compose with |
-|---|---|---|
-| Fullstack product / SaaS / e-commerce app | `nextjs-app` (App Router, server actions, Drizzle) | `@myapp/db`, `@myapp/server-utils`, `@myapp/types` |
-| SPA frontend | `vite-react` + `api-server` | `@myapp/ui`, `@myapp/hooks`, `@myapp/tokens` |
-| E-commerce / marketplace | `api-server` (catalog/cart/Stripe checkout/orders) + `vite-react` or `nextjs-app` storefront | `@myapp/db`, `@myapp/types` API contracts |
-| CMS-driven site / blog | `astro` + `sanity-cms` | `@myapp/types/sanity` (shared studio↔site schemas) |
-| Mobile app (iOS/Android/web) | `expo-app` + `api-server` | `@myapp/types` API contracts |
-| API product / backend-only | `api-server` standalone | `@myapp/server-utils`, `@myapp/db` — host anywhere Hono runs |
-| CLI tool / internal software | `cli` | tsup + commander |
-| Browser extension | `extension` (MV3) | Vite + React popup/options/background/content |
-| NPM library / SDK | `library` | tsup + attw/publint + changesets |
-| WordPress | `bedrock-sage` (**paused**) | — |
+| Project type                              | Start from                                                                                   | Compose with                                                 |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Fullstack product / SaaS / e-commerce app | `nextjs-app` (App Router, server actions, Drizzle)                                           | `@myapp/db`, `@myapp/server-utils`, `@myapp/types`           |
+| SPA frontend                              | `vite-react` + `api-server`                                                                  | `@myapp/ui`, `@myapp/hooks`, `@myapp/tokens`                 |
+| E-commerce / marketplace                  | `api-server` (catalog/cart/Stripe checkout/orders) + `vite-react` or `nextjs-app` storefront | `@myapp/db`, `@myapp/types` API contracts                    |
+| CMS-driven site / blog                    | `astro` + `sanity-cms`                                                                       | `@myapp/types/sanity` (shared studio↔site schemas)           |
+| Mobile app (iOS/Android/web)              | `expo-app` + `api-server`                                                                    | `@myapp/types` API contracts                                 |
+| API product / backend-only                | `api-server` standalone                                                                      | `@myapp/server-utils`, `@myapp/db` — host anywhere Hono runs |
+| CLI tool / internal software              | `cli`                                                                                        | tsup + commander                                             |
+| Browser extension                         | `extension` (MV3)                                                                            | Vite + React popup/options/background/content                |
+| NPM library / SDK                         | `library`                                                                                    | tsup + attw/publint + changesets                             |
+| WordPress                                 | `bedrock-sage` (**paused**)                                                                  | —                                                            |
 
 ## 📦 Packages
 
@@ -90,18 +90,18 @@ package and template imports from it. Server auth/crypto/errors live only in `@m
 
 ## 🎨 Templates
 
-| Template | What it is | Run it |
-|---|---|---|
-| **api-server** | Hono REST + OpenAPI (spec generated from `@myapp/types` zod schemas), Swagger UI at `/docs`, jose+scrypt auth, rate limiting, Dockerfile, tests. Server-agnostic: Node/Bun/Deno/Cloudflare Workers/Vercel/Netlify/AWS Lambda | `pnpm create-from-template api-server ../my-api` |
-| **vite-react** | React 18 + Vite + TanStack Router/Query + Tailwind + Lenis, progressive-enhancement friendly, tests | `pnpm create-from-template vite-react ../my-app` |
-| **astro** | Astro 7 static site, content layer, `astro:env`, Sanity content demo | `pnpm create-from-template astro ../my-site` |
-| **sanity-cms** | Sanity Studio v4 with blog/portfolio/settings schemas, typed client (`useCdn: false`, `perspective: 'published'`) | `pnpm create-from-template sanity-cms ../my-studio` |
-| **nextjs-app** | Next.js 14 App Router fullstack: server actions, jose session cookies, Drizzle via `@myapp/db`, `/api/health` | `pnpm create-from-template nextjs-app ../my-app` |
-| **expo-app** | Expo SDK 52 + expo-router mobile app (iOS/Android/web), typed API client to `api-server` | `pnpm create-from-template expo-app ../my-mobile` |
-| **cli** | Node.js CLI: commander program, tsup dual ESM/CJS shebang bin, vitest | `pnpm create-from-template cli ../my-cli` |
-| **extension** | Chrome/Edge MV3 extension: Vite + React popup/options, background worker, content script, zod messages | `pnpm create-from-template extension ../my-extension` |
-| **library** | Publishable TS package: tsup dual ESM/CJS, attw/publint checks, changesets | `pnpm create-from-template library ../my-lib` |
-| **bedrock-sage** | WordPress Bedrock + Sage — **paused**, kept for later | — |
+| Template         | What it is                                                                                                                                                                                                                   | Run it                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| **api-server**   | Hono REST + OpenAPI (spec generated from `@myapp/types` zod schemas), Swagger UI at `/docs`, jose+scrypt auth, rate limiting, Dockerfile, tests. Server-agnostic: Node/Bun/Deno/Cloudflare Workers/Vercel/Netlify/AWS Lambda | `pnpm create-from-template api-server ../my-api`      |
+| **vite-react**   | React 18 + Vite + TanStack Router/Query + Tailwind + Lenis, progressive-enhancement friendly, tests                                                                                                                          | `pnpm create-from-template vite-react ../my-app`      |
+| **astro**        | Astro 7 static site, content layer, `astro:env`, Sanity content demo                                                                                                                                                         | `pnpm create-from-template astro ../my-site`          |
+| **sanity-cms**   | Sanity Studio v4 with blog/portfolio/settings schemas, typed client (`useCdn: false`, `perspective: 'published'`)                                                                                                            | `pnpm create-from-template sanity-cms ../my-studio`   |
+| **nextjs-app**   | Next.js 14 App Router fullstack: server actions, jose session cookies, Drizzle via `@myapp/db`, `/api/health`                                                                                                                | `pnpm create-from-template nextjs-app ../my-app`      |
+| **expo-app**     | Expo SDK 52 + expo-router mobile app (iOS/Android/web), typed API client to `api-server`                                                                                                                                     | `pnpm create-from-template expo-app ../my-mobile`     |
+| **cli**          | Node.js CLI: commander program, tsup dual ESM/CJS shebang bin, vitest                                                                                                                                                        | `pnpm create-from-template cli ../my-cli`             |
+| **extension**    | Chrome/Edge MV3 extension: Vite + React popup/options, background worker, content script, zod messages                                                                                                                       | `pnpm create-from-template extension ../my-extension` |
+| **library**      | Publishable TS package: tsup dual ESM/CJS, attw/publint checks, changesets                                                                                                                                                   | `pnpm create-from-template library ../my-lib`         |
+| **bedrock-sage** | WordPress Bedrock + Sage — **paused**, kept for later                                                                                                                                                                        | —                                                     |
 
 Every non-paused template is verified in CI: scaffold → install → test → build → boot smoke.
 Each ships `README.md`, `QUICK_START.md`, `INTEGRATION_CHECKLIST.md`, `SECURITY.md`.
@@ -109,15 +109,17 @@ Each ships `README.md`, `QUICK_START.md`, `INTEGRATION_CHECKLIST.md`, `SECURITY.
 ## 🔧 Commands Reference
 
 ### Development
+
 ```bash
-pnpm dev              # types:generate + turbo dev (all packages)
-pnpm dev:web          # only the vite-react template app
+pnpm dev              # types:generate + sanity:generate + turbo dev (packages + apps/*)
 pnpm dev:watch        # types:watch + turbo dev
 pnpm types:generate   # schema -> types/src/generated
 pnpm types:watch      # watch schemas, auto-regenerate
+pnpm turbo run <task> --filter=<app-name>   # scope any task to one app in apps/
 ```
 
 ### Quality gates (run before every PR)
+
 ```bash
 pnpm test             # vitest, all workspace projects
 pnpm lint             # ESLint 9 flat config, all packages
@@ -128,13 +130,16 @@ pnpm knip             # unused deps/exports detection
 ```
 
 ### Database / schema
+
 ```bash
-pnpm schema:generate  # regenerate from schemas
+pnpm schema:generate  # regenerate API contracts from schemas
+pnpm sanity:generate  # regenerate Sanity schemaTypes (default: templates/sanity-cms/schemaTypes/generated; --output to target a scaffolded studio)
 pnpm migrate:create   # new SQL migration file
 pnpm migrate:run      # apply migrations
 ```
 
 ### Templates
+
 ```bash
 pnpm create-from-template <name> <destination>
 ```
@@ -154,16 +159,16 @@ Dependabot opens weekly grouped minor/patch PRs; major upgrades are manual and c
 
 ## 📖 Documentation
 
-| Document | Audience | Read when |
-|---|---|---|
-| [GETTING_STARTED.md](./GETTING_STARTED.md) | New developers | First 30 minutes |
-| [ARCHITECTURE.md](./ARCHITECTURE.md) | Developers, agents | Understanding package boundaries & build pipeline |
-| [COMMUNICATION.md](./COMMUNICATION.md) | Full-stack devs | Designing client↔server contracts |
-| [DEPLOYMENT.md](./DEPLOYMENT.md) | DevOps, developers | Shipping to Vercel/Netlify/Cloudflare/Railway/Render/AWS/Infomaniak/Scaleway |
-| [SECURITY.md](./SECURITY.md) | Everyone | Before writing auth, handling user data, or deploying |
-| [TRANSPARENCY.md](./TRANSPARENCY.md) | Everyone | Compliance / data-handling questions |
-| [IDE_SETUP.md](./IDE_SETUP.md) | New developers | Configuring VS Code |
-| [DOCUMENTATION_MAP.md](./DOCUMENTATION_MAP.md) | Everyone, agents | Navigating all docs + doc conventions |
+| Document                                       | Audience           | Read when                                                                    |
+| ---------------------------------------------- | ------------------ | ---------------------------------------------------------------------------- |
+| [GETTING_STARTED.md](./GETTING_STARTED.md)     | New developers     | First 30 minutes                                                             |
+| [ARCHITECTURE.md](./ARCHITECTURE.md)           | Developers, agents | Understanding package boundaries & build pipeline                            |
+| [COMMUNICATION.md](./COMMUNICATION.md)         | Full-stack devs    | Designing client↔server contracts                                            |
+| [DEPLOYMENT.md](./DEPLOYMENT.md)               | DevOps, developers | Shipping to Vercel/Netlify/Cloudflare/Railway/Render/AWS/Infomaniak/Scaleway |
+| [SECURITY.md](./SECURITY.md)                   | Everyone           | Before writing auth, handling user data, or deploying                        |
+| [TRANSPARENCY.md](./TRANSPARENCY.md)           | Everyone           | Compliance / data-handling questions                                         |
+| [IDE_SETUP.md](./IDE_SETUP.md)                 | New developers     | Configuring VS Code                                                          |
+| [DOCUMENTATION_MAP.md](./DOCUMENTATION_MAP.md) | Everyone, agents   | Navigating all docs + doc conventions                                        |
 
 Full index with journeys and conventions: [DOCUMENTATION_MAP.md](./DOCUMENTATION_MAP.md).
 Package and template READMEs live next to the code (`packages/*/README.md`, `templates/*/README.md`).

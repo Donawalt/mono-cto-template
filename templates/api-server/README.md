@@ -58,16 +58,18 @@ inject a shared store — `rateLimit({ store: myKvStore })` where the store impl
 
 ## Hosting matrix
 
-| Platform | Adapter |
-| --- | --- |
-| Node.js | `@hono/node-server` (used by `src/index.ts`) |
-| Bun | `Bun.serve({ fetch: app.fetch })` |
-| Deno | `Deno.serve(app.fetch)` |
-| Cloudflare Workers | `export default app` |
-| Vercel / Netlify | `handle(app)` from `@hono/vercel` / `@hono/netlify` |
-| AWS Lambda | `handle(app)` from `@hono/aws-lambda` |
+| Platform           | Adapter                                             |
+| ------------------ | --------------------------------------------------- |
+| Node.js            | `@hono/node-server` (used by `src/index.ts`)        |
+| Bun                | `Bun.serve({ fetch: app.fetch })`                   |
+| Deno               | `Deno.serve(app.fetch)`                             |
+| Cloudflare Workers | `export default app`                                |
+| Vercel / Netlify   | `handle(app)` from `@hono/vercel` / `@hono/netlify` |
+| AWS Lambda         | `handle(app)` from `@hono/aws-lambda`               |
 
 ## Monorepo usage
 
-Scaffold it into `apps/` with `pnpm app:new api-server [name]` — workspace deps resolve via
-`workspace:*` and the root tsconfig paths.
+Scaffold it into `apps/` with `pnpm app:new api-server [name]` — `@myapp/*` deps resolve via
+`workspace:*` through `node_modules` → package `exports` (`import` → `dist/*.mjs`; the
+scaffolder strips the vendor tsconfig `paths` so resolution doesn't escape the app dir).
+Run `pnpm build` once (or `pnpm dev`, which builds packages first via `^build`).

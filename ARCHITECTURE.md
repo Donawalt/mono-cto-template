@@ -36,10 +36,12 @@ Do not duplicate a contract in both places; pick per layer.
 
 ### Client-Side Packages
 
-#### apps/* (scaffolded from templates/ via `pnpm app:new`)
+#### apps/\* (scaffolded from templates/ via `pnpm app:new`)
+
 Working applications — the entry points for end users. `apps/` ships empty (README only); scaffold the apps you need from `templates/`, which stays pristine.
 
 **Responsibilities:**
+
 - Route definitions and page components
 - Application-level state management
 - Lenis initialization and configuration
@@ -51,9 +53,11 @@ Working applications — the entry points for end users. `apps/` ships empty (RE
 **Documentation:** [apps/ README](./apps/README.md), [vite-react template README](./templates/vite-react/README.md)
 
 #### @myapp/ui
+
 A component library with Tailwind styling and Lenis-aware patterns.
 
 **Responsibilities:**
+
 - Reusable UI components (Button, Card, Input, etc)
 - Layout components with Lenis integration
 - Scroll-trigger components using IntersectionObserver
@@ -64,9 +68,11 @@ A component library with Tailwind styling and Lenis-aware patterns.
 **Documentation:** [@myapp/ui README](./packages/ui/README.md)
 
 #### @myapp/hooks
+
 Custom React hooks for common patterns and functionality.
 
 **Responsibilities:**
+
 - Lenis integration hooks (useLenis, useScrollTo, etc)
 - State management hooks (useLocalStorage, useDebounce, etc)
 - DOM hooks (useIntersectionObserver, useWindowSize, etc)
@@ -77,9 +83,11 @@ Custom React hooks for common patterns and functionality.
 **Documentation:** [@myapp/hooks README](./packages/hooks/README.md)
 
 #### @myapp/lib
+
 Universal utilities that work in both browser and Node.js environments.
 
 **Responsibilities:**
+
 - Array utilities (chunk, unique, groupBy)
 - Object utilities (pick, omit)
 - Type utilities (isEmpty, isPromise)
@@ -90,9 +98,11 @@ Universal utilities that work in both browser and Node.js environments.
 **Documentation:** [@myapp/lib README](./packages/lib/README.md)
 
 #### @myapp/utils
+
 Client-only utilities for browser-specific operations.
 
 **Responsibilities:**
+
 - DOM manipulation (querySelector, addClass, createElement)
 - String formatting (formatDate, formatCurrency, slugify)
 - Event handling (debounce, throttle, addEventListener)
@@ -106,9 +116,11 @@ Client-only utilities for browser-specific operations.
 ### Server-Side Packages
 
 #### @myapp/db
+
 Drizzle ORM integration with multi-database support.
 
 **Responsibilities:**
+
 - Database schema definitions
 - Database connection management
 - Query builders and helpers
@@ -119,9 +131,11 @@ Drizzle ORM integration with multi-database support.
 **Documentation:** [@myapp/db README](./packages/db/README.md)
 
 #### @myapp/schema
+
 JSON schema builder and code generation CLI tool.
 
 **Responsibilities:**
+
 - Schema definition API
 - TypeScript type generation
 - Zod schema generation
@@ -132,9 +146,11 @@ JSON schema builder and code generation CLI tool.
 **Documentation:** [@myapp/schema README](./packages/schema/README.md)
 
 #### @myapp/server-utils
+
 Server-only utilities for backend operations.
 
 **Responsibilities:**
+
 - Authentication (token creation, session management)
 - Cryptography (password hashing, encryption, decryption)
 - Error handling (custom errors, async handlers, formatters)
@@ -149,9 +165,11 @@ Server-only utilities for backend operations.
 ### Shared Packages
 
 #### @myapp/types
+
 Type definitions, API contracts, and Zod schemas shared between client and server.
 
 **Responsibilities:**
+
 - Database entity types
 - API request/response types
 - API endpoint constants
@@ -165,9 +183,11 @@ Type definitions, API contracts, and Zod schemas shared between client and serve
 **See Also:** [COMMUNICATION.md](./COMMUNICATION.md) for API contract patterns
 
 #### @myapp/tokens
+
 Design tokens and Tailwind configuration.
 
 **Responsibilities:**
+
 - Color palettes
 - Typography scales
 - Spacing values
@@ -223,9 +243,9 @@ import { createDatabase } from '@myapp/db';
 // 1. Define in @myapp/types
 export namespace API {
   export const Endpoints = {
-    USERS: '/api/users'
+    USERS: '/api/users',
   };
-  
+
   export namespace Validators {
     export const CreateUserSchema = z.object({
       email: z.string().email(),
@@ -233,11 +253,11 @@ export namespace API {
       password: z.string().min(8),
     });
   }
-  
+
   export namespace Requests {
     export type CreateUser = z.infer<typeof Validators.CreateUserSchema>;
   }
-  
+
   export namespace Responses {
     export type UserResponse = Result<User>;
   }
@@ -249,7 +269,7 @@ const result = API.Validators.CreateUserSchema.safeParse(formData);
 // 3. Send request
 const response = await fetch(API.Endpoints.USERS, {
   method: 'POST',
-  body: JSON.stringify(result.data)
+  body: JSON.stringify(result.data),
 });
 
 // 4. Validate on server
@@ -289,23 +309,19 @@ apps/<app> (scaffolded from a templates/ entry via `pnpm app:new`)
 
 ### Turborepo Pipeline
 
-```json
-{
-  "pipeline": {
-    "build": {
-      "dependsOn": ["^build"],
-      "outputs": ["dist/**"]
-    },
-    "dev": {
-      "cache": false,
-      "persistent": true
-    },
-    "type-check": {
-      "dependsOn": ["^build"]
-    }
-  }
-}
-```
+See [turbo.json](./turbo.json). Highlights: `build`/`test`/`type-check` depend on `^build`;
+`dev` also depends on `^build` (app dev servers consume built package `dist/`), is
+persistent, and uncached. `apps/*` are workspace members, so every root task automatically
+includes scaffolded apps — scope with `pnpm turbo run <task> --filter=<app-name>`
+(see [apps/README.md](./apps/README.md#commands-pipeline)).
+
+### How `@myapp/*` resolves (monorepo vs standalone)
+
+| Context                                  | Resolution                                                                                                                                        | Why                                                                                                                                                                                     |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/<app>` (monorepo, `pnpm app:new`)  | `node_modules` symlink → package `exports`: `types` → `src/*.ts`, `import` → `dist/*.mjs`, `require` → `dist/*.js`                                | `create-app.sh` strips the template's vendor `tsconfig paths` — paths that escape the app dir break tsx ESM resolution. Run `pnpm build` once first (turbo `dev` does it via `^build`). |
+| Standalone (`pnpm create-from-template`) | tsconfig `paths` → `vendor/<pkg>/src` (scaffolder copies package sources into `vendor/` and merges their runtime deps into `package.json`)        | No workspace — the vendored sources are the resolution target.                                                                                                                          |
+| Root `pnpm test`                         | vitest `projects: ['packages/*', 'apps/*/vitest.config.ts']`; each project's vitest config aliases `@myapp/*` to `vendor/` or `../packages/*/src` | Tests always run against sources, never `dist/`.                                                                                                                                        |
 
 ### Build Order
 
@@ -395,6 +411,7 @@ All tests run via Vitest with appropriate environments (jsdom for client, node f
 - **[DEPLOYMENT.md](./DEPLOYMENT.md)** - Production deployment strategies
 
 ### Package Documentation
+
 - [@myapp/types](./packages/types/README.md) - Type definitions and API contracts
 - [@myapp/db](./packages/db/README.md) - Database utilities and ORM
 - [@myapp/schema](./packages/schema/README.md) - Schema builder and code generation
@@ -406,6 +423,7 @@ All tests run via Vitest with appropriate environments (jsdom for client, node f
 - [@myapp/tokens](./packages/tokens/README.md) - Design tokens
 
 ### Template Documentation
+
 - [vite-react](./templates/vite-react/README.md) - React app template
 - [astro](./templates/astro/README.md) - Static site template
 - [api-server](./templates/api-server/README.md) - API server template
