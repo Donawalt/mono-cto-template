@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useIntersectionObserver } from '@myapp/hooks/dom';
 import type { LayoutProps, ScrollTriggerProps } from '@myapp/types';
 
@@ -24,11 +24,13 @@ export function ScrollTrigger({
     rootMargin,
   });
 
-  if (isIntersecting && onEnter) {
-    onEnter();
-  } else if (!isIntersecting && onLeave) {
-    onLeave();
-  }
+  useEffect(() => {
+    if (isIntersecting && onEnter) {
+      onEnter();
+    } else if (!isIntersecting && onLeave) {
+      onLeave();
+    }
+  }, [isIntersecting, onEnter, onLeave]);
 
   return (
     <div ref={ref} className={`transition-opacity duration-700 ${isIntersecting ? 'opacity-100' : 'opacity-0'} ${className}`}>

@@ -232,7 +232,7 @@ import type { ${typeImports} } from './types'
       const endpoint = `/${table.name}`;
 
       output += `export namespace ${interfaceName}API {\n`;
-      output += `  export const ENDPOINT = '${endpoint}'\n\n`;
+      output += `  export const ENDPOINT = ${JSON.stringify(endpoint)}\n\n`;
 
       // Create body
       const createColumns = Object.values(table.columns).filter(
@@ -279,7 +279,7 @@ import { pgTable, ${this.getDrizzleImports(tables)} } from 'drizzle-orm/pg-core'
 
     Object.values(tables).forEach((table) => {
       const tableVarName = this.toCamelCase(table.name) + 'Table';
-      output += `export const ${tableVarName} = pgTable('${table.name}', {\n`;
+      output += `export const ${tableVarName} = pgTable(${JSON.stringify(table.name)}, {\n`;
 
       Object.values(table.columns).forEach((column) => {
         const drizzleDef = this.mapColumnToDrizzle(column);
@@ -367,7 +367,7 @@ function __uuid__(): string {
         return 'Date';
       case 'enum':
         if (column.enumValues) {
-          return column.enumValues.map((v) => `'${v}'`).join(' | ');
+          return column.enumValues.map((v) => JSON.stringify(v)).join(' | ');
         }
         return 'string';
       case 'json':
@@ -398,7 +398,7 @@ function __uuid__(): string {
         return 'z.date()';
       case 'enum':
         if (column.enumValues) {
-          return `z.enum([${column.enumValues.map((v) => `'${v}'`).join(', ')}])`;
+          return `z.enum([${column.enumValues.map((v) => JSON.stringify(v)).join(', ')}])`;
         }
         return 'z.string()';
       case 'json':
@@ -411,43 +411,44 @@ function __uuid__(): string {
   }
 
   private mapColumnToDrizzle(column: ColumnDefinition): string {
+    const name = JSON.stringify(column.name);
     let base = '';
     switch (column.type) {
       case 'uuid':
-        base = `uuid('${column.name}')`;
+        base = `uuid(${name})`;
         break;
       case 'string':
-        base = `varchar('${column.name}', { length: ${column.length || 255} })`;
+        base = `varchar(${name}, { length: ${column.length || 255} })`;
         break;
       case 'text':
-        base = `text('${column.name}')`;
+        base = `text(${name})`;
         break;
       case 'integer':
-        base = `integer('${column.name}')`;
+        base = `integer(${name})`;
         break;
       case 'float':
-        base = `numeric('${column.name}')`;
+        base = `numeric(${name})`;
         break;
       case 'boolean':
-        base = `boolean('${column.name}')`;
+        base = `boolean(${name})`;
         break;
       case 'date':
-        base = `date('${column.name}')`;
+        base = `date(${name})`;
         break;
       case 'timestamp':
-        base = `timestamp('${column.name}')`;
+        base = `timestamp(${name})`;
         break;
       case 'enum':
-        base = `varchar('${column.name}', { length: ${column.length || 50} })`;
+        base = `varchar(${name}, { length: ${column.length || 50} })`;
         break;
       case 'json':
-        base = `jsonb('${column.name}')`;
+        base = `jsonb(${name})`;
         break;
       case 'array':
-        base = `jsonb('${column.name}')`;
+        base = `jsonb(${name})`;
         break;
       default:
-        base = `text('${column.name}')`;
+        base = `text(${name})`;
     }
 
     const chains: string[] = [];
@@ -466,7 +467,7 @@ function __uuid__(): string {
       ) {
         chains.push(`default(${column.default})`);
       } else if (typeof column.default === 'string') {
-        chains.push(`default('${column.default}')`);
+        chains.push(`default(${JSON.stringify(column.default)})`);
       }
     }
 
@@ -499,11 +500,11 @@ function __uuid__(): string {
         return '__uuid__()';
       case 'string':
         if (column.enumValues) {
-          return `'${column.enumValues[0] || 'default'}'`;
+          return JSON.stringify(column.enumValues[0] || 'default');
         }
-        return `'mock-${column.name}'`;
+        return JSON.stringify(`mock-${column.name}`);
       case 'text':
-        return `'Mock ${column.name} content'`;
+        return JSON.stringify(`Mock ${column.name} content`);
       case 'integer':
         return '42';
       case 'float':
@@ -515,9 +516,9 @@ function __uuid__(): string {
         return 'new Date()';
       case 'enum':
         if (column.enumValues) {
-          return `'${column.enumValues[0] || 'default'}'`;
+          return JSON.stringify(column.enumValues[0] || 'default');
         }
-        return `'default'`;
+        return JSON.stringify('default');
       case 'json':
         return '{}';
       case 'array':

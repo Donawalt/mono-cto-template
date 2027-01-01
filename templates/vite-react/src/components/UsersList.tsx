@@ -1,10 +1,10 @@
 import React from 'react'
-import type { Users } from '@myapp/types'
+import type { User } from '@myapp/types'
 import { UserCard } from './UserCard'
 
 interface UsersListProps {
-  users: Users[]
-  onUserClick?: (user: Users) => void
+  users: User[]
+  onUserClick?: (user: User) => void
   emptyMessage?: string
 }
 

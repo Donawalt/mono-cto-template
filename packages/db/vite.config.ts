@@ -10,10 +10,11 @@ export default defineConfig({
     rollupOptions: {
       external: [
         '@myapp/types',
-        'drizzle-orm',
+        /^drizzle-orm(\/.*)?$/,
         'better-sqlite3',
         'mysql2',
         'postgres',
+        /^node:.*$/,
       ],
     },
   },

@@ -1,4 +1,5 @@
-import { randomBytes } from 'crypto';
+import { createHash, randomBytes } from 'crypto';
+import { SignJWT, jwtVerify } from 'jose';
 
 export interface TokenPayload {
   userId: string;
@@ -15,45 +16,57 @@ export interface Session {
   createdAt: Date;
 }
 
-export function createAuthToken(
-  payload: Omit<TokenPayload, 'iat' | 'exp'>,
-  expiresInSeconds: number = 86400
-): string {
-  const now = Math.floor(Date.now() / 1000);
-  const fullPayload: TokenPayload = {
-    ...payload,
-    iat: now,
-    exp: now + expiresInSeconds,
-  };
+const JWT_ISSUER = 'myapp';
+const JWT_AUDIENCE = 'myapp';
+const MIN_SECRET_LENGTH = 32;
 
-  const encoded = Buffer.from(JSON.stringify(fullPayload)).toString('base64url');
-  const signature = randomBytes(32).toString('base64url');
-  
-  return `${encoded}.${signature}`;
+function getSecretKey(secret?: string): Uint8Array {
+  const resolved = secret ?? process.env.AUTH_SECRET;
+  if (!resolved || resolved.length < MIN_SECRET_LENGTH) {
+    throw new Error(`AUTH_SECRET must be set and at least ${MIN_SECRET_LENGTH} characters long`);
+  }
+  return new TextEncoder().encode(resolved);
 }
 
-export function verifyToken(token: string): TokenPayload | null {
+export async function createAuthToken(
+  payload: Omit<TokenPayload, 'iat' | 'exp'>,
+  expiresInSeconds: number = 86400,
+  secret?: string
+): Promise<string> {
+  const key = getSecretKey(secret);
+
+  return new SignJWT({ userId: payload.userId, email: payload.email })
+    .setProtectedHeader({ alg: 'HS256' })
+    .setIssuer(JWT_ISSUER)
+    .setAudience(JWT_AUDIENCE)
+    .setJti(randomBytes(16).toString('hex'))
+    .setIssuedAt()
+    .setExpirationTime(Math.floor(Date.now() / 1000) + expiresInSeconds)
+    .sign(key);
+}
+
+export async function verifyToken(token: string, secret?: string): Promise<TokenPayload | null> {
   try {
-    const [encodedPayload] = token.split('.');
-    if (!encodedPayload) return null;
+    const key = getSecretKey(secret);
+    const { payload } = await jwtVerify(token, key, {
+      algorithms: ['HS256'],
+      issuer: JWT_ISSUER,
+      audience: JWT_AUDIENCE,
+    });
 
-    const payload = JSON.parse(
-      Buffer.from(encodedPayload, 'base64url').toString('utf-8')
-    ) as TokenPayload;
-
-    const now = Math.floor(Date.now() / 1000);
-    if (payload.exp < now) {
-      return null;
-    }
-
-    return payload;
+    return {
+      userId: payload.userId as string,
+      email: payload.email as string,
+      iat: payload.iat ?? 0,
+      exp: payload.exp ?? 0,
+    };
   } catch {
     return null;
   }
 }
 
 export function createSession(userId: string, expiresInSeconds: number = 86400): Session {
-  const token = createAuthToken({ userId, email: '' }, expiresInSeconds);
+  const token = randomBytes(32).toString('hex');
   const now = new Date();
   const expiresAt = new Date(now.getTime() + expiresInSeconds * 1000);
 
@@ -64,6 +77,10 @@ export function createSession(userId: string, expiresInSeconds: number = 86400):
     expiresAt,
     createdAt: now,
   };
+}
+
+export function hashToken(token: string): string {
+  return createHash('sha256').update(token).digest('hex');
 }
 
 export function generateApiKey(): string {

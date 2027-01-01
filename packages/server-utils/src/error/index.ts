@@ -34,13 +34,8 @@ export function asyncHandler<T>(fn: AsyncFunction<T>) {
       if (isAppError(error)) {
         throw error;
       }
-      
-      throw createError(
-        'INTERNAL_ERROR',
-        error instanceof Error ? error.message : 'An unexpected error occurred',
-        500,
-        error
-      );
+
+      throw createError('INTERNAL_ERROR', 'An unexpected error occurred', 500, error);
     }
   };
 }
@@ -68,24 +63,12 @@ export function errorFormatter(error: unknown): ErrorResponse {
     };
   }
 
-  if (error instanceof Error) {
-    return {
-      success: false,
-      error: {
-        code: 'INTERNAL_ERROR',
-        message: error.message,
-        statusCode: 500,
-      },
-    };
-  }
-
   return {
     success: false,
     error: {
-      code: 'UNKNOWN_ERROR',
-      message: 'An unknown error occurred',
+      code: 'INTERNAL_ERROR',
+      message: 'An unexpected error occurred',
       statusCode: 500,
-      details: error,
     },
   };
 }

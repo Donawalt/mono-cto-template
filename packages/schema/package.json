@@ -28,11 +28,11 @@
   "dependencies": {
     "@myapp/types": "workspace:*",
     "chokidar": "^3.5.3",
-    "zod": "^3.22.4"
+    "zod": "catalog:"
   },
   "devDependencies": {
-    "@types/node": "^20.11.5",
-    "typescript": "^5.3.3",
-    "vite": "^5.0.11"
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
   }
 }
