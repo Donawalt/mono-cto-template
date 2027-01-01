@@ -35,7 +35,7 @@ The MyApp monorepo supports multiple deployment strategies across **9 production
 
 ### Template Compatibility Matrix
 
-| Platform | vite-react | astro | api-server | bedrock-sage | library |
+| Platform | vite-react | astro | api-server | bedrock-sage (paused) | library |
 |----------|-----------|-------|-----------|--------------|---------|
 | **Vercel** | ✅ | ✅ | - | - | - |
 | **Netlify** | ✅ | ✅ | - | - | - |
@@ -162,7 +162,7 @@ netlify deploy --prod --dir=dist
 
 ### Railway
 
-Best for: `api-server` template, `bedrock-sage` template
+Best for: `api-server` template
 
 **Setup:**
 
@@ -213,7 +213,7 @@ railway run pnpm migrate:run
 
 ### Render
 
-Best for: `api-server` template, `bedrock-sage` template
+Best for: `api-server` template
 
 **Setup:**
 
@@ -249,10 +249,8 @@ databases:
 
 **Health Checks:**
 ```javascript
-// Add to your Express server
-app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'ok' });
-});
+// Add to your Hono api-server template
+app.get('/api/health', (c) => c.json({ status: 'ok' }));
 ```
 
 **Database Backups:**
@@ -306,7 +304,7 @@ aws cloudfront create-distribution \
 
 #### ECS (Backend API)
 
-For `api-server` and `bedrock-sage` templates:
+For the `api-server` template:
 
 1. Create `Dockerfile`:
 ```dockerfile
@@ -687,7 +685,7 @@ const url = await env.ASSETS.createSignedUrl('private-file.jpg', 3600);
 
 ## Infomaniak
 
-Best for: `api-server` template, `bedrock-sage` template, privacy-focused projects
+Best for: `api-server` template, privacy-focused projects
 
 **Privacy & Compliance**: Swiss data residency, GDPR compliance, encrypted backups, no third-party data sharing
 
@@ -936,7 +934,7 @@ app.use((req, res, next) => {
 
 ## Scaleway
 
-Best for: `api-server` template, `bedrock-sage` template, production-scale deployments
+Best for: `api-server` template, production-scale deployments
 
 **Enterprise Features**: Docker/Kubernetes, VPC networking, security groups, managed databases, auto-scaling
 
@@ -1659,8 +1657,8 @@ jobs:
           name: Build
           command: pnpm build
       - run:
-          name: Deploy
-          command: pnpm deploy
+          name: Build
+          command: pnpm build
 
 workflows:
   test-and-deploy:
@@ -1680,8 +1678,7 @@ workflows:
 
 1. **Generate migration:**
 ```bash
-cd packages/db
-pnpm drizzle-kit generate:pg
+pnpm migrate:create   # from the repo root
 ```
 
 2. **Review migration file:**
@@ -1693,10 +1690,10 @@ cat drizzle/migrations/0001_*.sql
 3. **Run migration:**
 ```bash
 # Local
-pnpm drizzle-kit push:pg
+pnpm migrate:run
 
 # Production (Railway)
-railway run pnpm drizzle-kit push:pg
+railway run pnpm migrate:run
 
 # Production (Render) - via build command
 # Add to render.yaml:
@@ -2270,7 +2267,7 @@ export default function () {
 - [vite-react](./templates/vite-react/README.md) - React app deployment
 - [astro](./templates/astro/README.md) - Static site deployment
 - [api-server](./templates/api-server/README.md) - API server deployment
-- [bedrock-sage](./templates/bedrock-sage/README.md) - Full-stack deployment
+- [bedrock-sage](./templates/bedrock-sage/README.md) - Full-stack deployment (paused)
 - [library](./templates/library/README.md) - NPM package publishing
 
 ---

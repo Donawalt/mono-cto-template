@@ -161,14 +161,13 @@ export const products = pgTable('products', {
 ### 2. Generate Migration
 
 ```bash
-cd packages/db
-pnpm drizzle-kit generate:pg
+pnpm migrate:create   # from the repo root; writes a SQL file under packages/schema/migrations
 ```
 
 ### 3. Run Migration
 
 ```bash
-pnpm drizzle-kit push:pg
+pnpm migrate:run      # apply migrations
 ```
 
 ## Type Generation
@@ -469,5 +468,5 @@ pnpm build
 - [vite-react](./templates/vite-react/README.md) - React app template
 - [astro](./templates/astro/README.md) - Static site template
 - [api-server](./templates/api-server/README.md) - API server template
-- [bedrock-sage](./templates/bedrock-sage/README.md) - Full-stack template
+- [bedrock-sage](./templates/bedrock-sage/README.md) - Full-stack template (paused)
 - [library](./templates/library/README.md) - NPM package template

@@ -1,6 +1,6 @@
 # Integration Checklist - bedrock-sage Template
 
-Two ways to use this template: as a standalone WordPress site or integrated into the test-cto monorepo.
+One supported flow: scaffold standalone, or copy the template directory into `packages/` to use it inside this monorepo. (Template paused.)
 
 ## Option A: Standalone WordPress
 

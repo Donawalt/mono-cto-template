@@ -1,5 +1,8 @@
 # Bedrock + Sage Template
 
+> **⏸️ PAUSED** — this template is not currently maintained, is excluded from
+> `pnpm create-from-template` and the CI template matrix. Kept for future reactivation.
+
 This template provides a complete full-stack application foundation with Bedrock (backend) + Sage (frontend) architecture, featuring automatic type generation and comprehensive tooling.
 
 ## 🚀 Quick Start
@@ -23,7 +26,7 @@ pnpm dev
 ```
 my-app/
 ├── apps/
-│   ├── bedrock/        # Backend API server (Express + Drizzle)
+│   ├── bedrock/        # WordPress backend (Composer-based, not npm)
 │   └── sage/           # Frontend (React + Vite)
 ├── packages/
 │   ├── types/          # Shared types (auto-generated)

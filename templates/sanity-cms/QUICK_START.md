@@ -9,5 +9,5 @@ pnpm dev                 # studio at http://localhost:3333
 ```
 
 Schemas for post/author/category/project/settings ship pre-built; `settings`
-is a singleton in the desk structure. Tests: `pnpm test`. Deploy: `pnpm deploy`.
+is a singleton in the desk structure. Tests: `pnpm test`. Deploy studio: `pnpm exec sanity deploy`.
 See README.md and SANITY_SETUP.md.

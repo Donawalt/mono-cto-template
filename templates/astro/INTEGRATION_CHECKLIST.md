@@ -1,6 +1,6 @@
 # Integration Checklist - astro Template
 
-Two ways to use this template: as a standalone project or integrated into the test-cto monorepo.
+One supported flow: scaffold standalone with `pnpm create-from-template`, or copy the template directory into `packages/` to use it inside this monorepo.
 
 ## Option A: Standalone Project
 
