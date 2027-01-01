@@ -41,7 +41,8 @@ pnpm deps:update        # apply minor/patch only; majors are manual
 pnpm deps:audit         # vulnerabilities (CI fails on high/critical)
 pnpm knip               # unused deps/exports
 pnpm create-from-template <name> <destination>   # standalone project
-pnpm app:new <template> [name]                    # working app in apps/
+pnpm app:new <template> [name]                    # working app in apps/ (auto-included in the
+                                                  # root pipeline; scope with pnpm turbo run <task> --filter=<name>)
 ```
 
 Dependency rule: bump shared versions once in the `catalogs` section of `pnpm-workspace.yaml`.

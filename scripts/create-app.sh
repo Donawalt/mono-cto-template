@@ -119,8 +119,15 @@ main() {
     echo ""
     echo "Next steps:"
     echo "  1. pnpm install"
-    echo "  2. pnpm turbo run dev --filter=$app_name"
-    echo "  3. pnpm turbo run test --filter=$app_name"
+    echo ""
+    echo "The new app is a workspace member (apps/* glob), so it is automatically part of"
+    echo "the root pipeline: pnpm dev / build / lint / type-check / test all include it."
+    echo "Scope a command to just this app with turbo --filter:"
+    echo "  pnpm turbo run dev --filter=$app_name"
+    echo "  pnpm turbo run build --filter=$app_name"
+    echo "  pnpm turbo run test --filter=$app_name"
+    echo "  pnpm turbo run lint --filter=$app_name"
+    echo "  pnpm turbo run type-check --filter=$app_name"
     echo ""
 }
 

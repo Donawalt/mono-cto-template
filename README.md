@@ -49,6 +49,11 @@ pnpm app:new api-server my-api   # -> apps/my-api, a workspace member
 pnpm install && pnpm turbo run dev --filter=my-api
 ```
 
+Scaffolded apps are automatically part of the root pipeline — `pnpm dev`, `pnpm build`,
+`pnpm lint`, `pnpm type-check`, and `pnpm test` all include everything in `apps/`.
+Scope a command to one app with `pnpm turbo run <task> --filter=<app-name>`
+(see [apps/README.md](./apps/README.md#commands-pipeline)).
+
 ## 🎯 What You Can Build
 
 | Project type | Start from | Compose with |
