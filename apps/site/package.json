@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.13",
+    "@myapp/lib": "workspace:*",
     "@myapp/types": "workspace:*",
     "@sanity/client": "^7.0.0",
     "@tailwindcss/vite": "^4.3.5",

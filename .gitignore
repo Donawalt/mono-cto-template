@@ -59,3 +59,4 @@ temp/
 *.tmp
 packages/types/src/generated/
 packages/db/src/generated/
+apps/*/schemaTypes/generated/

@@ -18,7 +18,7 @@ describe('hashPassword / verifyPassword', () => {
 
   it('rejects a tampered hash without throwing', async () => {
     const { hash, salt } = await hashPassword('right-password');
-    const tampered = `0${hash.slice(1)}`;
+    const tampered = (hash[0] === '0' ? '1' : '0') + hash.slice(1);
 
     expect(await verifyPassword('right-password', tampered, salt)).toBe(false);
   });

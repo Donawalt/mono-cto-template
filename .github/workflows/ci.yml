@@ -22,11 +22,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Generate sanity schemaTypes from zod
+        run: pnpm sanity:generate
+
       - name: Lint, type-check, test
         run: pnpm exec turbo run lint type-check test
 
-      - name: Build (a sanity-cms app needs SANITY_STUDIO_PROJECT_ID, so it is excluded here and templates are covered by the templates matrix)
-        run: pnpm exec turbo run build --filter=!sanity-cms
+      - name: Build (the sanity studio app needs SANITY_STUDIO_PROJECT_ID, so it is excluded here and templates are covered by the templates matrix)
+        run: pnpm exec turbo run build --filter=!sanity
 
   deps:
     runs-on: ubuntu-latest

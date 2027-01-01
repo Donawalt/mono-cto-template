@@ -5,7 +5,7 @@ schema language (Zod) at every boundary. Audience: full-stack developers and AI 
 or extending an app in this monorepo. Read [ARCHITECTURE.md](./ARCHITECTURE.md) first for ownership
 rules; this doc extends them to the Sanity/DB split.
 
-> Status: **plan only** — no code yet. Decisions below were agreed with the project owner.
+> Status: **implemented** (vertical slice) — codegen, ports, adapters, composition and tests are in; see "Implemented" notes below. Decisions were agreed with the project owner.
 
 ## 📑 Table of Contents
 

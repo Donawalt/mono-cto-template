@@ -6,6 +6,7 @@ import { AppError, createAuthToken, createValidationError, errorFormatter, hashP
 import { rateLimit } from './middleware/rate-limit.js';
 import { requireAuth, type AuthVariables } from './middleware/auth.js';
 import { healthRoute } from './routes/health.js';
+import { listCatalogOptionsRoute } from './routes/catalog.js';
 import { loginRoute, registerRoute } from './routes/auth.js';
 import { createUserRoute, deleteUserRoute, getUserRoute, listUsersRoute, updateUserRoute } from './routes/users.js';
 import {
@@ -198,6 +199,11 @@ export function createApp(options: AppOptions = {}) {
       throw new AppError('NOT_FOUND', 'User not found', 404);
     }
     return c.body(null, 204);
+  });
+
+  app.openapi(listCatalogOptionsRoute, async (c) => {
+    const { data } = await products.list(1, 100);
+    return c.json(data.map((p) => ({ id: p.id, label: p.name })), 200);
   });
 
   app.openapi(listProductsRoute, async (c) => {

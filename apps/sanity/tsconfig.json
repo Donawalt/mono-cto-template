@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitAny": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noEmit": true,
+    "moduleResolution": "bundler",
+    "module": "ESNext",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "types": ["node", "vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "@myapp/types": ["./vendor/types/src/index.ts", "./vendor/types/src", "../../packages/types/src/index.ts", "../../packages/types/src"],
+      "@myapp/types/*": ["./vendor/types/src/*", "../../packages/types/src/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", "studio/**/*", "tests/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
