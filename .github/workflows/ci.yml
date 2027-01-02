@@ -56,11 +56,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: /tmp/mono-repo
+
+      - name: Copy the fresh monorepo to /tmp
+        run: cp -a "$GITHUB_WORKSPACE" /tmp/mono-repo
 
       - name: Clone canon-ds-template next to the monorepo
-        working-directory: /tmp/mono-repo
+        env:
+          GH_REPO: Donawalt/mono-cto-template
         run: gh repo clone Donawalt/canon-ds-template /tmp/canon-ds-template -- --depth 1
 
       - uses: pnpm/action-setup@v4
