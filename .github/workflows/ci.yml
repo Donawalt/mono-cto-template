@@ -60,6 +60,7 @@ jobs:
           path: /tmp/mono-repo
 
       - name: Clone canon-ds-template next to the monorepo
+        working-directory: /tmp/mono-repo
         run: gh repo clone Donawalt/canon-ds-template /tmp/canon-ds-template -- --depth 1
 
       - uses: pnpm/action-setup@v4
