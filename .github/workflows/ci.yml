@@ -63,6 +63,7 @@ jobs:
       - name: Clone canon-ds-template next to the monorepo
         env:
           GH_REPO: Donawalt/mono-cto-template
+          GH_TOKEN: ${{ github.token }}
         run: gh repo clone Donawalt/canon-ds-template /tmp/canon-ds-template -- --depth 1
 
       - uses: pnpm/action-setup@v4
