@@ -24,6 +24,7 @@ The single index for every document in this repo — for humans and AI agents.
 | [SECURITY.md](./SECURITY.md)               | Everyone                      | Before auth/data/deploy work       | Auth, API security, data protection, incident response                                                                                                                                                             |
 | [TRANSPARENCY.md](./TRANSPARENCY.md)       | Everyone                      | Compliance questions               | Code/data transparency, GDPR/CCPA notes                                                                                                                                                                            |
 | [IDE_SETUP.md](./IDE_SETUP.md)             | New developers                | Editor configuration               | VS Code settings, extensions, debugging                                                                                                                                                                            |
+| [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) | App developers, agents  | Adding/consuming the Canon DS      | `pnpm ds:add`, `CANON_TEMPLATE_DIR`, `@canon/*` deps, import order, Tailwind v3 prebuilt CSS, registry path                                                                                                    |
 
 ### Package docs (next to the code)
 

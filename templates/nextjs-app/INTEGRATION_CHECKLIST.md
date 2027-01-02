@@ -30,3 +30,12 @@ pnpm turbo run dev --filter=web
 - [ ] `DATABASE_URL` set if you want Drizzle instead of the in-memory store
 - [ ] `pnpm test` green
 - [ ] `pnpm build` green
+
+## Design System (Canon DS)
+
+- [ ] From the monorepo root, run `pnpm ds:add` (merges `@canon/*` into `packages/`; set
+      `CANON_TEMPLATE_DIR` if the canon-ds-template clone is not a sibling directory)
+- [ ] Add `"@canon/ui": "workspace:*"` and `"@canon/tokens": "workspace:*"` to this app's package.json
+- [ ] Import styles first in the root layout: `import '@canon/tokens/tokens.css'; import '@canon/ui/styles.css';`
+      (prebuilt dist CSS — no Tailwind upgrade needed)
+- [ ] Full contract: [docs/DESIGN_SYSTEM.md](../../docs/DESIGN_SYSTEM.md)

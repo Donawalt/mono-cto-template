@@ -52,6 +52,46 @@ jobs:
       - name: Dependency report (fails on high/critical vulns or doctor errors)
         run: pnpm deps:check:json
 
+  ds-add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy the fresh monorepo to /tmp
+        run: cp -a "$GITHUB_WORKSPACE" /tmp/mono-repo
+
+      - name: Clone canon-ds-template next to the monorepo
+        uses: actions/checkout@v4
+        with:
+          repository: Donawalt/canon-ds-template
+          # --merge guest mode lives on PR #15 until it lands on main
+          ref: vibe/ds-guest-merge-9c68e7
+          path: canon-ds-template
+          token: ${{ secrets.CANON_DS_TOKEN || github.token }}
+
+      - name: Move canon-ds-template to /tmp
+        run: mv "$GITHUB_WORKSPACE/canon-ds-template" /tmp/canon-ds-template
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+          cache-dependency-path: ${{ github.workspace }}/pnpm-lock.yaml
+
+      - name: Merge the design system into the monorepo
+        working-directory: /tmp/mono-repo
+        run: CANON_TEMPLATE_DIR=/tmp/canon-ds-template pnpm ds:add
+
+      - name: Install, build, doctor
+        working-directory: /tmp/mono-repo
+        run: |
+          # the merge adds @canon/* packages, so the copied lockfile is stale by design
+          pnpm install --no-frozen-lockfile
+          pnpm build
+          pnpm doctor
+
   templates:
     runs-on: ubuntu-latest
     strategy:
