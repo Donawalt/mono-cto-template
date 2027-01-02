@@ -112,6 +112,15 @@ automatically. If it does not (older scaffolder), add the two steps explicitly a
 `tokens:build` compiles `packages/tokens` token JSON into `tokens.css`, and `ai:build` builds
 the AI/agent-facing package metadata.
 
+## CI (`ds-add` job)
+
+The `ds-add` job in `.github/workflows/ci.yml` scaffolds this repo into /tmp, clones
+`canon-ds-template` next to it, runs `CANON_TEMPLATE_DIR=/tmp/canon-ds-template pnpm ds:add`, then
+`pnpm install && pnpm build && pnpm doctor`. `canon-ds-template` is private, so the job clones it
+with the `CANON_DS_TOKEN` secret (a PAT or GitHub App token with `contents:read` on that repo);
+set that secret in this repository's Actions settings. Without the secret the job falls back to
+`github.token`, which only works if `canon-ds-template` is public or the Actions token has access.
+
 ## External consumers (registry)
 
 The registry-published copy (GitHub Packages or Verdaccio, see [Dependencies](#dependencies))
