@@ -64,8 +64,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Donawalt/canon-ds-template
-          path: /tmp/canon-ds-template
+          path: canon-ds-template
           token: ${{ secrets.CANON_DS_TOKEN || github.token }}
+
+      - name: Move canon-ds-template to /tmp
+        run: mv "$GITHUB_WORKSPACE/canon-ds-template" /tmp/canon-ds-template
 
       - uses: pnpm/action-setup@v4
 
