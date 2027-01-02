@@ -114,6 +114,15 @@ pnpm dev --filter=@myapp/my-app
 - [ ] Create API client wrapper
 - [ ] Implement error handling
 
+### Design System (Canon DS)
+
+- [ ] From the monorepo root, run `pnpm ds:add` (merges `@canon/*` into `packages/`; set
+      `CANON_TEMPLATE_DIR` if the canon-ds-template clone is not a sibling directory)
+- [ ] Add `"@canon/ui": "workspace:*"` and `"@canon/tokens": "workspace:*"` to this app's package.json
+- [ ] Import styles first in `src/main.tsx`: `import '@canon/tokens/tokens.css'; import '@canon/ui/styles.css';`
+      (prebuilt dist CSS — works with this template's Tailwind v3, no upgrade needed)
+- [ ] Full contract: [docs/DESIGN_SYSTEM.md](../../docs/DESIGN_SYSTEM.md)
+
 ### Security Review
 
 - [ ] Configure CORS

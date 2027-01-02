@@ -52,6 +52,35 @@ jobs:
       - name: Dependency report (fails on high/critical vulns or doctor errors)
         run: pnpm deps:check:json
 
+  ds-add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: /tmp/mono-repo
+
+      - name: Clone canon-ds-template next to the monorepo
+        run: gh repo clone Donawalt/canon-ds-template /tmp/canon-ds-template -- --depth 1
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+          cache-dependency-path: /tmp/mono-repo/pnpm-lock.yaml
+
+      - name: Merge the design system into the monorepo
+        working-directory: /tmp/mono-repo
+        run: CANON_TEMPLATE_DIR=/tmp/canon-ds-template pnpm ds:add
+
+      - name: Install, build, doctor
+        working-directory: /tmp/mono-repo
+        run: |
+          pnpm install
+          pnpm build
+          pnpm doctor
+
   templates:
     runs-on: ubuntu-latest
     strategy:

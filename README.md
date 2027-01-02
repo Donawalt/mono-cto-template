@@ -144,6 +144,18 @@ pnpm migrate:run      # apply migrations
 pnpm create-from-template <name> <destination>
 ```
 
+### Design system (Canon DS)
+
+```bash
+pnpm ds:add   # merge canon-ds-template into packages/ as @canon/* (see docs/DESIGN_SYSTEM.md)
+```
+
+`ds:add` runs `node "${CANON_TEMPLATE_DIR:-../canon-ds-template}/scripts/scaffold.mjs" --dir=. --merge --defaults`.
+Set `CANON_TEMPLATE_DIR` to a local clone of `canon-ds-template` when it is not a sibling directory.
+After the merge, `dev`/`build` run `pnpm tokens:build && pnpm ai:build` before turbo (appended by
+the merge; add explicitly if your scaffolder version does not). Full contract:
+[docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md).
+
 ## 🩺 Health & Dependency Tooling
 
 ```bash
@@ -168,6 +180,7 @@ Dependabot opens weekly grouped minor/patch PRs; major upgrades are manual and c
 | [SECURITY.md](./SECURITY.md)                   | Everyone           | Before writing auth, handling user data, or deploying                        |
 | [TRANSPARENCY.md](./TRANSPARENCY.md)           | Everyone           | Compliance / data-handling questions                                         |
 | [IDE_SETUP.md](./IDE_SETUP.md)                 | New developers     | Configuring VS Code                                                          |
+| [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) | App developers, agents | Consuming the Canon design system (`pnpm ds:add`, `@canon/*`)              |
 | [DOCUMENTATION_MAP.md](./DOCUMENTATION_MAP.md) | Everyone, agents   | Navigating all docs + doc conventions                                        |
 
 Full index with journeys and conventions: [DOCUMENTATION_MAP.md](./DOCUMENTATION_MAP.md).
