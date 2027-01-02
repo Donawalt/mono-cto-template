@@ -87,7 +87,8 @@ jobs:
       - name: Install, build, doctor
         working-directory: /tmp/mono-repo
         run: |
-          pnpm install
+          # the merge adds @canon/* packages, so the copied lockfile is stale by design
+          pnpm install --no-frozen-lockfile
           pnpm build
           pnpm doctor
 

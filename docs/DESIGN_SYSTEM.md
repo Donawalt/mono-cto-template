@@ -52,7 +52,9 @@ existing `catalog:` entries (zod, typescript, vite, vitest, ...) are preserved b
 stub `@myapp/tokens` / `@myapp/ui` at those paths are replaced by `@canon/tokens` / `@canon/ui`.
 All other host packages and harness files are left untouched.
 
-After the merge, run `pnpm install` once so the new `packages/*` members are linked.
+After the merge, run `pnpm install` once so the new `packages/*` members are linked. The merge
+changes workspace manifests, so the existing lockfile is stale by design — in CI (frozen
+lockfile) use `pnpm install --no-frozen-lockfile`.
 
 ## Dependencies
 
