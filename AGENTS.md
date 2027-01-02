@@ -24,8 +24,9 @@ Docs index: [DOCUMENTATION_MAP.md](./DOCUMENTATION_MAP.md).
 5. **Never hand-edit generated files**: router-generated route trees (`routeTree.gen.ts`),
    `packages/types/src/generated/`, `packages/db/src/generated/`. They are gitignored/regenerated.
 6. **paused ≠ deleted**: `templates/bedrock-sage` is paused — do not modify it, do not scaffold it.
-7. **Design system (Canon DS)**: `pnpm ds:add` merges `canon-ds-template` (`--merge` guest mode,
-   via `CANON_TEMPLATE_DIR`) into `packages/` as `@canon/*`. `packages/tokens/tokens/*.json` is the
+7. **Design system (Canon DS)**: `pnpm ds:add` (`scripts/ds-add.mjs`) merges `canon-ds-template`
+   (`--merge` guest mode, via `CANON_TEMPLATE_DIR`) into `packages/` as `@canon/*`; canon owns
+   `packages/tokens` and `packages/ui` (the `@myapp` stubs there are replaced). `packages/tokens/tokens/*.json` is the
    brand source of truth — semantic tokens only, never hardcode hex values anywhere. Namespace map:
    `@myapp/*` = this repo's app packages, `@canon/*` = design-system packages. DS consumption
    contract: [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md).

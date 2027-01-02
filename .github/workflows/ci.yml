@@ -64,6 +64,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Donawalt/canon-ds-template
+          # --merge guest mode lives on PR #15 until it lands on main
+          ref: vibe/ds-guest-merge-9c68e7
           path: canon-ds-template
           token: ${{ secrets.CANON_DS_TOKEN || github.token }}
 

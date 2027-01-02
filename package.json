@@ -34,7 +34,7 @@
     "doctor": "node scripts/check-updates.mjs --doctor",
     "app:new": "bash scripts/create-app.sh",
     "sanity:generate": "pnpm --filter=@myapp/schema run sanity:generate",
-    "ds:add": "node \"${CANON_TEMPLATE_DIR:-../canon-ds-template}/scripts/scaffold.mjs\" --dir=. --merge --defaults"
+    "ds:add": "node scripts/ds-add.mjs"
   },
   "devDependencies": {
     "@types/react": "^18.2.48",

@@ -22,14 +22,17 @@ follow the dependency, import-order, and styling rules below. Prerequisites: pnp
 pnpm ds:add
 ```
 
-`ds:add` runs the Canon scaffolder in `--merge` guest mode into the current repo:
+`ds:add` runs `scripts/ds-add.mjs`, which runs the Canon scaffolder in `--merge` guest mode into
+the current repo:
 
 ```bash
-node "${CANON_TEMPLATE_DIR:-../canon-ds-template}/scripts/scaffold.mjs" --dir=. --merge --defaults
+node scripts/ds-add.mjs   # = canon scaffolder --dir=. --merge --defaults --force + fixups
 ```
 
 `CANON_TEMPLATE_DIR` points at a local clone of `canon-ds-template` and defaults to
-`../canon-ds-template` (a sibling checkout). Set it explicitly when the clone lives elsewhere:
+`../canon-ds-template` (a sibling checkout). The clone must include `--merge` support
+(PR #15, branch `vibe/ds-guest-merge-9c68e7`, until it lands on `main`). Set it explicitly when
+the clone lives elsewhere:
 
 ```bash
 CANON_TEMPLATE_DIR=/path/to/canon-ds-template pnpm ds:add
@@ -37,14 +40,17 @@ CANON_TEMPLATE_DIR=/path/to/canon-ds-template pnpm ds:add
 
 The merge drops the DS packages (`@canon/tokens`, `@canon/ui`, ...) into `packages/`, which
 `pnpm-workspace.yaml` already globs (`packages/*`, `apps/*`) — no workspace edit needed, and the
-existing `catalog:` entries (zod, typescript, vite, vitest, ...) are preserved by the merge.
+existing `catalog:` entries (zod, typescript, vite, vitest, ...) are preserved by the merge
+(host wins on conflicts). Two guest-mode fixups are applied by `scripts/ds-add.mjs` afterwards:
 
-Fallback if `--merge` is not available in your canon-ds-template checkout yet: run the equivalent
-command manually from the monorepo root (same effect):
+- canon's `scripts/lib/*.mjs` helpers are synced into `scripts/lib/` (canon blueprint scripts
+  import them from the repo root; existing host files are never overwritten);
+- `@canon/*` workspace packages are pinned from `catalog:` to the canon template's own catalog
+  versions, so they build as shipped regardless of host catalog conflicts.
 
-```bash
-node "$CANON_TEMPLATE_DIR/scripts/scaffold.mjs" --dir=. --merge --defaults
-```
+`--force` is passed because canon owns `packages/tokens` and `packages/ui`: the base template's
+stub `@myapp/tokens` / `@myapp/ui` at those paths are replaced by `@canon/tokens` / `@canon/ui`.
+All other host packages and harness files are left untouched.
 
 After the merge, run `pnpm install` once so the new `packages/*` members are linked.
 
@@ -115,11 +121,12 @@ the AI/agent-facing package metadata.
 ## CI (`ds-add` job)
 
 The `ds-add` job in `.github/workflows/ci.yml` scaffolds this repo into /tmp, clones
-`canon-ds-template` next to it, runs `CANON_TEMPLATE_DIR=/tmp/canon-ds-template pnpm ds:add`, then
+`canon-ds-template` (branch `vibe/ds-guest-merge-9c68e7` until PR #15 lands on `main`) next to
+it, runs `CANON_TEMPLATE_DIR=/tmp/canon-ds-template pnpm ds:add`, then
 `pnpm install && pnpm build && pnpm doctor`. `canon-ds-template` is private, so the job clones it
 with the `CANON_DS_TOKEN` secret (a PAT or GitHub App token with `contents:read` on that repo);
 set that secret in this repository's Actions settings. Without the secret the job falls back to
-`github.token`, which only works if `canon-ds-template` is public or the Actions token has access.
+`github.token`, which cannot read another private repository and the job fails with `Not Found`.
 
 ## External consumers (registry)
 

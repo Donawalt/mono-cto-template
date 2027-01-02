@@ -150,8 +150,9 @@ pnpm create-from-template <name> <destination>
 pnpm ds:add   # merge canon-ds-template into packages/ as @canon/* (see docs/DESIGN_SYSTEM.md)
 ```
 
-`ds:add` runs `node "${CANON_TEMPLATE_DIR:-../canon-ds-template}/scripts/scaffold.mjs" --dir=. --merge --defaults`.
-Set `CANON_TEMPLATE_DIR` to a local clone of `canon-ds-template` when it is not a sibling directory.
+`ds:add` runs the canon scaffolder via `scripts/ds-add.mjs` (see `docs/DESIGN_SYSTEM.md`).
+`ds:add` runs `node scripts/ds-add.mjs`, which runs the canon scaffolder in `--merge` guest mode (`--dir=. --merge --defaults --force`) and then syncs canon's `scripts/lib` helpers into `scripts/lib/` and pins the `@canon/*` packages to the canon template's own catalog versions.
+Set `CANON_TEMPLATE_DIR` to a local clone of `canon-ds-template` with `--merge` support (PR #15) when it is not a sibling directory.
 After the merge, `dev`/`build` run `pnpm tokens:build && pnpm ai:build` before turbo (appended by
 the merge; add explicitly if your scaffolder version does not). Full contract:
 [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md).
